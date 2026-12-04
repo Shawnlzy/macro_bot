@@ -1,0 +1,26 @@
+name: Daily Macro Liquidity Monitor
+
+on:
+  schedule:
+    # 1) 每日全量早报：周一至周五 UTC 22:30（美东收盘后 / 北京时间次日 06:30）
+    - cron: '30 22 * * 1-5'
+    # 2) 盘中红灯巡检：周一至周五 UTC 20:00（美东 15:00 回购结果公布后 / 北京时间次日 04:00），仅红灯才推送
+    - cron: '0 20 * * 1-5'
+  workflow_dispatch: # 允许在网页随时手动点按钮测试完整日报
+
+jobs:
+  run-monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - name: Run Macro Monitor
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          ALERT_ONLY: ${{ github.event.schedule == '0 20 * * 1-5' && 'true' || 'false' }}
+        run: python macro_bot.py
