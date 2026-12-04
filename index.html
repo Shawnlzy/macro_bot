@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark overflow-x-hidden">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>全维宏观流动性监控终端 · Macro Liquidity Radar</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'PingFang SC', 'Microsoft YaHei', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #070b14;
+      color: #e2e8f0;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 终端网格暗纹背景 */
+    .terminal-bg {
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.07), transparent 42%),
+        radial-gradient(circle at 88% 0%, rgba(244, 63, 94, 0.05), transparent 38%),
+        linear-gradient(to right, rgba(30, 41, 59, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.16) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    .glow-red { box-shadow: 0 0 24px -6px rgba(244, 63, 94, 0.35); }
+    .glow-amber { box-shadow: 0 0 24px -6px rgba(245, 158, 11, 0.32); }
+    .glow-green { box-shadow: 0 0 24px -6px rgba(16, 185, 129, 0.32); }
+
+    /* 隐藏横向滚动条（用于筛选胶囊条） */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* iOS 底部安全区适配 */
+    .safe-bottom {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+
+    /* 锚点滚动偏移，避免被顶部吸顶栏遮挡 */
+    section[id^="sec-"] {
+      scroll-margin-top: 4.75rem;
+    }
+  </style>
+</head>
+<body class="min-h-screen terminal-bg pb-24 md:pb-10 selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Toast 轻提示容器 -->
+  <div id="toast-container" class="fixed bottom-20 md:bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-[90vw]"></div>
+
+  <!-- ==================== 顶部吸顶导航栏（手机端紧凑 / 桌面端完整） ==================== -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-[#070b14]/92 backdrop-blur-md">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 sm:py-3">
+      <div class="flex items-center justify-between gap-2">
+        <!-- 左侧：品牌 + 状态 -->
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-sky-500/20 to-indigo-500/20 border border-sky-500/30 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-100 truncate">宏观流动性终端</h1>
+              <span id="header-status-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border shrink-0">
+                <span id="header-status-dot" class="w-1.5 h-1.5 rounded-full animate-pulse"></span>
+                <span id="header-status-text">--</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-400 mt-0.5 truncate">
+              <span id="header-source-badge" class="px-1.5 py-0.2 rounded bg-slate-800/90 text-slate-300 border border-slate-700/70 shrink-0">加载中</span>
+              <span id="header-timestamp" class="font-mono tabular-nums truncate">--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧：桌面端情景切换 + 手机/桌面通用抽屉按钮 -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- 桌面端情景切换器 -->
+          <div class="hidden lg:inline-flex items-center p-1 rounded-xl bg-slate-900/90 border border-slate-800">
+            <button data-scenario="current" class="scenario-btn px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">当前实况 · 12月初背离</button>
+            <button data-scenario="green" class="scenario-btn px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">🟢 宽松共振演示</button>
+            <button data-scenario="severe" class="scenario-btn px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">🔴 极端美元荒挤兑</button>
+          </div>
+
+          <!-- 打开抽屉按钮（手机端切换情景/导入 JSON；桌面端导入 JSON） -->
+          <button id="open-drawer-btn" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-medium bg-sky-500/15 hover:bg-sky-500/25 active:scale-95 text-sky-300 border border-sky-500/35 transition-all cursor-pointer">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+            </svg>
+            <span class="hidden sm:inline">情景 / 导入 JSON</span>
+            <span class="sm:hidden">切换/导入</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 主内容容器 ==================== -->
+  <main class="max-w-[1440px] mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 sm:space-y-6">
+
+    <!-- ==================== Section 1: 概览与信号冲突检测 (#sec-overview) ==================== -->
+    <section id="sec-overview" class="space-y-4">
+      <!-- 红绿灯状态横幅 + 硬规则警报 -->
+      <div id="overview-banner" class="rounded-2xl border bg-[#0f172a]/95 p-4 sm:p-5 transition-all">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="banner-level-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border">--</span>
+              <span id="banner-model-tag" class="text-[11px] font-mono text-slate-400">Model: --</span>
+            </div>
+            <h2 id="banner-summary" class="text-sm sm:text-base font-bold text-slate-100 leading-relaxed">
+              正在解析四维宏观流动性快照...
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0 font-mono text-xs">
+            <div class="flex-1 sm:flex-none px-3 py-1.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-center min-w-[74px]">
+              <div class="text-[10px] text-rose-300/80">红灯告警</div>
+              <div id="red-count" class="text-base sm:text-lg font-bold text-rose-400 tabular-nums">0</div>
+            </div>
+            <div class="flex-1 sm:flex-none px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-center min-w-[74px]">
+              <div class="text-[10px] text-amber-300/80">黄灯提示</div>
+              <div id="yellow-count" class="text-base sm:text-lg font-bold text-amber-400 tabular-nums">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 警报标签流 -->
+        <div id="alerts-container" class="mt-3.5 pt-3.5 border-t border-slate-800/80 flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- 信号冲突拔河条 (Liquidity Pool vs. Funding Plumbing) -->
+      <div class="rounded-2xl border border-slate-800/90 bg-[#0f172a]/95 p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-4 rounded-full bg-amber-400"></span>
+            <h3 class="text-sm sm:text-base font-bold text-slate-100">信号冲突拔河条</h3>
+            <span class="text-[11px] font-mono text-slate-400 hidden sm:inline">POOL VS. PLUMBING</span>
+          </div>
+          <span id="tug-verdict-badge" class="px-2.5 py-0.5 rounded-lg text-xs font-semibold border">--</span>
+        </div>
+
+        <div class="flex items-center justify-between text-xs mb-1.5 font-mono">
+          <span class="text-emerald-400 font-semibold">总量水池牵引 <span id="tug-left-pct">--%</span></span>
+          <span class="text-rose-400 font-semibold">管道信用约束 <span id="tug-right-pct">--%</span></span>
+        </div>
+        <div class="w-full h-3.5 rounded-full bg-slate-800 overflow-hidden flex border border-slate-700/80">
+          <div id="tug-bar-left" class="h-full bg-gradient-to-r from-emerald-600 to-emerald-400 transition-all duration-500" style="width: 50%"></div>
+          <div id="tug-bar-right" class="h-full bg-gradient-to-r from-amber-500 to-rose-500 transition-all duration-500" style="width: 50%"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3.5 text-xs">
+          <div class="rounded-xl bg-emerald-950/20 border border-emerald-500/20 p-3">
+            <div class="font-semibold text-emerald-400 mb-1.5">表面总量信号（TGA / 准备金）</div>
+            <ul id="tug-left-reasons" class="space-y-1 text-slate-300 leading-relaxed"></ul>
+          </div>
+          <div class="rounded-xl bg-rose-950/20 border border-rose-500/20 p-3">
+            <div class="font-semibold text-rose-400 mb-1.5">底层管道与信用约束（SOFR / SRF / 回购 / IG）</div>
+            <ul id="tug-right-reasons" class="space-y-1 text-slate-300 leading-relaxed"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 日历雷区提醒条 -->
+      <div id="calendar-strip" class="rounded-2xl border border-amber-500/25 bg-amber-950/15 p-3.5 sm:p-4">
+        <div class="flex items-center gap-2 text-xs font-bold text-amber-300 mb-2">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+          </svg>
+          <span>近期日历雷区提醒（结算 / 缴税窗口）</span>
+        </div>
+        <ul id="calendar-list" class="space-y-1.5 text-xs sm:text-sm text-amber-100/90 leading-relaxed"></ul>
+      </div>
+    </section>
+
+    <!-- ==================== Section 2: 四维核心数据与图表 (#sec-macro) ==================== -->
+    <section id="sec-macro" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-5 rounded-full bg-sky-400"></span>
+          <h3 class="text-base sm:text-lg font-bold text-slate-100">四维核心数据与图表</h3>
+        </div>
+        <span class="text-[11px] font-mono text-slate-400">DTS · NY FED · FRED</span>
+      </div>
+
+      <!-- 紧凑型 KPI 网格：手机端 2 列，桌面端 4 列 -->
+      <div id="macro-kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+        <!-- 动态渲染 8 张核心 KPI 卡片 -->
+      </div>
+
+      <!-- 3 张响应式 Chart.js 图表 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- 图表 1：总量水池（支持 TGA / 银行准备金 一键切换，手机端清晰不重叠） -->
+        <div class="rounded-2xl border border-slate-800/90 bg-[#0f172a]/95 p-3.5 sm:p-4 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="min-w-0">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-400">POOL · 总量水池</div>
+              <h4 class="text-xs sm:text-sm font-bold text-slate-100 truncate">TGA 余额 / 准备金红线</h4>
+            </div>
+            <div class="inline-flex p-0.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] shrink-0">
+              <button data-pool-tab="tga" class="pool-tab-btn px-2 py-1 rounded-md font-medium transition-colors cursor-pointer">TGA</button>
+              <button data-pool-tab="reserves" class="pool-tab-btn px-2 py-1 rounded-md font-medium transition-colors cursor-pointer">准备金</button>
+            </div>
+          </div>
+          <div class="relative h-[220px] md:h-[260px] w-full">
+            <canvas id="chart-pool"></canvas>
+          </div>
+        </div>
+
+        <!-- 图表 2：资金管道压力（SRF 走势 + 回购倍数提示） -->
+        <div class="rounded-2xl border border-slate-800/90 bg-[#0f172a]/95 p-3.5 sm:p-4 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="min-w-0">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-rose-400">PLUMBING · 资金管道</div>
+              <h4 class="text-xs sm:text-sm font-bold text-slate-100 truncate">SRF 应急借钱走势</h4>
+            </div>
+            <span id="chart-buyback-pill" class="px-2 py-1 rounded-lg text-[11px] font-mono font-semibold border shrink-0">
+              回购 --x
+            </span>
+          </div>
+          <div class="relative h-[220px] md:h-[260px] w-full">
+            <canvas id="chart-plumbing"></canvas>
+          </div>
+        </div>
+
+        <!-- 图表 3：信用与 AI 发债温度计（IG OAS & HY OAS） -->
+        <div class="rounded-2xl border border-slate-800/90 bg-[#0f172a]/95 p-3.5 sm:p-4 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="min-w-0">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-amber-400">CREDIT · AI 发债温度计</div>
+              <h4 class="text-xs sm:text-sm font-bold text-slate-100 truncate">IG OAS & HY OAS 信用利差</h4>
+            </div>
+            <span id="chart-credit-pill" class="px-2 py-1 rounded-lg text-[11px] font-mono font-semibold border shrink-0">
+              IG --%
+            </span>
+          </div>
+          <div class="relative h-[220px] md:h-[260px] w-full">
+            <canvas id="chart-credit"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Section 3: 跨资产反馈与共振检测 (#sec-market) ==================== -->
+    <section id="sec-market" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-5 rounded-full bg-emerald-400"></span>
+          <h3 class="text-base sm:text-lg font-bold text-slate-100">跨资产反馈与共振检测</h3>
+        </div>
+        <span class="text-[11px] font-mono text-slate-400">国际惯例：绿涨红跌</span>
+      </div>
+
+      <!-- 6 张跨资产紧凑卡片：手机 2 列，平板 3 列，桌面 6 列 -->
+      <div id="market-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
+        <!-- 动态渲染 -->
+      </div>
+
+      <!-- 显式共振检测器盒子 (4 项硬规则检测) -->
+      <div class="rounded-2xl border border-slate-800/90 bg-[#0f172a]/95 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-rose-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+            </svg>
+            <h4 class="text-xs sm:text-sm font-bold text-slate-100">流动性挤兑与黄金/BTC 红线检测器</h4>
+          </div>
+          <span id="resonance-status-badge" class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold border">--</span>
+        </div>
+        <div id="resonance-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <!-- 动态渲染 4 项共振/红线检测 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Section 4: AI 7段式全景策略简报 (#sec-ai) ==================== -->
+    <section id="sec-ai" class="space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-5 rounded-full bg-indigo-400"></span>
+          <h3 class="text-base sm:text-lg font-bold text-slate-100">AI 7段式全景策略简报</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="toggle-all-ai-btn" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors cursor-pointer">
+            全部展开
+          </button>
+          <button id="copy-ai-report-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/35 transition-colors cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            复制简报
+          </button>
+        </div>
+      </div>
+
+      <!-- 7 段式手风琴卡片容器 -->
+      <div id="ai-accordion-container" class="space-y-2.5">
+        <!-- 动态解析 ai_report_text 渲染 -->
+      </div>
+    </section>
+
+    <!-- ==================== Section 5: 宏观新闻雷达 (#sec-news) ==================== -->
+    <section id="sec-news" class="rounded-2xl border border-slate-800/90 bg-[#0f172a]/95 p-4 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3.5">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-4 rounded-full bg-sky-400"></span>
+          <h3 class="text-sm sm:text-base font-bold text-slate-100">宏观新闻雷达（RSS 聚合）</h3>
+          <span id="news-count-badge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">0 条</span>
+        </div>
+
+        <!-- 横向可滑动筛选胶囊（手机端友好） -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+          <button data-news-filter="ALL" class="news-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer">全部</button>
+          <button data-news-filter="Fed_Official" class="news-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer">Fed_Official</button>
+          <button data-news-filter="Macro_Plumbing" class="news-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer">Macro_Plumbing</button>
+          <button data-news-filter="AI_Credit_Banks" class="news-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer">AI_Credit_Banks</button>
+          <button data-news-filter="Gold_BTC_Liquidity" class="news-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer">Gold_BTC_Liquidity</button>
+          <button data-news-filter="CNBC" class="news-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer">CNBC</button>
+        </div>
+      </div>
+
+      <div id="news-list-container" class="divide-y divide-slate-800/70">
+        <!-- 动态渲染 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="border-t border-slate-800/80 mt-6 py-5 text-center text-[11px] text-slate-500 px-4">
+    <p>全维宏观流动性监控终端 · 自动读取 <code class="font-mono text-slate-400">./latest_report.json</code>（GitHub Pages 零成本托管）</p>
+    <p class="mt-1">数据仅供宏观流动性研究与交易风控参考，不构成投资建议</p>
+  </footer>
+
+  <!-- ==================== 手机端底部吸顶快捷导航栏 (< 768px 显示) ==================== -->
+  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#070b14]/95 backdrop-blur-lg border-t border-slate-800/90 safe-bottom">
+    <div class="grid grid-cols-5 h-14 max-w-lg mx-auto">
+      <a href="#sec-overview" data-nav-target="sec-overview" class="mobile-nav-item flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-sky-400">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+        </svg>
+        <span>概览</span>
+      </a>
+      <a href="#sec-macro" data-nav-target="sec-macro" class="mobile-nav-item flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-slate-400">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+        </svg>
+        <span>四维数据</span>
+      </a>
+      <a href="#sec-market" data-nav-target="sec-market" class="mobile-nav-item flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-slate-400">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
+        </svg>
+        <span>跨资产</span>
+      </a>
+      <a href="#sec-ai" data-nav-target="sec-ai" class="mobile-nav-item flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-slate-400">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+        </svg>
+        <span>AI简报</span>
+      </a>
+      <a href="#sec-news" data-nav-target="sec-news" class="mobile-nav-item flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-slate-400">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5" />
+        </svg>
+        <span>新闻</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ==================== 情景切换 & JSON 导入抽屉模态框 ==================== -->
+  <div id="control-drawer" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm">
+    <div class="w-full sm:max-w-xl rounded-t-3xl sm:rounded-2xl border border-slate-700/90 bg-[#0d1424] shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold text-slate-100">情景演示与日报 JSON 导入</h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">支持切换内置演示情景，或手动导入 <code class="font-mono text-sky-400">latest_report.json</code></p>
+        </div>
+        <button id="close-drawer-btn" class="p-2 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-800 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5">
+        <!-- 1. 快速切换演示情景 -->
+        <div>
+          <div class="text-xs font-semibold text-slate-300 mb-2">切换内置宏观情景演示</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button data-scenario="current" class="drawer-scenario-btn px-3 py-2.5 rounded-xl text-xs font-medium border text-left transition-all cursor-pointer">
+              <div class="font-bold">当前实况</div>
+              <div class="text-[11px] opacity-75 mt-0.5">12月初总量与管道背离</div>
+            </button>
+            <button data-scenario="green" class="drawer-scenario-btn px-3 py-2.5 rounded-xl text-xs font-medium border text-left transition-all cursor-pointer">
+              <div class="font-bold">🟢 宽松共振演示</div>
+              <div class="text-[11px] opacity-75 mt-0.5">四维绿灯顺风窗口</div>
+            </button>
+            <button data-scenario="severe" class="drawer-scenario-btn px-3 py-2.5 rounded-xl text-xs font-medium border text-left transition-all cursor-pointer">
+              <div class="font-bold">🔴 极端美元荒挤兑</div>
+              <div class="text-[11px] opacity-75 mt-0.5">股金币三杀补保证金</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. 手动上传或粘贴 JSON -->
+        <div class="pt-4 border-t border-slate-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-300">手动导入 latest_report.json</span>
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-sky-300 cursor-pointer">
+              <span>选择本地 .json</span>
+              <input id="json-file-input" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+
+          <textarea id="json-paste-area" rows="6" placeholder='在此粘贴 latest_report.json 内容...' class="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-500 focus:outline-none p-3 font-mono text-xs text-slate-200"></textarea>
+
+          <div id="import-error-box" class="hidden rounded-xl bg-rose-500/10 border border-rose-500/30 p-2.5 text-xs text-rose-300"></div>
+
+          <div class="flex items-center justify-end gap-2">
+            <button id="copy-schema-btn" class="px-3 py-2 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">
+              复制标准 JSON 模板
+            </button>
+            <button id="apply-json-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 cursor-pointer">
+              解析并加载
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 核心数据与交互脚本 ==================== -->
+  <script>
+    /**
+     * 三套内置高保真宏观情景（严格遵循 latest_report.json 标准结构）
+     */
+    const SCENARIOS = {
+      current: {
+        generated_at_utc: "2026-12-04 06:30 UTC",
+        generated_at_bj: "2026-12-04 14:30 北京时间",
+        model: "gemini-4-hydrogen",
+        system_alert_level: "YELLOW",
+        red_alerts: [],
+        yellow_alerts: [
+          "ON RRP 流动性缓冲垫近乎耗尽（仅剩 0.57B）",
+          "商业银行准备金逼近警戒区（最新 2.93T）",
+          "隔夜融资偏紧：SOFR 高于 EFFR 10.0 bps",
+          "SRF 常备回购工具出现明显动用：33.5B",
+          "比特币承压回撤：单日下跌 -3.18%（现价 $91,420）"
+        ],
+        metrics: {
+          tga_billions: 944.7,
+          tga_change_b: 2.6,
+          tga_series: [
+            { date: "11-26", value: 965.2 },
+            { date: "11-27", value: 968.4 },
+            { date: "11-30", value: 1032.0 },
+            { date: "12-01", value: 942.1 },
+            { date: "12-02", value: 944.7 }
+          ],
+          bank_reserves_t: 2.93,
+          reserves_series: [
+            { date: "11-04", value: 3.08 },
+            { date: "11-11", value: 3.01 },
+            { date: "11-18", value: 2.97 },
+            { date: "11-25", value: 2.93 }
+          ],
+          on_rrp_b: 0.57,
+          sofr: 4.68,
+          effr: 4.58,
+          sofr_effr_spread_bps: 10.0,
+          srf_latest_b: 33.5,
+          srf_series: [
+            { date: "11-26", value: 2.1 },
+            { date: "11-29", value: 18.4 },
+            { date: "12-01", value: 42.0 },
+            { date: "12-02", value: 33.5 }
+          ],
+          buybacks_latest: { date: "2026-12-02", submitted_b: 75.78, accepted_b: 6.0, multiple: 12.63 },
+          us10y: 4.42,
+          us2y: 4.21,
+          ig_oas_pct: 1.08,
+          hy_oas_pct: 3.12,
+          credit_series: [
+            { date: "11-26", ig: 0.99, hy: 2.98 },
+            { date: "11-28", ig: 1.02, hy: 3.01 },
+            { date: "12-01", ig: 1.05, hy: 3.08 },
+            { date: "12-02", ig: 1.08, hy: 3.12 }
+          ]
+        },
+        market: {
+          gold_futures: { last: 3652.4, chg_pct: -1.45 },
+          btc_usd: { last: 91420.0, chg_pct: -3.18 },
+          sp500: { last: 6025.3, chg_pct: -0.85 },
+          nasdaq100: { last: 21180.5, chg_pct: -1.12 },
+          dxy: { last: 104.85, chg_pct: 0.42 },
+          vix: { last: 16.8, chg_pct: 8.4 }
+        },
+        calendar_reminders: [
+          "距离美国季度企业缴税日(2026-12-15)仅剩 11 天，注意 TGA 阶段性抽水。",
+          "当前处于月末/月初美债结算与银行监管考核窗口，回购市场易出现短期摩擦。"
+        ],
+        news: [
+          { source: "Macro_Plumbing", title: "Primary dealers flood Treasury 10-20Y buyback with record $75.8B offers amid funding squeeze", pubDate: "Dec 02" },
+          { source: "AI_Credit_Banks", title: "Hyperscaler AI data center bond issuance widens IG tech credit spreads", pubDate: "Dec 03" },
+          { source: "Fed_Official", title: "Federal Reserve monitors year-end repo market pressures and reserve levels", pubDate: "Dec 03" },
+          { source: "Gold_BTC_Liquidity", title: "Gold and Bitcoin pull back as dollar index approaches 105 on liquidity tightening", pubDate: "Dec 03" },
+          { source: "CNBC", title: "Wall Street banks tighten concentration limits on leveraged AI infrastructure loans", pubDate: "Dec 03" }
+        ],
+        ai_report_text: `一、【红绿灯总评级】
+🟡 黄灯（总量放水与底层管道严重背离）
+核心矛盾：12 月初 TGA 账面已从峰值释放近 900 亿美元，但 ON RRP 蓄水池耗尽（仅剩 0.57B）叠加准备金逼近 2.90T 红线，隔夜融资管道拥堵正在吃掉财政放水的短期红利。
+
+二、【四维数据与跨资产速览】
+• 总量水池：TGA $944.7B（较 11/30 峰值回落 $87.3B，距年底 $850B 目标仍有 $95B）；银行准备金 $2.93T（紧贴 $2.90T 红线）；ON RRP $0.57B。
+• 资金管道：SOFR 4.68% vs EFFR 4.58%（利差 +10.0 bps）；SRF 最新单日 $33.5B；12/02 美债回购报售 $75.78B（12.63倍超额抛单）。
+• 信用与利率：US10Y 4.42%，US2Y 4.21%（利差 +21 bps）；IG OAS 走阔至 1.08%，HY OAS 3.12%。
+• 跨资产反馈：黄金 $3,652.4 (-1.45%)、BTC $91,420 (-3.18%)、标普 6,025 (-0.85%)、纳指 21,180 (-1.12%)、DXY 104.85 (+0.42%)。
+
+三、【近 48 小时关键新闻提炼】
+1. 财政部 10–20Y 老债回购惊现创纪录 $758 亿报售单：非“变相放水”，而是交易商急于抛售低流动性老债换现金。
+2. AI 数据中心巨额发债持续推宽投资级科技债利差，商业银行在单一行业集中度红线前趋于谨慎。
+3. 美联储密切监控年末回购市场压力与准备金水位，下周议息会议表态成为关键拐点。
+
+四、【信号冲突检测（防单一视角误判）】
+表面利好（TGA 12 月放水）与底层管道（SOFR +10 bps、SRF $33.5B、回购 12.63x）出现明显背离。在 ON RRP 归零背景下，TGA 释放的资金优先被银行留存用于回补准备金，短期必须以管道约束作为一票否决项，防范盲目追高。
+
+五、【未来 7 天日历雷区】
+• 12 月 8 日：20–30Y 美债回购操作（检验 758 亿抛压是否延续）。
+• 12 月 10 日：美联储 FOMC 议息会议（紧盯流动性安抚信号）。
+• 12 月 15 日：美国 Q4 企业缴税截止日（TGA 阶段性回抽大考）。
+
+六、【多空双视角推演】
+• 多头成立前提：12/15 缴税顺利度过 + SRF 回落至 $10B 以下 + 美联储释放安抚货币市场表态，触发 12 月下旬年末波段修复。
+• 反方杀跌风险（证伪条件）：银行准备金跌破 $2.90T 红线、IG OAS 突破 1.20%、或美元指数站稳 105.5 引发跨资产补保证金杀跌。
+
+七、【美股科技/AI、黄金与比特币交易映射】
+• 美股科技/AI：未来 3–5 日防守分化，规避高杠杆独立算力商，紧盯 IG OAS 1.15% 与 10Y 4.50%。
+• 黄金：美元荒初期易受补仓抛压拖累，暂不左侧重仓追高，观察 $3,600 支撑与 SRF 回落信号。
+• 比特币：作为高弹性流动性风向标已率先回撤 -3.18%，严控合约杠杆，现货关注 $88,000–$90,000 承接。`
+      },
+
+      green: {
+        generated_at_utc: "2026-12-23 06:30 UTC",
+        generated_at_bj: "2026-12-23 14:30 北京时间",
+        model: "gemini-4-hydrogen",
+        system_alert_level: "GREEN",
+        red_alerts: [],
+        yellow_alerts: [],
+        metrics: {
+          tga_billions: 851.2,
+          tga_change_b: -24.5,
+          tga_series: [
+            { date: "12-16", value: 952.0 },
+            { date: "12-17", value: 924.5 },
+            { date: "12-18", value: 896.0 },
+            { date: "12-21", value: 875.7 },
+            { date: "12-22", value: 851.2 }
+          ],
+          bank_reserves_t: 3.16,
+          reserves_series: [
+            { date: "12-02", value: 2.98 },
+            { date: "12-09", value: 3.04 },
+            { date: "12-16", value: 3.11 },
+            { date: "12-23", value: 3.16 }
+          ],
+          on_rrp_b: 84.5,
+          sofr: 4.30,
+          effr: 4.28,
+          sofr_effr_spread_bps: 2.0,
+          srf_latest_b: 0.0,
+          srf_series: [
+            { date: "12-16", value: 3.2 },
+            { date: "12-18", value: 0.8 },
+            { date: "12-21", value: 0.0 },
+            { date: "12-22", value: 0.0 }
+          ],
+          buybacks_latest: { date: "2026-12-22", submitted_b: 16.8, accepted_b: 6.0, multiple: 2.80 },
+          us10y: 4.12,
+          us2y: 3.98,
+          ig_oas_pct: 0.92,
+          hy_oas_pct: 2.95,
+          credit_series: [
+            { date: "12-16", ig: 0.97, hy: 3.09 },
+            { date: "12-18", ig: 0.95, hy: 3.02 },
+            { date: "12-21", ig: 0.93, hy: 2.98 },
+            { date: "12-22", ig: 0.92, hy: 2.95 }
+          ]
+        },
+        market: {
+          gold_futures: { last: 3842.0, chg_pct: 1.42 },
+          btc_usd: { last: 97250.0, chg_pct: 4.65 },
+          sp500: { last: 6168.4, chg_pct: 1.18 },
+          nasdaq100: { last: 21740.0, chg_pct: 1.75 },
+          dxy: { last: 101.85, chg_pct: -0.58 },
+          vix: { last: 13.6, chg_pct: -7.8 }
+        },
+        calendar_reminders: [
+          "12 月下旬 TGA 顺利向 $850B 目标收敛，年末流动性处于顺风窗口。",
+          "提前留意 2027 年 1 月中旬税期及 Q1 财政部 TGA 回补抽水计划。"
+        ],
+        news: [
+          { source: "Fed_Official", title: "Reserve balances climb back to $3.16T as year-end funding pressures fully abate", pubDate: "Dec 23" },
+          { source: "Macro_Plumbing", title: "SRF usage falls to zero and Treasury buyback offer-to-cover normalizes to 2.8x", pubDate: "Dec 22" },
+          { source: "AI_Credit_Banks", title: "Investment-grade AI cloud bond deals oversubscribed as IG OAS tightens to 92 bps", pubDate: "Dec 22" },
+          { source: "Gold_BTC_Liquidity", title: "Bitcoin rallies 4.6% and Gold tops $3,840 on broad dollar liquidity expansion", pubDate: "Dec 23" }
+        ],
+        ai_report_text: `一、【红绿灯总评级】
+🟢 绿灯（总量与管道双维共振宽松）
+核心矛盾解除：缴税大考顺利度过，TGA 降至 $851.2B 目标线，银行准备金重返 $3.16T 充裕区间，隔夜融资管道完全通畅。
+
+二、【四维数据与跨资产速览】
+• 总量水池：TGA $851.2B（达标）；准备金 $3.16T（充裕）；ON RRP $84.5B（缓冲重建）。
+• 资金管道：SOFR-EFFR 利差仅 +2.0 bps；SRF 归零（$0.0B）；美债回购倍数回落至 2.80x 常态。
+• 信用与利率：US10Y 4.12%，US2Y 3.98%；IG OAS 0.92%，HY OAS 2.95%。
+• 跨资产反馈：黄金 $3,842 (+1.42%)、BTC $97,250 (+4.65%)、标普 +1.18%、纳指 +1.75%、DXY 101.85 (-0.58%)。
+
+三、【近 48 小时关键新闻提炼】
+1. 银行准备金重回 3.16 万亿上方，年末钱荒尾部风险彻底出清。
+2. 头部云巨头投资级债券获 4 倍超额认购，AI 信用挤出担忧显著缓解。
+
+四、【信号冲突检测（防单一视角误判）】
+总量水池、资金管道、信用利差与跨资产价格四大维度完全同向共振，无任何底层背离信号，属于高胜率顺风窗口。
+
+五、【未来 7 天日历雷区】
+• 12 月 31 日：跨年单日例行监管考核，可能带来轻微单日利率波动。
+• 2027 年 1 月 15 日：新一轮预估税款缴纳与 Q1 发债抽水起点。
+
+六、【多空双视角推演】
+• 多头成立前提：弱美元 + 充裕准备金 + 低信用利差组合维持，支撑年末圣诞行情延续。
+• 反方杀跌风险（证伪条件）：VIX 处于 13.6 低位，需防跨年后 Q1 TGA 回补预期提前抢跑。
+
+七、【美股科技/AI、黄金与比特币交易映射】
+• 美股科技/AI：顺势持股待涨，紧盯 10Y 收益率 4.30% 移动止盈线。
+• 黄金：弱美元下趋势做多，关注 $3,780 支撑与 $3,900 压力。
+• 比特币：弹性最强，维持现货/低倍顺势多头，跨年前分批锁定部分利润。`
+      },
+
+      severe: {
+        generated_at_utc: "2026-12-16 20:05 UTC",
+        generated_at_bj: "2026-12-17 04:05 北京时间 (盘中急报)",
+        model: "gemini-4-hydrogen",
+        system_alert_level: "RED",
+        red_alerts: [
+          "商业银行准备金跌破 2.90T 红线（最新 2.84T）",
+          "隔夜钱荒红警：SOFR 高于 EFFR 达 24.0 bps",
+          "银行紧急向美联储借钱：最新 SRF 用量达 58.0B",
+          "投资级信用利差显著走阔：IG OAS 1.34%",
+          "黄金流动性杀跌红警：单日大跌 -2.85%（现价 3510.0）",
+          "比特币流动性急杀红警：单日大跌 -6.40%（现价 $81,200）",
+          "股金币三杀（典型美元荒补保证金信号）：BTC(-6.40%)、黄金(-2.85%)、标普(-2.15%) 同步下挫"
+        ],
+        yellow_alerts: [
+          "ON RRP 流动性缓冲垫近乎耗尽（仅剩 0.32B）"
+        ],
+        metrics: {
+          tga_billions: 995.0,
+          tga_change_b: 54.2,
+          tga_series: [
+            { date: "12-10", value: 935.4 },
+            { date: "12-12", value: 948.0 },
+            { date: "12-15", value: 940.8 },
+            { date: "12-16", value: 995.0 }
+          ],
+          bank_reserves_t: 2.84,
+          reserves_series: [
+            { date: "11-25", value: 2.93 },
+            { date: "12-02", value: 2.91 },
+            { date: "12-09", value: 2.89 },
+            { date: "12-16", value: 2.84 }
+          ],
+          on_rrp_b: 0.32,
+          sofr: 4.78,
+          effr: 4.54,
+          sofr_effr_spread_bps: 24.0,
+          srf_latest_b: 58.0,
+          srf_series: [
+            { date: "12-10", value: 26.0 },
+            { date: "12-12", value: 39.0 },
+            { date: "12-15", value: 49.5 },
+            { date: "12-16", value: 58.0 }
+          ],
+          buybacks_latest: { date: "2026-12-16", submitted_b: 91.2, accepted_b: 6.0, multiple: 15.20 },
+          us10y: 4.72,
+          us2y: 4.56,
+          ig_oas_pct: 1.34,
+          hy_oas_pct: 4.18,
+          credit_series: [
+            { date: "12-10", ig: 1.16, hy: 3.66 },
+            { date: "12-12", ig: 1.24, hy: 3.88 },
+            { date: "12-15", ig: 1.29, hy: 4.02 },
+            { date: "12-16", ig: 1.34, hy: 4.18 }
+          ]
+        },
+        market: {
+          gold_futures: { last: 3510.0, chg_pct: -2.85 },
+          btc_usd: { last: 81200.0, chg_pct: -6.40 },
+          sp500: { last: 5740.0, chg_pct: -2.15 },
+          nasdaq100: { last: 19820.0, chg_pct: -2.90 },
+          dxy: { last: 106.20, chg_pct: 0.85 },
+          vix: { last: 26.8, chg_pct: 24.6 }
+        },
+        calendar_reminders: [
+          "企业缴税单日抽水超 $54B，准备金实质击穿 $2.90T 红线，处于极端敏感期。",
+          "密切盯防纽约联储是否临时加开额外正回购操作或发表紧急安抚声明。"
+        ],
+        news: [
+          { source: "Macro_Plumbing", title: "URGENT: SOFR spikes 24 bps over EFFR as SRF emergency borrowing hits record $58B", pubDate: "Dec 16" },
+          { source: "Gold_BTC_Liquidity", title: "Gold tumbles 2.85% and Bitcoin plunges 6.4% in broad cross-asset margin call selloff", pubDate: "Dec 16" },
+          { source: "AI_Credit_Banks", title: "Two hyperscale AI data center bond deals pulled as IG OAS widens to 134 bps", pubDate: "Dec 16" },
+          { source: "Fed_Official", title: "Fed desk closely monitoring money market conditions ahead of year-end settlement", pubDate: "Dec 16" }
+        ],
+        ai_report_text: `一、【红绿灯总评级】
+🔴 红灯极危（全维失守与跨资产流动性挤兑）
+核心警报：企业缴税抽水导致准备金跌穿 $2.90T 红线至 $2.84T，SOFR-EFFR 利差飙至 +24 bps、SRF 爆借 $58B，市场全面爆发“股金币三杀 + 美元飙涨”无差别去杠杆。
+
+二、【四维数据与跨资产速览】
+• 总量水池：TGA 飙升至 $995.0B（单日抽水 $54.2B）；准备金 $2.84T（跌破 2.90T 红线）；ON RRP $0.32B。
+• 资金管道：SOFR 4.78% vs EFFR 4.54%（利差 +24.0 bps）；SRF 单日 $58.0B；回购报售倍数 15.20x。
+• 信用与利率：US10Y 4.72%，IG OAS 1.34%，HY OAS 4.18%。
+• 跨资产反馈：黄金 -2.85% ($3,510)、BTC -6.40% ($81,200)、标普 -2.15%、纳指 -2.90%、DXY +0.85% (106.20)、VIX 26.8。
+
+三、【近 48 小时关键新闻提炼】
+1. 隔夜回购市场告急，银行单日向美联储 SRF 借入创纪录 $580 亿现金。
+2. 两笔超大规模 AI 数据中心发债被迫推迟，一级信用市场出现冻结苗头。
+
+四、【信号冲突检测（防单一视角误判）】
+无冲突，四维指标全面共振恶化，资产相关性趋向 1.0（无差别抛售换美元），必须严格执行全面现金为王策略。
+
+五、【未来 7 天日历雷区】
+• 随时防范纽约联储盘中紧急流动性干预公告。
+• 12 月 17 日：20 年期美债拍卖（检验长端承接力）。
+
+六、【多空双视角推演】
+• 多头成立前提：极端钱荒正逼近美联储痛点，一旦央行宣布紧急扩量回购或重启国库券购买，黄金与 BTC 将迎来暴力 V 型反转。
+• 反方杀跌风险（证伪条件）：在央行正式兜底前的真空期内，任何左侧加杠杆抄底均面临二次强平风险。
+
+七、【美股科技/AI、黄金与比特币交易映射】
+• 美股科技/AI：全面清杠杆、保留现金，等待 VIX 见顶回落与 SOFR 利差收窄。
+• 黄金：正经历典型的流动性错杀，避开急杀段，备好子弹等美联储干预落地后右侧介入。
+• 比特币：清零合约杠杆，严防极端插针，关注 $78,000–$80,000 清算带与 SRF 拐点。`
+      }
+    };
+
+    // ==================== 全局状态 ====================
+    const state = {
+      data: SCENARIOS.current,
+      scenarioKey: 'current',
+      sourceLabel: '演示模式',
+      poolTab: 'tga', // 'tga' | 'reserves'
+      newsFilter: 'ALL',
+      aiAllExpanded: false,
+      charts: { pool: null, plumbing: null, credit: null }
+    };
+
+    // ==================== 工具函数 ====================
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toast-container');
+      const cls = {
+        success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+        error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+        info: 'bg-slate-900/95 border-sky-500/50 text-sky-200'
+      }[type] || 'bg-slate-900/95 border-sky-500/50 text-sky-200';
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl border text-xs font-medium shadow-xl backdrop-blur-md transition-all duration-300 ${cls}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    function copyTextSafely(text, okMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast(okMsg, 'success');
+          return;
+        }
+      } catch (e) {}
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(okMsg, 'success'))
+          .catch(() => showToast('复制失败，请手动复制', 'error'));
+      } else {
+        showToast('当前环境限制自动复制', 'error');
+      }
+    }
+
+    function destroyChart(key) {
+      if (state.charts[key]) {
+        state.charts[key].destroy();
+        state.charts[key] = null;
+      }
+    }
+
+    // ==================== 渲染 Header 与 Section 1 概览 ====================
+    function renderHeaderAndOverview() {
+      const d = state.data;
+      const lvl = (d.system_alert_level || 'YELLOW').toUpperCase();
+      const reds = d.red_alerts || [];
+      const yellows = d.yellow_alerts || [];
+
+      document.getElementById('header-timestamp').textContent = d.generated_at_bj || d.generated_at_utc || '--';
+      const srcEl = document.getElementById('header-source-badge');
+      srcEl.textContent = state.sourceLabel;
+      srcEl.className = state.sourceLabel === '实时数据'
+        ? 'px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 shrink-0 font-medium'
+        : 'px-1.5 py-0.2 rounded bg-slate-800/90 text-slate-300 border border-slate-700/70 shrink-0';
+
+      const pill = document.getElementById('header-status-pill');
+      const dot = document.getElementById('header-status-dot');
+      const pillTxt = document.getElementById('header-status-text');
+      const banner = document.getElementById('overview-banner');
+      const levelBadge = document.getElementById('banner-level-badge');
+
+      if (lvl === 'RED') {
+        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border shrink-0 bg-rose-500/15 text-rose-300 border-rose-500/40';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse';
+        pillTxt.textContent = '🔴 红灯';
+        banner.className = 'rounded-2xl border border-rose-500/40 bg-[#0f172a]/95 p-4 sm:p-5 glow-red transition-all';
+        levelBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border bg-rose-500/15 text-rose-300 border-rose-500/40';
+        levelBadge.textContent = '🔴 红灯 · 流动性挤兑警报';
+      } else if (lvl === 'GREEN') {
+        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border shrink-0 bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
+        pillTxt.textContent = '🟢 绿灯';
+        banner.className = 'rounded-2xl border border-emerald-500/35 bg-[#0f172a]/95 p-4 sm:p-5 glow-green transition-all';
+        levelBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border bg-emerald-500/15 text-emerald-300 border-emerald-500/35';
+        levelBadge.textContent = '🟢 绿灯 · 宽松共振';
+      } else {
+        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border shrink-0 bg-amber-500/15 text-amber-300 border-amber-500/40';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse';
+        pillTxt.textContent = '🟡 黄灯';
+        banner.className = 'rounded-2xl border border-amber-500/35 bg-[#0f172a]/95 p-4 sm:p-5 glow-amber transition-all';
+        levelBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border bg-amber-500/15 text-amber-300 border-amber-500/35';
+        levelBadge.textContent = '🟡 黄灯 · 总量与管道背离';
+      }
+
+      document.getElementById('banner-model-tag').textContent = `AI: ${d.model || 'gemini-4-hydrogen'}`;
+      // 从 ai_report_text 第一段提取核心一句话，若无则用默认描述
+      const firstLines = (d.ai_report_text || '').split('\n').map(s => s.trim()).filter(Boolean);
+      const summaryLine = firstLines.find(l => l.startsWith('核心')) || firstLines[2] || firstLines[1] || '四维宏观流动性实时监控中。';
+      document.getElementById('banner-summary').textContent = summaryLine;
+
+      document.getElementById('red-count').textContent = reds.length;
+      document.getElementById('yellow-count').textContent = yellows.length;
+
+      const alertsEl = document.getElementById('alerts-container');
+      if (!reds.length && !yellows.length) {
+        alertsEl.innerHTML = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">🟢 当前未触发任何红灯或黄灯硬规则阈值警报</span>`;
+      } else {
+        alertsEl.innerHTML = [
+          ...reds.map(r => `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs bg-rose-500/15 text-rose-200 border border-rose-500/35"><span class="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0"></span>${escapeHtml(r)}</span>`),
+          ...yellows.map(y => `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs bg-amber-500/12 text-amber-200 border border-amber-500/30"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>${escapeHtml(y)}</span>`)
+        ].join('');
+      }
+
+      // 动态计算信号冲突拔河条
+      renderTugOfWar(d.metrics);
+
+      // 日历雷区
+      const cal = d.calendar_reminders || [];
+      document.getElementById('calendar-list').innerHTML = cal.length
+        ? cal.map(c => `<li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5 shrink-0">•</span><span>${escapeHtml(c)}</span></li>`).join('')
+        : `<li class="text-slate-400">未来 7 天暂无重大税期或结算窗口提醒。</li>`;
+
+      // 高亮情景按钮
+      document.querySelectorAll('.scenario-btn').forEach(btn => {
+        const active = btn.dataset.scenario === state.scenarioKey;
+        btn.className = active
+          ? 'scenario-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-sky-300 border border-sky-500/40 cursor-pointer'
+          : 'scenario-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent cursor-pointer';
+      });
+      document.querySelectorAll('.drawer-scenario-btn').forEach(btn => {
+        const active = btn.dataset.scenario === state.scenarioKey;
+        btn.className = active
+          ? 'drawer-scenario-btn px-3 py-2.5 rounded-xl text-xs font-medium border text-left bg-sky-500/15 text-sky-200 border-sky-500/50 cursor-pointer'
+          : 'drawer-scenario-btn px-3 py-2.5 rounded-xl text-xs font-medium border text-left bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700 cursor-pointer';
+      });
+    }
+
+    function renderTugOfWar(m) {
+      let poolScore = 50;
+      let plumbingStress = 20;
+      const leftReasons = [];
+      const rightReasons = [];
+
+      // 总量水池评分
+      if (m.tga_billions <= 880) {
+        poolScore += 25;
+        leftReasons.push(`TGA 降至 $${m.tga_billions}B，接近 $850B 财政放水目标`);
+      } else if (m.tga_billions <= 960) {
+        poolScore += 10;
+        leftReasons.push(`TGA 余额 $${m.tga_billions}B，距年底 $850B 目标仍有释放空间`);
+      } else {
+        poolScore -= 15;
+        rightReasons.push(`TGA 高企于 $${m.tga_billions}B，短期财政抽水压制明显`);
+      }
+
+      if (m.bank_reserves_t >= 3.05) {
+        poolScore += 20;
+        leftReasons.push(`银行准备金 $${m.bank_reserves_t}T，处于充裕安全区`);
+      } else if (m.bank_reserves_t >= 2.90) {
+        plumbingStress += 15;
+        rightReasons.push(`准备金 $${m.bank_reserves_t}T 逼近 $2.90T 红线，释放资金被迫补坑`);
+      } else {
+        plumbingStress += 35;
+        rightReasons.push(`准备金跌穿 $2.90T 红线（$${m.bank_reserves_t}T），流动性告急`);
+      }
+
+      if (m.on_rrp_b < 20) {
+        plumbingStress += 15;
+        rightReasons.push(`ON RRP 仅剩 $${m.on_rrp_b}B，流动性缓冲垫近乎归零`);
+      } else {
+        poolScore += 10;
+        leftReasons.push(`ON RRP 余额 $${m.on_rrp_b}B，具备一定缓冲垫`);
+      }
+
+      // 资金管道与信用压力评分
+      if (m.sofr_effr_spread_bps >= 15) {
+        plumbingStress += 30;
+        rightReasons.push(`SOFR-EFFR 利差飙至 +${m.sofr_effr_spread_bps} bps（隔夜钱荒红警）`);
+      } else if (m.sofr_effr_spread_bps >= 8) {
+        plumbingStress += 18;
+        rightReasons.push(`SOFR-EFFR 利差 +${m.sofr_effr_spread_bps} bps（隔夜融资偏紧）`);
+      } else {
+        leftReasons.push(`SOFR-EFFR 利差仅 +${m.sofr_effr_spread_bps} bps，回购管道顺畅`);
+      }
+
+      if (m.srf_latest_b >= 20) {
+        plumbingStress += 25;
+        rightReasons.push(`SRF 应急借钱达 $${m.srf_latest_b}B，银行现金渴求强烈`);
+      } else if (m.srf_latest_b >= 5) {
+        plumbingStress += 12;
+        rightReasons.push(`SRF 工具动用 $${m.srf_latest_b}B，局部融资摩擦升温`);
+      }
+
+      const bbMult = m.buybacks_latest?.multiple || 0;
+      if (bbMult >= 8) {
+        plumbingStress += 20;
+        rightReasons.push(`美债回购报售倍数高达 ${bbMult}x（$${m.buybacks_latest.submitted_b}B 抢卖换现金）`);
+      }
+
+      if (m.ig_oas_pct >= 1.20) {
+        plumbingStress += 20;
+        rightReasons.push(`IG OAS 走阔至 ${m.ig_oas_pct}%，AI 发债与信用挤出加剧`);
+      } else if (m.ig_oas_pct >= 1.05) {
+        plumbingStress += 10;
+        rightReasons.push(`IG OAS 升至 ${m.ig_oas_pct}%，企业债信用利差承压`);
+      }
+
+      poolScore = Math.max(10, poolScore);
+      plumbingStress = Math.max(10, plumbingStress);
+      const total = poolScore + plumbingStress;
+      const leftPct = Math.round((poolScore / total) * 100);
+      const rightPct = 100 - leftPct;
+
+      document.getElementById('tug-left-pct').textContent = `${leftPct}%`;
+      document.getElementById('tug-right-pct').textContent = `${rightPct}%`;
+      document.getElementById('tug-bar-left').style.width = `${leftPct}%`;
+      document.getElementById('tug-bar-right').style.width = `${rightPct}%`;
+
+      const badge = document.getElementById('tug-verdict-badge');
+      if (rightPct >= 65) {
+        badge.textContent = '管道压力一票否决（防御优先）';
+        badge.className = 'px-2.5 py-0.5 rounded-lg text-xs font-semibold border bg-rose-500/15 text-rose-300 border-rose-500/35';
+      } else if (rightPct >= 45) {
+        badge.textContent = '总量与管道拉锯（谨慎观察）';
+        badge.className = 'px-2.5 py-0.5 rounded-lg text-xs font-semibold border bg-amber-500/15 text-amber-300 border-amber-500/35';
+      } else {
+        badge.textContent = '总量与管道顺风共振（进攻窗口）';
+        badge.className = 'px-2.5 py-0.5 rounded-lg text-xs font-semibold border bg-emerald-500/15 text-emerald-300 border-emerald-500/35';
+      }
+
+      document.getElementById('tug-left-reasons').innerHTML = leftReasons.length
+        ? leftReasons.map(x => `<li>▸ ${escapeHtml(x)}</li>`).join('')
+        : '<li class="text-slate-500">当前缺乏明显的总量宽松牵引力</li>';
+      document.getElementById('tug-right-reasons').innerHTML = rightReasons.length
+        ? rightReasons.map(x => `<li>▸ ${escapeHtml(x)}</li>`).join('')
+        : '<li class="text-slate-500">底层资金管道与信用利差运行平稳</li>';
+    }
+
+    // ==================== 渲染 Section 2: 四维核心 KPI 与 3 张图表 ====================
+    function renderMacroKpis() {
+      const m = state.data.metrics;
+      const curveBps = Math.round((m.us10y - m.us2y) * 100);
+      const bb = m.buybacks_latest || {};
+
+      const cards = [
+        {
+          label: '财政部 TGA 余额',
+          val: `$${m.tga_billions.toFixed(1)}B`,
+          sub: `单日 ${m.tga_change_b >= 0 ? '+' : ''}${m.tga_change_b.toFixed(1)}B · 目标$850B`,
+          tone: m.tga_billions > 980 ? 'amber' : 'sky'
+        },
+        {
+          label: '商业银行准备金',
+          val: `$${m.bank_reserves_t.toFixed(2)}T`,
+          sub: m.bank_reserves_t < 2.90 ? '跌破 2.90T 红线' : (m.bank_reserves_t < 3.00 ? '逼近 2.90T 警戒线' : '处于充裕安全区'),
+          tone: m.bank_reserves_t < 2.90 ? 'red' : (m.bank_reserves_t < 3.00 ? 'amber' : 'green')
+        },
+        {
+          label: 'ON RRP 蓄水池',
+          val: `$${m.on_rrp_b.toFixed(2)}B`,
+          sub: m.on_rrp_b < 20 ? '缓冲垫近乎耗尽' : '缓冲垫正常',
+          tone: m.on_rrp_b < 20 ? 'amber' : 'green'
+        },
+        {
+          label: 'SOFR - EFFR 利差',
+          val: `${m.sofr_effr_spread_bps >= 0 ? '+' : ''}${m.sofr_effr_spread_bps.toFixed(1)} bp`,
+          sub: `SOFR ${m.sofr.toFixed(2)}% / EFFR ${m.effr.toFixed(2)}%`,
+          tone: m.sofr_effr_spread_bps >= 15 ? 'red' : (m.sofr_effr_spread_bps >= 8 ? 'amber' : 'green')
+        },
+        {
+          label: 'SRF 应急借钱',
+          val: `$${m.srf_latest_b.toFixed(1)}B`,
+          sub: m.srf_latest_b >= 20 ? '银行紧急向美联储借钱' : (m.srf_latest_b >= 5 ? '出现明显动用' : '管道顺畅'),
+          tone: m.srf_latest_b >= 20 ? 'red' : (m.srf_latest_b >= 5 ? 'amber' : 'green')
+        },
+        {
+          label: '美债回购报售倍数',
+          val: `${(bb.multiple || 0).toFixed(2)}x`,
+          sub: `报售 $${bb.submitted_b || 0}B / 买 $${bb.accepted_b || 0}B`,
+          tone: (bb.multiple || 0) >= 8 ? 'red' : ((bb.multiple || 0) >= 5 ? 'amber' : 'green')
+        },
+        {
+          label: '10Y 美债 / 10Y-2Y',
+          val: `${m.us10y.toFixed(2)}%`,
+          sub: `2Y ${m.us2y.toFixed(2)}% · 利差 ${curveBps >= 0 ? '+' : ''}${curveBps}bp`,
+          tone: m.us10y >= 4.60 ? 'red' : 'sky'
+        },
+        {
+          label: 'IG OAS / HY OAS',
+          val: `${m.ig_oas_pct.toFixed(2)}%`,
+          sub: `HY OAS ${m.hy_oas_pct.toFixed(2)}% (AI债温度计)`,
+          tone: m.ig_oas_pct >= 1.20 ? 'red' : (m.ig_oas_pct >= 1.05 ? 'amber' : 'green')
+        }
+      ];
+
+      const toneValCls = {
+        red: 'text-rose-400',
+        amber: 'text-amber-400',
+        green: 'text-emerald-400',
+        sky: 'text-sky-300'
+      };
+      const toneBorderCls = {
+        red: 'border-rose-500/35',
+        amber: 'border-amber-500/30',
+        green: 'border-slate-800',
+        sky: 'border-slate-800'
+      };
+
+      document.getElementById('macro-kpi-grid').innerHTML = cards.map(c => `
+        <div class="rounded-2xl bg-[#0f172a]/95 border ${toneBorderCls[c.tone]} p-3 sm:p-3.5 flex flex-col justify-between">
+          <div class="text-[11px] text-slate-400 truncate">${escapeHtml(c.label)}</div>
+          <div class="text-lg sm:text-xl font-bold font-mono tabular-nums ${toneValCls[c.tone]} mt-1">${escapeHtml(c.val)}</div>
+          <div class="text-[10px] sm:text-[11px] font-mono text-slate-400 mt-1 truncate" title="${escapeHtml(c.sub)}">${escapeHtml(c.sub)}</div>
+        </div>
+      `).join('');
+    }
+
+    const baseChartOptions = {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          labels: { color: '#94a3b8', font: { size: 10, family: 'Inter' }, boxWidth: 10, usePointStyle: true }
+        },
+        tooltip: {
+          backgroundColor: 'rgba(15, 23, 42, 0.96)',
+          titleColor: '#f1f5f9',
+          bodyColor: '#cbd5e1',
+          borderColor: '#334155',
+          borderWidth: 1,
+          padding: 8,
+          titleFont: { family: 'JetBrains Mono', size: 11 },
+          bodyFont: { family: 'JetBrains Mono', size: 11 }
+        }
+      }
+    };
+
+    function renderPoolChart() {
+      const m = state.data.metrics;
+      document.querySelectorAll('.pool-tab-btn').forEach(btn => {
+        const active = btn.dataset.poolTab === state.poolTab;
+        btn.className = active
+          ? 'pool-tab-btn px-2 py-1 rounded-md font-semibold bg-sky-500/20 text-sky-300 cursor-pointer'
+          : 'pool-tab-btn px-2 py-1 rounded-md font-medium text-slate-400 hover:text-slate-200 cursor-pointer';
+      });
+
+      destroyChart('pool');
+      const ctx = document.getElementById('chart-pool').getContext('2d');
+
+      if (state.poolTab === 'tga') {
+        const series = m.tga_series || [];
+        const labels = series.map(x => x.date);
+        state.charts.pool = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'TGA 余额 ($B)',
+                data: series.map(x => x.value),
+                borderColor: '#38bdf8',
+                backgroundColor: 'rgba(56, 189, 248, 0.14)',
+                borderWidth: 2.2,
+                tension: 0.25,
+                fill: true,
+                pointRadius: 3.5
+              },
+              {
+                label: '目标 $850B',
+                data: labels.map(() => 850),
+                borderColor: '#10b981',
+                borderWidth: 1.5,
+                borderDash: [5, 4],
+                pointRadius: 0
+              }
+            ]
+          },
+          options: {
+            ...baseChartOptions,
+            scales: {
+              x: { grid: { color: 'rgba(148,163,184,0.07)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 10 }, maxRotation: 0 } },
+              y: { grid: { color: 'rgba(148,163,184,0.07)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 10 }, callback: v => `$${v}B` } }
+            }
+          }
+        });
+      } else {
+        const series = m.reserves_series || [];
+        const labels = series.map(x => x.date);
+        state.charts.pool = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: '银行准备金 ($T)',
+                data: series.map(x => x.value),
+                borderColor: '#f59e0b',
+                backgroundColor: 'rgba(245, 158, 11, 0.14)',
+                borderWidth: 2.2,
+                tension: 0.25,
+                fill: true,
+                pointRadius: 3.5
+              },
+              {
+                label: '警戒红线 $2.90T',
+                data: labels.map(() => 2.90),
+                borderColor: '#f43f5e',
+                borderWidth: 1.6,
+                borderDash: [5, 4],
+                pointRadius: 0
+              }
+            ]
+          },
+          options: {
+            ...baseChartOptions,
+            scales: {
+              x: { grid: { color: 'rgba(148,163,184,0.07)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 10 }, maxRotation: 0 } },
+              y: {
+                suggestedMin: 2.80,
+                suggestedMax: 3.20,
+                grid: { color: 'rgba(148,163,184,0.07)' },
+                ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 10 }, callback: v => `$${v.toFixed(2)}T` }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function renderPlumbingChart() {
+      const m = state.data.metrics;
+      const bb = m.buybacks_latest || {};
+      const pill = document.getElementById('chart-buyback-pill');
+      pill.textContent = `回购 ${(bb.multiple || 0).toFixed(1)}x`;
+      pill.className = (bb.multiple || 0) >= 8
+        ? 'px-2 py-1 rounded-lg text-[11px] font-mono font-semibold border shrink-0 bg-rose-500/15 text-rose-300 border-rose-500/35'
+        : 'px-2 py-1 rounded-lg text-[11px] font-mono font-semibold border shrink-0 bg-slate-800 text-slate-300 border-slate-700';
+
+      destroyChart('plumbing');
+      const ctx = document.getElementById('chart-plumbing').getContext('2d');
+      const series = m.srf_series || [];
+      const vals = series.map(x => x.value);
+
+      state.charts.plumbing = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: series.map(x => x.date),
+          datasets: [
+            {
+              label: 'SRF 应急借钱 ($B)',
+              data: vals,
+              backgroundColor: vals.map(v => v >= 20 ? 'rgba(244, 63, 94, 0.65)' : 'rgba(56, 189, 248, 0.5)'),
+              borderColor: vals.map(v => v >= 20 ? '#fb7185' : '#38bdf8'),
+              borderWidth: 1.2,
+              borderRadius: 6,
+              barPercentage: 0.55
+            }
+          ]
+        },
+        options: {
+          ...baseChartOptions,
+          scales: {
+            x: { grid: { color: 'rgba(148,163,184,0.07)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 10 }, maxRotation: 0 } },
+            y: { beginAtZero: true, grid: { color: 'rgba(148,163,184,0.07)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 10 }, callback: v => `$${v}B` } }
+          }
+        }
+      });
+    }
+
+    function renderCreditChart() {
+      const m = state.data.metrics;
+      const pill = document.getElementById('chart-credit-pill');
+      pill.textContent = `IG ${m.ig_oas_pct.toFixed(2)}%`;
+      pill.className = m.ig_oas_pct >= 1.20
+        ? 'px-2 py-1 rounded-lg text-[11px] font-mono font-semibold border shrink-0 bg-rose-500/15 text-rose-300 border-rose-500/35'
+        : m.ig_oas_pct >= 1.05
+          ? 'px-2 py-1 rounded-lg text-[11px] font-mono font-semibold border shrink-0 bg-amber-500/15 text-amber-300 border-amber-500/35'
+          : 'px-2 py-1 rounded-lg text-[11px] font-mono font-semibold border shrink-0 bg-emerald-500/15 text-emerald-300 border-emerald-500/35';
+
+      destroyChart('credit');
+      const ctx = document.getElementById('chart-credit').getContext('2d');
+      const series = m.credit_series || [];
+
+      state.charts.credit = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: series.map(x => x.date),
+          datasets: [
+            {
+              label: 'IG OAS (%) 左轴',
+              data: series.map(x => x.ig),
+              yAxisID: 'y',
+              borderColor: '#f59e0b',
+              backgroundColor: 'rgba(245, 158, 11, 0.14)',
+              borderWidth: 2.2,
+              tension: 0.3,
+              fill: true,
+              pointRadius: 3.5
+            },
+            {
+              label: 'HY OAS (%) 右轴',
+              data: series.map(x => x.hy),
+              yAxisID: 'y1',
+              borderColor: '#f43f5e',
+              borderWidth: 1.8,
+              borderDash: [4, 3],
+              tension: 0.3,
+              pointRadius: 3
+            }
+          ]
+        },
+        options: {
+          ...baseChartOptions,
+          scales: {
+            x: { grid: { color: 'rgba(148,163,184,0.07)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 10 }, maxRotation: 0 } },
+            y: { position: 'left', grid: { color: 'rgba(148,163,184,0.07)' }, ticks: { color: '#fbbf24', font: { family: 'JetBrains Mono', size: 10 }, callback: v => `${v.toFixed(2)}%` } },
+            y1: { position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#fb7185', font: { family: 'JetBrains Mono', size: 10 }, callback: v => `${v.toFixed(2)}%` } }
+          }
+        }
+      });
+    }
+
+    // ==================== 渲染 Section 3: 跨资产与共振检测 ====================
+    function renderMarketSection() {
+      const mk = state.data.market || {};
+      const items = [
+        { key: 'gold_futures', name: '黄金期货', sym: 'GC=F', pre: '$', data: mk.gold_futures || { last: 0, chg_pct: 0 } },
+        { key: 'btc_usd', name: '比特币', sym: 'BTC-USD', pre: '$', data: mk.btc_usd || { last: 0, chg_pct: 0 } },
+        { key: 'sp500', name: '标普 500', sym: '^GSPC', pre: '', data: mk.sp500 || { last: 0, chg_pct: 0 } },
+        { key: 'nasdaq100', name: '纳指 100', sym: '^NDX', pre: '', data: mk.nasdaq100 || { last: 0, chg_pct: 0 } },
+        { key: 'dxy', name: '美元指数', sym: 'DXY', pre: '', data: mk.dxy || { last: 0, chg_pct: 0 } },
+        { key: 'vix', name: '恐慌指数', sym: '^VIX', pre: '', data: mk.vix || { last: 0, chg_pct: 0 } }
+      ];
+
+      document.getElementById('market-cards-grid').innerHTML = items.map(it => {
+        const chg = Number(it.data.chg_pct || 0);
+        const isUp = chg >= 0;
+        const isGoldRed = it.key === 'gold_futures' && (chg <= -2.5 || chg >= 3.0);
+        const isBtcRed = it.key === 'btc_usd' && chg <= -5.0;
+        const isRedHit = isGoldRed || isBtcRed;
+
+        const formattedPrice = it.pre + Number(it.data.last || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+
+        return `
+          <div class="rounded-2xl bg-[#0f172a]/95 border ${isRedHit ? 'border-rose-500/60 glow-red' : 'border-slate-800'} p-3 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-semibold text-slate-200 truncate">${it.name}</span>
+              ${isRedHit ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-rose-500 text-white shrink-0">红警</span>' : `<span class="text-[10px] font-mono text-slate-500">${it.sym}</span>`}
+            </div>
+            <div class="mt-2">
+              <div class="text-base sm:text-lg font-bold font-mono tabular-nums text-slate-100">${formattedPrice}</div>
+              <div class="text-xs font-mono font-semibold tabular-nums mt-0.5 ${isUp ? 'text-emerald-400' : 'text-rose-400'}">
+                ${isUp ? '▲ +' : '▼ '}${chg.toFixed(2)}%
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 4 项共振/红线检测
+      const g = Number(mk.gold_futures?.chg_pct || 0);
+      const b = Number(mk.btc_usd?.chg_pct || 0);
+      const s = Number(mk.sp500?.chg_pct || 0);
+      const d = Number(mk.dxy?.chg_pct || 0);
+
+      const checks = [
+        {
+          title: '黄金单边异动红线',
+          rule: '跌 ≥2.5% 或 涨 ≥3.0%',
+          current: `当前 ${g >= 0 ? '+' : ''}${g.toFixed(2)}%`,
+          hit: g <= -2.5 || g >= 3.0
+        },
+        {
+          title: '比特币流动性急杀红线',
+          rule: '单日跌幅 ≥5.0%',
+          current: `当前 ${b >= 0 ? '+' : ''}${b.toFixed(2)}%`,
+          hit: b <= -5.0
+        },
+        {
+          title: '股金币三杀检测',
+          rule: '标普≤-1% & 金≤-1% & BTC≤-3%',
+          current: `标普${s}% · 金${g}% · BTC${b}%`,
+          hit: s <= -1.0 && g <= -1.0 && b <= -3.0
+        },
+        {
+          title: '股金同杀 + 美元走强',
+          rule: '标普≤-1% & 金≤-1% & DXY≥+0.3%',
+          current: `标普${s}% · 金${g}% · DXY${d >= 0 ? '+' : ''}${d}%`,
+          hit: s <= -1.0 && g <= -1.0 && d >= 0.3
+        }
+      ];
+
+      const anyHit = checks.some(c => c.hit);
+      const resBadge = document.getElementById('resonance-status-badge');
+      resBadge.textContent = anyHit ? '🔴 触发红线/挤兑共振' : '🟢 未触发红线共振';
+      resBadge.className = anyHit
+        ? 'px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold border bg-rose-500/20 text-rose-300 border-rose-500/40'
+        : 'px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold border bg-emerald-500/15 text-emerald-300 border-emerald-500/35';
+
+      document.getElementById('resonance-grid').innerHTML = checks.map(c => `
+        <div class="rounded-xl p-3 border ${c.hit ? 'bg-rose-500/15 border-rose-500/45' : 'bg-slate-900/75 border-slate-800'}">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-xs font-semibold ${c.hit ? 'text-rose-200' : 'text-slate-200'}">${c.title}</span>
+            <span class="font-mono text-[10px] px-1.5 py-0.5 rounded ${c.hit ? 'bg-rose-500 text-white font-bold' : 'bg-slate-800 text-slate-400'}">${c.hit ? '触发' : '安全'}</span>
+          </div>
+          <div class="text-[11px] font-mono text-slate-400">${c.rule}</div>
+          <div class="text-[11px] font-mono mt-1 ${c.hit ? 'text-rose-200 font-semibold' : 'text-slate-300'}">${c.current}</div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== 渲染 Section 4: AI 7段式手风琴简报 ====================
+    function parseAiReportSections(rawText) {
+      const text = (rawText || '').trim();
+      if (!text) return [];
+      const regex = /(?=^[一二三四五六七]、)/m;
+      const parts = text.split(regex).map(p => p.trim()).filter(Boolean);
+      if (parts.length <= 1) {
+        return [{ title: 'AI 宏观流动性综合分析简报', body: text, idx: 0 }];
+      }
+      return parts.map((block, idx) => {
+        const lines = block.split('\n');
+        const title = lines[0].trim();
+        const body = lines.slice(1).join('\n').trim();
+        return { title, body, idx };
+      });
+    }
+
+    function renderAiReport() {
+      const sections = parseAiReportSections(state.data.ai_report_text);
+      const isDesktop = window.innerWidth >= 768;
+      // 手机端默认展开第 1、2、4、7 段（索引 0, 1, 3, 6），桌面端全部展开
+      const defaultOpenSet = new Set([0, 1, 3, 6]);
+      state.aiAllExpanded = isDesktop;
+      document.getElementById('toggle-all-ai-btn').textContent = isDesktop ? '全部收起' : '全部展开';
+
+      const container = document.getElementById('ai-accordion-container');
+      container.innerHTML = sections.map((sec, idx) => {
+        const isOpen = isDesktop || defaultOpenSet.has(idx);
+        return `
+          <div class="ai-acc-card rounded-2xl border border-slate-800/90 bg-[#0f172a]/95 overflow-hidden">
+            <button type="button" class="ai-acc-trigger w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-slate-800/40 transition-colors cursor-pointer" aria-expanded="${isOpen}">
+              <span class="text-xs sm:text-sm font-bold text-slate-100 leading-snug">${escapeHtml(sec.title)}</span>
+              <svg class="ai-acc-icon w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </button>
+            <div class="ai-acc-body px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-wrap border-t border-slate-800/60 ${isOpen ? '' : 'hidden'}">${escapeHtml(sec.body)}</div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.ai-acc-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const body = btn.nextElementSibling;
+          const icon = btn.querySelector('.ai-acc-icon');
+          const willOpen = body.classList.contains('hidden');
+          body.classList.toggle('hidden');
+          icon.classList.toggle('rotate-180', willOpen);
+          btn.setAttribute('aria-expanded', String(willOpen));
+        });
+      });
+    }
+
+    // ==================== 渲染 Section 5: 宏观新闻雷达 ====================
+    function renderNews() {
+      const all = state.data.news || [];
+      const filtered = state.newsFilter === 'ALL'
+        ? all
+        : all.filter(n => (n.source || '').toLowerCase().includes(state.newsFilter.toLowerCase()));
+
+      document.getElementById('news-count-badge').textContent = `${filtered.length} 条`;
+
+      document.querySelectorAll('.news-filter-btn').forEach(btn => {
+        const active = btn.dataset.newsFilter === state.newsFilter;
+        btn.className = active
+          ? 'news-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-sky-500/20 text-sky-300 border border-sky-500/40 cursor-pointer'
+          : 'news-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800 cursor-pointer';
+      });
+
+      const list = document.getElementById('news-list-container');
+      if (!filtered.length) {
+        list.innerHTML = `<div class="py-8 text-center text-xs text-slate-500">该信源分类下暂无最新新闻</div>`;
+        return;
+      }
+
+      const tagStyle = (src) => {
+        if (src.includes('Fed')) return 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30';
+        if (src.includes('Plumbing')) return 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+        if (src.includes('AI')) return 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+        if (src.includes('Gold')) return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+        return 'bg-slate-800 text-slate-300 border-slate-700';
+      };
+
+      list.innerHTML = filtered.map(n => `
+        <article class="py-3 first:pt-1 last:pb-1 space-y-1">
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <span class="px-2 py-0.5 rounded border font-mono ${tagStyle(n.source || '')}">${escapeHtml(n.source || 'RSS')}</span>
+            <span class="font-mono text-slate-500 shrink-0">${escapeHtml(n.pubDate || '')}</span>
+          </div>
+          <h4 class="text-xs sm:text-sm font-medium text-slate-100 leading-snug">${escapeHtml(n.title)}</h4>
+        </article>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderHeaderAndOverview();
+      renderMacroKpis();
+      renderPoolChart();
+      renderPlumbingChart();
+      renderCreditChart();
+      renderMarketSection();
+      renderAiReport();
+      renderNews();
+    }
+
+    // ==================== 手机端底部导航高亮联动 ====================
+    function setupScrollSpy() {
+      const navLinks = document.querySelectorAll('.mobile-nav-item');
+      const sections = ['sec-overview', 'sec-macro', 'sec-market', 'sec-ai', 'sec-news']
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+
+      const setActive = (id) => {
+        navLinks.forEach(a => {
+          const hit = a.dataset.navTarget === id;
+          a.className = hit
+            ? 'mobile-nav-item flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-sky-400'
+            : 'mobile-nav-item flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-slate-400';
+        });
+      };
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) setActive(entry.target.id);
+          });
+        }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.05 });
+        sections.forEach(sec => io.observe(sec));
+      }
+
+      navLinks.forEach(a => {
+        a.addEventListener('click', () => setActive(a.dataset.navTarget));
+      });
+    }
+
+    // ==================== 事件绑定 ====================
+    function bindEvents() {
+      const drawer = document.getElementById('control-drawer');
+      const openDrawer = () => { drawer.classList.remove('hidden'); drawer.classList.add('flex'); };
+      const closeDrawer = () => { drawer.classList.add('hidden'); drawer.classList.remove('flex'); };
+
+      document.getElementById('open-drawer-btn').addEventListener('click', openDrawer);
+      document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
+      drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
+
+      // 切换情景（桌面端 + 抽屉内）
+      document.querySelectorAll('.scenario-btn, .drawer-scenario-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.scenario;
+          if (!SCENARIOS[key]) return;
+          state.scenarioKey = key;
+          state.data = SCENARIOS[key];
+          state.sourceLabel = '演示模式';
+          renderAll();
+          closeDrawer();
+          showToast('已切换情景视图', 'info');
+        });
+      });
+
+      // 图表 1 Tab 切换
+      document.querySelectorAll('.pool-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.poolTab = btn.dataset.poolTab;
+          renderPoolChart();
+        });
+      });
+
+      // 新闻筛选
+      document.querySelectorAll('.news-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.newsFilter = btn.dataset.newsFilter;
+          renderNews();
+        });
+      });
+
+      // AI 简报全部展开/收起
+      document.getElementById('toggle-all-ai-btn').addEventListener('click', () => {
+        state.aiAllExpanded = !state.aiAllExpanded;
+        document.getElementById('toggle-all-ai-btn').textContent = state.aiAllExpanded ? '全部收起' : '全部展开';
+        document.querySelectorAll('.ai-acc-card').forEach(card => {
+          const body = card.querySelector('.ai-acc-body');
+          const icon = card.querySelector('.ai-acc-icon');
+          const btn = card.querySelector('.ai-acc-trigger');
+          body.classList.toggle('hidden', !state.aiAllExpanded);
+          icon.classList.toggle('rotate-180', state.aiAllExpanded);
+          btn.setAttribute('aria-expanded', String(state.aiAllExpanded));
+        });
+      });
+
+      // 复制 AI 简报
+      document.getElementById('copy-ai-report-btn').addEventListener('click', () => {
+        copyTextSafely(state.data.ai_report_text || '', '已复制完整 AI 7段式简报');
+      });
+
+      // 复制标准 JSON 模板
+      document.getElementById('copy-schema-btn').addEventListener('click', () => {
+        copyTextSafely(JSON.stringify(state.data, null, 2), '已复制标准 latest_report.json 模板');
+      });
+
+      // 本地文件上传
+      document.getElementById('json-file-input').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          document.getElementById('json-paste-area').value = ev.target.result || '';
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+
+      // 应用导入 JSON
+      document.getElementById('apply-json-btn').addEventListener('click', () => {
+        const errBox = document.getElementById('import-error-box');
+        errBox.classList.add('hidden');
+        const txt = document.getElementById('json-paste-area').value.trim();
+        if (!txt) {
+          errBox.textContent = '请先选择本地文件或粘贴 JSON 内容。';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        try {
+          const parsed = JSON.parse(txt);
+          if (!parsed.metrics || !parsed.market) {
+            throw new Error('JSON 缺少 metrics 或 market 字段，请点击“复制标准 JSON 模板”核对格式。');
+          }
+          state.data = parsed;
+          state.scenarioKey = 'custom';
+          state.sourceLabel = '手动导入';
+          renderAll();
+          closeDrawer();
+          showToast('JSON 导入成功，看板已刷新', 'success');
+        } catch (err) {
+          errBox.textContent = `解析失败：${err.message}`;
+          errBox.classList.remove('hidden');
+        }
+      });
+    }
+
+    // ==================== 启动：优先拉取 ./latest_report.json ====================
+    async function init() {
+      bindEvents();
+      setupScrollSpy();
+      try {
+        const resp = await fetch(`./latest_report.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (resp.ok) {
+          const live = await resp.json();
+          if (live && live.metrics && live.market) {
+            state.data = live;
+            state.scenarioKey = 'live';
+            state.sourceLabel = '实时数据';
+            renderAll();
+            return;
+          }
+        }
+      } catch (_e) {
+        // 本地预览或尚无 latest_report.json 时静默回退至演示数据
+      }
+      state.data = SCENARIOS.current;
+      state.scenarioKey = 'current';
+      state.sourceLabel = '演示模式';
+      renderAll();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
