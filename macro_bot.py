@@ -1,7 +1,8 @@
 import os
+import re
 import json
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from urllib.parse import quote_plus
 import requests
 
@@ -10,18 +11,18 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 TG_BOT_TOKEN = os.getenv("TG_BOT_TOKEN", "").strip()
 TG_CHAT_ID = os.getenv("TG_CHAT_ID", "").strip()
 
-# 默认使用免费额度充足的 gemini-4-hydrogen；未来如绑卡升级，可改成 gemini-4-neon
+# 默认使用免费层 gemini-4-hydrogen；如需绑卡升级满血版可改为 gemini-4-neon
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen").strip()
-# 免费层关闭 Google Search，默认 False 走免费 RSS 新闻流；如换付费层可改为 true 开启双保险
 ENABLE_GOOGLE_SEARCH = os.getenv("ENABLE_GOOGLE_SEARCH", "false").lower() == "true"
-# ALERT_ONLY=true 时：仅在触发“红灯警报”时才推送（用于盘中静默巡检）
+# ALERT_ONLY=true 时：仅在触发“红灯警报”时才调用 AI、推送并刷新网页
 ALERT_ONLY = os.getenv("ALERT_ONLY", "false").lower() == "true"
+OUTPUT_JSON_PATH = "latest_report.json"
 
-HEADERS = {"User-Agent": "Mozilla/5.0 (MacroLiquidityMonitor/3.0)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (MacroLiquidityMonitor/3.1)"}
 
 
 def safe_call(name: str, func):
-    """单源容错包装：某个官网或新闻源临时超时，不拖垮整份日报"""
+    """单源容错包装：某个官网接口临时维护时，不拖垮整份日报"""
     try:
         return func()
     except Exception as exc:
@@ -30,7 +31,7 @@ def safe_call(name: str, func):
 
 
 # ================= 1. 四维官方与市场数据抓取 =================
-def fetch_fred_latest(series_id: str, n: int = 5):
+def fetch_fred_latest(series_id: str, n: int = 10):
     """FRED 公开 CSV 接口，免 API Key"""
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
     resp = requests.get(url, headers=HEADERS, timeout=20)
@@ -44,12 +45,12 @@ def fetch_fred_latest(series_id: str, n: int = 5):
 
 
 def fetch_tga_daily():
-    """美国财政部 DTS：每日 TGA 收盘余额（十亿美元）"""
+    """美国财政部 DTS：每日 TGA 收盘余额（单位：十亿美元，最新日期在前）"""
     url = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance"
     params = {
         "filter": "account_type:eq:Treasury General Account (TGA) Closing Balance",
         "sort": "-record_date",
-        "page[size]": 7,
+        "page[size]": 12,
     }
     data = requests.get(url, headers=HEADERS, params=params, timeout=20).json().get("data", [])
     results = []
@@ -66,9 +67,9 @@ def fetch_tga_daily():
 
 
 def fetch_treasury_buybacks():
-    """美国财政部：最新美债回购记录（监测交易商是否恐慌抛老债换现金）"""
+    """美国财政部：最新美债回购操作记录"""
     url = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/buybacks_operations"
-    params = {"sort": "-operation_date", "page[size]": 5}
+    params = {"sort": "-operation_date", "page[size]": 6}
     data = requests.get(url, headers=HEADERS, params=params, timeout=20).json().get("data", [])
     cleaned = []
     for r in data:
@@ -82,8 +83,8 @@ def fetch_treasury_buybacks():
 
 def fetch_nyfed_plumbing():
     """纽约联储官方 API：SOFR、EFFR、SRF（正回购应急借钱）、ON RRP（逆回购蓄水池）"""
-    sofr_j = requests.get("https://markets.newyorkfed.org/api/rates/secured/sofr/last/5.json", headers=HEADERS, timeout=20).json()
-    effr_j = requests.get("https://markets.newyorkfed.org/api/rates/unsecured/effr/last/5.json", headers=HEADERS, timeout=20).json()
+    sofr_j = requests.get("https://markets.newyorkfed.org/api/rates/secured/sofr/last/10.json", headers=HEADERS, timeout=20).json()
+    effr_j = requests.get("https://markets.newyorkfed.org/api/rates/unsecured/effr/last/10.json", headers=HEADERS, timeout=20).json()
     rp_j = requests.get("https://markets.newyorkfed.org/api/rp/all/all/results/lastTwoWeeks.json", headers=HEADERS, timeout=20).json()
 
     ops = rp_j.get("repo", {}).get("operations", [])
@@ -103,10 +104,10 @@ def fetch_nyfed_plumbing():
             srf_ops.append(row)
 
     return {
-        "sofr": [{"date": x["effectiveDate"], "rate": float(x["percentRate"])} for x in sofr_j.get("refRates", [])[:5]],
-        "effr": [{"date": x["effectiveDate"], "rate": float(x["percentRate"])} for x in effr_j.get("refRates", [])[:5]],
-        "srf_recent": srf_ops[:6],
-        "on_rrp_recent": rrp_ops[:6],
+        "sofr": [{"date": x["effectiveDate"], "rate": float(x["percentRate"])} for x in sofr_j.get("refRates", [])[:10]],
+        "effr": [{"date": x["effectiveDate"], "rate": float(x["percentRate"])} for x in effr_j.get("refRates", [])[:10]],
+        "srf_recent": srf_ops[:8],
+        "on_rrp_recent": rrp_ops[:8],
     }
 
 
@@ -123,7 +124,7 @@ def fetch_yahoo_quotes():
     out = {}
     for name, sym in symbols.items():
         try:
-            url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=5d&interval=1d"
+            url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=7d&interval=1d"
             j = requests.get(url, headers=HEADERS, timeout=15).json()
             closes = [c for c in j["chart"]["result"][0]["indicators"]["quote"][0]["close"] if c is not None]
             if len(closes) >= 2:
@@ -136,7 +137,7 @@ def fetch_yahoo_quotes():
     return out
 
 
-# ================= 2. 免费公共新闻雷达（RSS 聚合，替代付费联网搜索） =================
+# ================= 2. 免费公共新闻雷达（RSS 聚合） =================
 def parse_rss_items(url: str, source_tag: str, limit: int = 6):
     resp = requests.get(url, headers=HEADERS, timeout=15)
     resp.raise_for_status()
@@ -144,14 +145,15 @@ def parse_rss_items(url: str, source_tag: str, limit: int = 6):
     items = []
     for item in root.findall(".//item")[:limit]:
         title = (item.findtext("title") or "").strip()
+        link = (item.findtext("link") or "").strip()
         pub_date = (item.findtext("pubDate") or "").strip()
         if title:
-            items.append({"source": source_tag, "title": title, "pubDate": pub_date})
+            items.append({"source": source_tag, "title": title, "link": link, "pubDate": pub_date})
     return items
 
 
 def fetch_macro_news_bundle():
-    """聚合美联储官方公告、CNBC 宏观/金融频道，以及定向宏观流动性与跨资产新闻流"""
+    """聚合美联储公告、CNBC 宏观/金融频道与定向宏观流动性新闻流"""
     gnews_queries = [
         ("Macro_Plumbing", '("Treasury buyback" OR SOFR OR "repo market" OR "Fed reserves" OR TGA) when:2d'),
         ("AI_Credit_Banks", '("AI debt" OR "data center" bond OR "credit spreads" OR "bank lending" Fed) when:2d'),
@@ -179,7 +181,7 @@ def fetch_macro_news_bundle():
         except Exception as exc:
             print(f"[WARN] RSS({tag}) 获取失败: {exc}")
 
-    return all_news[:32]
+    return all_news[:30]
 
 
 def check_upcoming_calendar():
@@ -245,9 +247,9 @@ def evaluate_hard_alerts(snapshot: dict):
 
     # 4) 投资级企业债利差（AI 债与信用挤出温度计）
     ig = snapshot["3_credit_and_rates"].get("ig_oas_pct")
-    if isinstance(ig, list) and len(ig) >= 2:
+    if isinstance(ig, list) and len(ig) >= 5:
         latest_ig = ig[-1]["value"]
-        week_chg_bps = round((ig[-1]["value"] - ig[0]["value"]) * 100, 1)
+        week_chg_bps = round((ig[-1]["value"] - ig[-5]["value"]) * 100, 1)
         if latest_ig >= 1.20 or week_chg_bps >= 12:
             red_alerts.append(f"投资级信用利差显著走阔：IG OAS {latest_ig}%（近5日变化 {week_chg_bps:+} bps）")
         elif latest_ig >= 1.05 or week_chg_bps >= 6:
@@ -265,7 +267,6 @@ def evaluate_hard_alerts(snapshot: dict):
     s_chg = s_info.get("chg_pct")
     d_chg = d_info.get("chg_pct")
 
-    # 黄金单边异动
     if isinstance(g_chg, (int, float)):
         if g_chg <= -2.5:
             red_alerts.append(f"黄金流动性杀跌红警：单日大跌 {g_chg}%（现价 {g_info.get('last')}）")
@@ -274,7 +275,6 @@ def evaluate_hard_alerts(snapshot: dict):
         elif abs(g_chg) >= 1.5:
             yellow_alerts.append(f"黄金剧烈波动：单日变化 {g_chg:+}%（现价 {g_info.get('last')}）")
 
-    # 比特币单边异动（高弹性美元流动性风向标）
     if isinstance(b_chg, (int, float)):
         if b_chg <= -5.0:
             red_alerts.append(f"比特币流动性急杀红警：单日大跌 {b_chg}%（现价 ${b_info.get('last')}）")
@@ -283,7 +283,6 @@ def evaluate_hard_alerts(snapshot: dict):
         elif b_chg >= 5.0:
             yellow_alerts.append(f"比特币强势异动：单日大涨 +{b_chg}%（现价 ${b_info.get('last')}）")
 
-    # 跨资产共振杀跌检测
     if all(isinstance(x, (int, float)) for x in (b_chg, g_chg, s_chg)):
         if b_chg <= -3.0 and g_chg <= -1.0 and s_chg <= -1.0:
             red_alerts.append(
@@ -314,23 +313,23 @@ def collect_all_macro_data():
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "1_liquidity_pool": {
             "tga_daily": safe_call("TGA", fetch_tga_daily),
-            "bank_reserves_millions": safe_call("WRESBAL", lambda: fetch_fred_latest("WRESBAL", 4)),
-            "fed_total_assets_millions": safe_call("WALCL", lambda: fetch_fred_latest("WALCL", 3)),
+            "bank_reserves_millions": safe_call("WRESBAL", lambda: fetch_fred_latest("WRESBAL", 8)),
+            "fed_total_assets_millions": safe_call("WALCL", lambda: fetch_fred_latest("WALCL", 6)),
         },
         "2_funding_plumbing": {
             "nyfed": safe_call("NYFed", fetch_nyfed_plumbing),
             "treasury_buybacks": safe_call("Buybacks", fetch_treasury_buybacks),
         },
         "3_credit_and_rates": {
-            "us10y": safe_call("DGS10", lambda: fetch_fred_latest("DGS10", 5)),
-            "us2y": safe_call("DGS2", lambda: fetch_fred_latest("DGS2", 5)),
-            "ig_oas_pct": safe_call("IG_OAS", lambda: fetch_fred_latest("BAMLC0A0CM", 5)),
-            "hy_oas_pct": safe_call("HY_OAS", lambda: fetch_fred_latest("BAMLH0A0HYM2", 5)),
+            "us10y": safe_call("DGS10", lambda: fetch_fred_latest("DGS10", 10)),
+            "us2y": safe_call("DGS2", lambda: fetch_fred_latest("DGS2", 10)),
+            "ig_oas_pct": safe_call("IG_OAS", lambda: fetch_fred_latest("BAMLC0A0CM", 10)),
+            "hy_oas_pct": safe_call("HY_OAS", lambda: fetch_fred_latest("BAMLH0A0HYM2", 10)),
         },
         "4_market_check": {
             "yahoo_quotes": safe_call("YahooQuotes", fetch_yahoo_quotes),
-            "fred_broad_usd": safe_call("DTWEXBGS", lambda: fetch_fred_latest("DTWEXBGS", 5)),
-            "fred_vix": safe_call("VIXCLS", lambda: fetch_fred_latest("VIXCLS", 5)),
+            "fred_broad_usd": safe_call("DTWEXBGS", lambda: fetch_fred_latest("DTWEXBGS", 6)),
+            "fred_vix": safe_call("VIXCLS", lambda: fetch_fred_latest("VIXCLS", 6)),
         },
         "5_news_and_calendar": {
             "macro_news_headlines": safe_call("MacroNewsRSS", fetch_macro_news_bundle),
@@ -357,7 +356,7 @@ def analyze_with_gemini(macro_snapshot: dict) -> str:
 - 请把 5_news_and_calendar 中的财经新闻标题与前 4 维硬数据相互印证，重点排查：回购市场钱荒、美债回购异常抛售、AI 数据中心发债挤出效应、银行风控收紧、美联储官员表态，以及黄金/比特币是否已率先计价流动性收紧。
 
 【输出要求】：
-请用简洁、高密度的纯文本中文（不要使用 Markdown 表格，方便手机 Telegram 阅读），严格按以下 7 个板块输出《每日全维宏观流动性总结报告》：
+请用简洁、高密度的纯文本中文（不要使用 Markdown 表格，方便手机阅读），严格按以下 7 个标题开头输出《每日全维宏观流动性总结报告》：
 
 一、【红绿灯总评级】
 结合 0_hard_rule_alerts 硬警报与新闻面，给出 🟢绿灯 / 🟡黄灯 / 🔴红灯，并用两句话点破今天最核心的宏观矛盾。
@@ -405,11 +404,106 @@ def analyze_with_gemini(macro_snapshot: dict) -> str:
     resp.raise_for_status()
     result = resp.json()
     parts = result["candidates"][0].get("content", {}).get("parts", [])
-    report_text = "".join(p.get("text", "") for p in parts).strip()
-    return report_text
+    return "".join(p.get("text", "") for p in parts).strip()
 
 
-# ================= 5. Telegram 推送模块 =================
+# ================= 5. 生成供 GitHub Pages 网页读取的 latest_report.json =================
+def parse_report_sections(report_text: str):
+    """将 7 段式 AI 文本拆分为结构化数组，供网页折叠手风琴渲染"""
+    pattern = re.compile(r"(?m)^([一二三四五六七]、[^\n]+)")
+    matches = list(pattern.finditer(report_text))
+    if not matches:
+        return [{"id": 1, "title": "每日全维宏观流动性总结报告", "content": report_text}]
+
+    sections = []
+    for idx, m in enumerate(matches):
+        start = m.end()
+        end = matches[idx + 1].start() if idx + 1 < len(matches) else len(report_text)
+        title = m.group(1).strip()
+        body = report_text[start:end].strip()
+        sections.append({"id": idx + 1, "title": title, "content": body})
+    return sections
+
+
+def build_web_payload(snapshot: dict, report_text: str):
+    now_utc = datetime.now(timezone.utc)
+    now_bjt = now_utc + timedelta(hours=8)
+
+    tga_list = snapshot["1_liquidity_pool"].get("tga_daily")
+    res_list = snapshot["1_liquidity_pool"].get("bank_reserves_millions")
+    nyfed = snapshot["2_funding_plumbing"].get("nyfed")
+    credit = snapshot["3_credit_and_rates"]
+    quotes = snapshot["4_market_check"].get("yahoo_quotes", {})
+
+    # 提取关键 KPI（兼容单接口异常）
+    tga_latest = tga_list[0]["tga_billions"] if isinstance(tga_list, list) and tga_list else None
+    tga_chg = round(tga_list[0]["tga_billions"] - tga_list[1]["tga_billions"], 2) if isinstance(tga_list, list) and len(tga_list) >= 2 else None
+    res_latest_t = round(res_list[-1]["value"] / 1e6, 3) if isinstance(res_list, list) and res_list else None
+
+    sofr_latest = nyfed["sofr"][0]["rate"] if isinstance(nyfed, dict) and nyfed.get("sofr") else None
+    effr_latest = nyfed["effr"][0]["rate"] if isinstance(nyfed, dict) and nyfed.get("effr") else None
+    spread_bps = round((sofr_latest - effr_latest) * 100, 1) if (sofr_latest is not None and effr_latest is not None) else None
+    srf_latest = nyfed["srf_recent"][0]["accepted_b"] if isinstance(nyfed, dict) and nyfed.get("srf_recent") else None
+    rrp_latest = nyfed["on_rrp_recent"][0]["accepted_b"] if isinstance(nyfed, dict) and nyfed.get("on_rrp_recent") else None
+
+    us10y_list = credit.get("us10y")
+    us2y_list = credit.get("us2y")
+    ig_list = credit.get("ig_oas_pct")
+    hy_list = credit.get("hy_oas_pct")
+
+    sections = parse_report_sections(report_text)
+    headline = sections[0]["content"].splitlines()[0] if sections and sections[0].get("content") else "宏观流动性每日监控更新"
+
+    return {
+        "schema_version": "2.0",
+        "generated_at_utc": now_utc.strftime("%Y-%m-%d %H:%M UTC"),
+        "generated_at_bjt": now_bjt.strftime("%Y-%m-%d %H:%M 北京时间"),
+        "mode": "intraday_alert" if ALERT_ONLY else "daily_brief",
+        "model": GEMINI_MODEL,
+        "level": snapshot["0_hard_rule_alerts"]["system_alert_level"],
+        "headline": headline,
+        "alerts": snapshot["0_hard_rule_alerts"],
+        "kpis": {
+            "tga_billions": tga_latest,
+            "tga_daily_chg_b": tga_chg,
+            "bank_reserves_trillions": res_latest_t,
+            "on_rrp_billions": rrp_latest,
+            "sofr_pct": sofr_latest,
+            "effr_pct": effr_latest,
+            "sofr_effr_spread_bps": spread_bps,
+            "srf_billions": srf_latest,
+            "us10y_pct": us10y_list[-1]["value"] if isinstance(us10y_list, list) and us10y_list else None,
+            "us2y_pct": us2y_list[-1]["value"] if isinstance(us2y_list, list) and us2y_list else None,
+            "ig_oas_pct": ig_list[-1]["value"] if isinstance(ig_list, list) and ig_list else None,
+            "hy_oas_pct": hy_list[-1]["value"] if isinstance(hy_list, list) and hy_list else None,
+            "markets": quotes,
+        },
+        "charts": {
+            "tga_series": list(reversed(tga_list)) if isinstance(tga_list, list) else [],
+            "reserves_series": [
+                {"date": x["date"], "value_t": round(x["value"] / 1e6, 3)}
+                for x in (res_list if isinstance(res_list, list) else [])
+            ],
+            "us10y_series": us10y_list if isinstance(us10y_list, list) else [],
+            "ig_oas_series": ig_list if isinstance(ig_list, list) else [],
+            "sofr_series": list(reversed(nyfed["sofr"])) if isinstance(nyfed, dict) and nyfed.get("sofr") else [],
+            "srf_series": list(reversed(nyfed["srf_recent"])) if isinstance(nyfed, dict) and nyfed.get("srf_recent") else [],
+        },
+        "news": snapshot["5_news_and_calendar"].get("macro_news_headlines", []),
+        "calendar": snapshot["5_news_and_calendar"].get("calendar_reminders", []),
+        "ai_sections": sections,
+        "report_text": report_text,
+        "raw_snapshot": snapshot,
+    }
+
+
+def save_latest_report_json(payload: dict):
+    with open(OUTPUT_JSON_PATH, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    print(f"[INFO] 已成功生成 {OUTPUT_JSON_PATH}")
+
+
+# ================= 6. Telegram 推送模块 =================
 def send_telegram(text: str):
     if not TG_BOT_TOKEN or not TG_CHAT_ID:
         print("[WARN] 未配置 Telegram 密钥，跳过推送。")
@@ -428,13 +522,17 @@ def main():
     snapshot = collect_all_macro_data()
     alerts = snapshot["0_hard_rule_alerts"]
     level = alerts["system_alert_level"]
-    print(f"[INFO] 采集完成，模型={GEMINI_MODEL}，硬规则评级={level}，新闻条数={len(snapshot['5_news_and_calendar'].get('macro_news_headlines', []))}")
+    news_cnt = len(snapshot["5_news_and_calendar"].get("macro_news_headlines", []))
+    print(f"[INFO] 采集完成，模型={GEMINI_MODEL}，硬规则评级={level}，新闻条数={news_cnt}")
 
     if ALERT_ONLY and level != "RED":
-        print("[INFO] 当前为盘中急报模式，未触发红灯警报，静默结束。")
+        print("[INFO] 当前为盘中急报模式，未触发红灯警报，静默结束（保留早报网页数据）。")
         return
 
     report = analyze_with_gemini(snapshot)
+    web_payload = build_web_payload(snapshot, report)
+    save_latest_report_json(web_payload)
+
     prefix = "🚨【盘中红灯急报】🚨\n\n" if ALERT_ONLY else ""
     final_msg = prefix + report
     print(final_msg)
