@@ -44,6 +44,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           RUN_MODE: >-
             ${{
               github.event_name == 'workflow_dispatch' && (inputs.mode || 'daily_brief') ||
