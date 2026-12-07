@@ -2,18 +2,19 @@ name: Daily Macro Liquidity Monitor
 
 on:
   schedule:
-    # 1) 每日全量早报：周一至周五 UTC 22:30（北京时间次日 06:30）
-    - cron: '30 22 * * 1-5'
-    # 2) 盘中红灯巡检：周一至周五 UTC 20:00（北京时间次日 04:00），仅红灯才触发推送与刷新
-    - cron: '0 20 * * 1-5'
-  workflow_dispatch: # 允许在网页随时手动点按钮运行测试
+    # 1) 每日全量日报（含周末）：UTC 22:43 = 北京时间次日 06:43（冷门分钟避开排队高峰）
+    - cron: '43 22 * * *'
+    # 2) 每日红灯巡检（含周末）：UTC 20:17 = 北京时间次日 04:17（仅触发红灯才推送）
+    - cron: '17 20 * * *'
+  workflow_dispatch: # 随时手动点按钮运行测试
 
 permissions:
-  contents: write # 必须开启写入权限，才允许把 latest_report.json 自动推送回仓库
+  contents: write # 允许自动把 latest_report.json 推回仓库更新网页
 
 jobs:
   run-monitor:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -31,7 +32,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-          ALERT_ONLY: ${{ github.event.schedule == '0 20 * * 1-5' && 'true' || 'false' }}
+          ALERT_ONLY: ${{ github.event.schedule == '17 20 * * *' && 'true' || 'false' }}
         run: python macro_bot.py
 
       - name: Commit and push latest_report.json to GitHub Pages
@@ -48,5 +49,5 @@ jobs:
               echo "latest_report.json 无变更，跳过推送"
             fi
           else
-            echo "未生成 latest_report.json（盘中巡检静默结束），跳过推送"
+            echo "未生成 latest_report.json（巡检静默结束），跳过推送"
           fi
