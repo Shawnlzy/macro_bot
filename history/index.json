@@ -1,0 +1,18 @@
+{
+  "updated_at_utc": "2026-12-07 07:32 UTC",
+  "updated_at_bjt": "2026-12-07 15:32 北京时间",
+  "retention_days": 30,
+  "count": 1,
+  "items": [
+    {
+      "id": "2026-12-07_1532_daily_brief",
+      "date": "2026-12-07",
+      "generated_at_bjt": "2026-12-07 15:32 北京时间",
+      "generated_at_utc": "2026-12-07 07:32 UTC",
+      "mode": "daily_brief",
+      "level": "YELLOW",
+      "headline": "🟡黄灯",
+      "file": "history/2026-12-07_1532_daily_brief.json"
+    }
+  ]
+}
