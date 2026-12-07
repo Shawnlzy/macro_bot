@@ -2,14 +2,26 @@ name: Daily Macro Liquidity Monitor
 
 on:
   schedule:
-    # 1) 每日全量日报（含周末）：UTC 22:43 = 北京时间次日 06:43（冷门分钟避开排队高峰）
+    # 1) 每日早间全量复盘（含周末）：UTC 22:43 = 北京时间次日 06:43
     - cron: '43 22 * * *'
-    # 2) 每日红灯巡检（含周末）：UTC 20:17 = 北京时间次日 04:17（仅触发红灯才推送）
-    - cron: '17 20 * * *'
-  workflow_dispatch: # 随时手动点按钮运行测试
+    # 2) 工作日晚间盘前突击：UTC 13:43 = 北京时间 21:43（21:00 SOFR + 21:30 CPI/非农后，22:30 开盘前）
+    - cron: '43 13 * * 1-5'
+    # 3) 24h 静默异动雷达：每 2 小时巡检一次（避开早晚报窗口，仅触线且不在冷却期才推送）
+    - cron: '17 0,2,4,6,8,10,12,16,18,20 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '手动测试模式（默认跑完整早报）'
+        required: false
+        default: 'daily_brief'
+        type: choice
+        options:
+          - daily_brief
+          - premarket_brief
+          - radar_scan
 
 permissions:
-  contents: write # 允许自动把 latest_report.json 推回仓库更新网页
+  contents: write
 
 jobs:
   run-monitor:
@@ -32,22 +44,30 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-          ALERT_ONLY: ${{ github.event.schedule == '17 20 * * *' && 'true' || 'false' }}
+          RUN_MODE: >-
+            ${{
+              github.event_name == 'workflow_dispatch' && (inputs.mode || 'daily_brief') ||
+              (github.event.schedule == '43 13 * * 1-5' && 'premarket_brief') ||
+              (github.event.schedule == '17 0,2,4,6,8,10,12,16,18,20 * * *' && 'radar_scan') ||
+              'daily_brief'
+            }}
         run: python macro_bot.py
 
-      - name: Commit and push latest_report.json to GitHub Pages
+      - name: Commit and push updated JSON files
         run: |
-          if [ -f latest_report.json ]; then
+          CHANGED=0
+          for f in latest_report.json alert_state.json; do
+            if [ -f "$f" ]; then
+              git add "$f"
+              CHANGED=1
+            fi
+          done
+          if [ "$CHANGED" -eq 1 ] && ! git diff --staged --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add latest_report.json
-            if ! git diff --staged --quiet; then
-              git commit -m "chore: update latest_report.json [skip ci]"
-              git pull --rebase origin main || true
-              git push
-            else
-              echo "latest_report.json 无变更，跳过推送"
-            fi
+            git commit -m "chore: update macro report/state [skip ci]"
+            git pull --rebase origin main || true
+            git push
           else
-            echo "未生成 latest_report.json（巡检静默结束），跳过推送"
+            echo "无文件变更（静默巡检未触发或内容一致），跳过提交"
           fi
