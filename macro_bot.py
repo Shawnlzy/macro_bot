@@ -16,8 +16,13 @@ TG_CHAT_ID = os.getenv("TG_CHAT_ID", "").strip()
 # 默认使用免费层 gemini-4-hydrogen；如需绑卡升级满血版可改为 gemini-4-neon
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen").strip()
 ENABLE_GOOGLE_SEARCH = os.getenv("ENABLE_GOOGLE_SEARCH", "false").lower() == "true"
-ALERT_ONLY = os.getenv("ALERT_ONLY", "false").lower() == "true"
+
+# 运行模式：daily_brief（早间全量） / premarket_brief（晚间盘前） / radar_scan（24h静默雷达）
+RUN_MODE = os.getenv("RUN_MODE", "daily_brief").strip().lower() or "daily_brief"
+
 OUTPUT_JSON_PATH = "latest_report.json"
+STATE_JSON_PATH = "alert_state.json"
+RADAR_COOLDOWN_HOURS = 4  # 同一方向警报 4 小时内不重复刷屏
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
@@ -26,11 +31,23 @@ HEADERS = {
 
 
 def get_us_eastern_now():
-    """获取当前美东时间，用于准确判断美股/美债是否处于周末休市"""
+    """获取当前美东时间，用于准确区分周末、期货休市与美东白天窗口"""
     try:
         return datetime.now(ZoneInfo("America/New_York"))
     except Exception:
         return datetime.now(timezone(timedelta(hours=-5)))
+
+
+def is_cme_futures_closed(us_now: datetime) -> bool:
+    """判断美股/黄金期货是否处于周末休市（美东周五 17:00 至 周日 18:00）"""
+    wd = us_now.weekday()  # 4=周五, 5=周六, 6=周日
+    if wd == 5:
+        return True
+    if wd == 4 and us_now.hour >= 17:
+        return True
+    if wd == 6 and us_now.hour < 18:
+        return True
+    return False
 
 
 def safe_call(name: str, func):
@@ -42,9 +59,66 @@ def safe_call(name: str, func):
         return {"error": str(exc)}
 
 
-# ================= 1. 四维官方与市场数据抓取 =================
+# ================= 1. 冷却状态读写（防静默雷达重复刷屏） =================
+def load_alert_state() -> dict:
+    if not os.path.exists(STATE_JSON_PATH):
+        return {"sent_alerts": {}}
+    try:
+        with open(STATE_JSON_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            if isinstance(data, dict) and isinstance(data.get("sent_alerts"), dict):
+                return data
+    except Exception as exc:
+        print(f"[WARN] 读取 {STATE_JSON_PATH} 失败，重置状态: {exc}")
+    return {"sent_alerts": {}}
+
+
+def filter_cooled_alerts(candidates: list, state: dict) -> list:
+    """过滤掉 4 小时冷却期内已发过的同类警报"""
+    now_utc = datetime.now(timezone.utc)
+    sent_map = state.get("sent_alerts", {})
+    fresh = []
+    for item in candidates:
+        key = item["key"]
+        last_ts = sent_map.get(key)
+        if last_ts:
+            try:
+                last_dt = datetime.fromisoformat(last_ts)
+                if (now_utc - last_dt) < timedelta(hours=RADAR_COOLDOWN_HOURS):
+                    print(f"[INFO] 警报 {key} 仍在 {RADAR_COOLDOWN_HOURS}h 冷却期内，跳过重复推送")
+                    continue
+            except Exception:
+                pass
+        fresh.append(item)
+    return fresh
+
+
+def save_alert_state(triggered_keys: list, state: dict):
+    """记录本次触发的警报时间，并自动清理 24 小时前的过期记录"""
+    now_utc = datetime.now(timezone.utc)
+    sent_map = state.get("sent_alerts", {})
+    cleaned = {}
+    for k, ts in sent_map.items():
+        try:
+            if (now_utc - datetime.fromisoformat(ts)) < timedelta(hours=24):
+                cleaned[k] = ts
+        except Exception:
+            pass
+    for k in triggered_keys:
+        cleaned[k] = now_utc.isoformat()
+
+    with open(STATE_JSON_PATH, "w", encoding="utf-8") as f:
+        json.dump(
+            {"updated_at_utc": now_utc.strftime("%Y-%m-%d %H:%M UTC"), "sent_alerts": cleaned},
+            f,
+            ensure_ascii=False,
+            indent=2,
+        )
+    print(f"[INFO] 已更新 {STATE_JSON_PATH}（写入冷却键: {triggered_keys}）")
+
+
+# ================= 2. 四维官方与 23/5 连续期货市场抓取 =================
 def fetch_fred_latest(series_id: str, n: int = 10):
-    """FRED 公开 CSV 接口（压缩超时至 12 秒，避免拖垮整体耗时）"""
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
     resp = requests.get(url, headers=HEADERS, timeout=12)
     resp.raise_for_status()
@@ -57,7 +131,6 @@ def fetch_fred_latest(series_id: str, n: int = 10):
 
 
 def fetch_us10y_yahoo_backup():
-    """FRED 超时时的 10Y 美债收益率备用数据源（Yahoo Finance ^TNX）"""
     url = "https://query1.finance.yahoo.com/v8/finance/chart/%5ETNX?range=14d&interval=1d"
     j = requests.get(url, headers=HEADERS, timeout=12).json()
     res = j["chart"]["result"][0]
@@ -73,7 +146,6 @@ def fetch_us10y_yahoo_backup():
 
 
 def fetch_tga_daily():
-    """美国财政部 DTS：每日 TGA 收盘余额（单位：十亿美元，最新日期在前）"""
     url = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance"
     params = {
         "filter": "account_type:eq:Treasury General Account (TGA) Closing Balance",
@@ -95,7 +167,6 @@ def fetch_tga_daily():
 
 
 def fetch_treasury_buybacks():
-    """美国财政部：最新美债回购操作记录"""
     url = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/buybacks_operations"
     params = {"sort": "-operation_date", "page[size]": 6}
     data = requests.get(url, headers=HEADERS, params=params, timeout=15).json().get("data", [])
@@ -110,7 +181,6 @@ def fetch_treasury_buybacks():
 
 
 def fetch_nyfed_plumbing():
-    """纽约联储官方 API：SOFR、EFFR、SRF、ON RRP"""
     with ThreadPoolExecutor(max_workers=3) as pool:
         f_sofr = pool.submit(requests.get, "https://markets.newyorkfed.org/api/rates/secured/sofr/last/10.json", headers=HEADERS, timeout=15)
         f_effr = pool.submit(requests.get, "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/10.json", headers=HEADERS, timeout=15)
@@ -148,7 +218,7 @@ def _fetch_single_yahoo(name: str, sym: str):
         url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=7d&interval=1d"
         j = requests.get(url, headers=HEADERS, timeout=12).json()
         closes = [c for c in j["chart"]["result"][0]["indicators"]["quote"][0]["close"] if c is not None]
-        if len(closes) >= 2:
+        if len(closes) >= 2 and closes[-2] != 0:
             pct = round((closes[-1] - closes[-2]) / closes[-2] * 100, 2)
             return name, {"last": round(closes[-1], 2), "prev": round(closes[-2], 2), "chg_pct": pct}
         if closes:
@@ -159,17 +229,18 @@ def _fetch_single_yahoo(name: str, sym: str):
 
 
 def fetch_yahoo_quotes():
-    """并发获取黄金、比特币、标普500、纳指100、美元指数、VIX 最新收盘与涨跌幅"""
     symbols = {
         "gold_futures": "GC=F",
         "btc_usd": "BTC-USD",
         "sp500": "^GSPC",
         "nasdaq100": "^NDX",
+        "es_futures": "ES=F",
+        "nq_futures": "NQ=F",
         "dxy": "DX-Y.NYB",
         "vix": "^VIX",
     }
     out = {}
-    with ThreadPoolExecutor(max_workers=6) as pool:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         futures = [pool.submit(_fetch_single_yahoo, k, v) for k, v in symbols.items()]
         for f in futures:
             k, val = f.result()
@@ -177,7 +248,7 @@ def fetch_yahoo_quotes():
     return out
 
 
-# ================= 2. 免费公共新闻雷达（含周末加密/突发事件加权） =================
+# ================= 3. 免费新闻雷达 =================
 def parse_rss_items(url: str, source_tag: str, limit: int = 6):
     resp = requests.get(url, headers=HEADERS, timeout=12)
     resp.raise_for_status()
@@ -192,14 +263,21 @@ def parse_rss_items(url: str, source_tag: str, limit: int = 6):
     return items
 
 
-def fetch_macro_news_bundle(is_weekend: bool = False):
-    """并发聚合美联储公告、CNBC 宏观/金融及定向流动性、AI 信用与比特币新闻流"""
+def fetch_macro_news_bundle(run_mode: str, is_weekend: bool):
     gnews_queries = [
         ("Macro_Plumbing", '("Treasury buyback" OR SOFR OR "repo market" OR "Fed reserves" OR TGA) when:2d'),
         ("AI_Credit_Banks", '("AI debt" OR "data center" bond OR "credit spreads" OR "bank lending" Fed) when:2d'),
         ("Gold_BTC_Liquidity", '(gold OR bitcoin) (liquidity OR dollar OR Treasury OR Fed) when:2d'),
     ]
-    if is_weekend:
+    if run_mode == "premarket_brief":
+        gnews_queries.append(
+            ("US_Premarket_Data", '(CPI OR payrolls OR PCE OR jobless OR "Nasdaq futures" OR "premarket") when:1d')
+        )
+    elif run_mode == "radar_scan":
+        gnews_queries.append(
+            ("Breaking_Shock", '(bitcoin OR gold OR "Nasdaq futures" OR Fed OR tariff OR emergency OR crash OR surge) when:1d')
+        )
+    elif is_weekend:
         gnews_queries.append(
             ("Weekend_Breaking", '(bitcoin OR crypto OR Fed OR tariff OR geopolitics OR "futures open") when:1d')
         )
@@ -223,7 +301,7 @@ def fetch_macro_news_bundle(is_weekend: bool = False):
 
     all_news = []
     seen_titles = set()
-    with ThreadPoolExecutor(max_workers=7) as pool:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         for batch in pool.map(_pull, feeds):
             for item in batch:
                 key = item["title"].lower()
@@ -234,13 +312,14 @@ def fetch_macro_news_bundle(is_weekend: bool = False):
     return all_news[:34]
 
 
-def check_upcoming_calendar(is_weekend: bool = False):
-    """固定季度缴税日、月末/季末及周末休市窗口提醒"""
+def check_upcoming_calendar(run_mode: str, is_weekend: bool):
     today = datetime.now(timezone.utc).date()
     tax_dates = [(4, 15), (6, 15), (9, 15), (12, 15)]
     notes = []
-    if is_weekend:
-        notes.append("当前为美股/美债周末休市窗口：财政部与美联储沿用周五收盘数据，重点关注 24 小时比特币流动性定价与周末突发消息对周一开盘的跳空影响。")
+    if run_mode == "premarket_brief":
+        notes.append("当前为美股常规盘前突击窗口（21:43 BJT / 08:43 ET）：刚落地 08:00 SOFR 与 08:30 宏观数据，距 09:30 开盘不到 1 小时。")
+    elif is_weekend:
+        notes.append("当前为美股/美债周末休市窗口：财政部与美联储沿用周五收盘数据，重点关注 24 小时比特币定价与周末突发消息。")
     for m, d in tax_dates:
         dt = datetime(today.year, m, d).date()
         delta = (dt - today).days
@@ -253,13 +332,103 @@ def check_upcoming_calendar(is_weekend: bool = False):
     return notes
 
 
-# ================= 3. 硬规则阈值预警引擎（含黄金与比特币红灯） =================
-def evaluate_hard_alerts(snapshot: dict):
+# ================= 4. 极速静默雷达检测（先扫盘，不触线不花 AI 额度） =================
+def evaluate_radar_candidates(quotes: dict, nyfed: dict, us_now: datetime) -> list:
+    """返回本次雷达扫描触发的候选警报列表 [{'key': ..., 'msg': ...}]"""
+    candidates = []
+    futures_closed = is_cme_futures_closed(us_now)
+    is_us_daytime_weekday = (us_now.weekday() < 5) and (8 <= us_now.hour <= 17)
+
+    b_info = quotes.get("btc_usd") or {}
+    g_info = quotes.get("gold_futures") or {}
+    nq_info = quotes.get("nq_futures") or {}
+    es_info = quotes.get("es_futures") or {}
+    d_info = quotes.get("dxy") or {}
+
+    b_chg = b_info.get("chg_pct")
+    g_chg = g_info.get("chg_pct")
+    nq_chg = nq_info.get("chg_pct")
+    es_chg = es_info.get("chg_pct")
+    d_chg = d_info.get("chg_pct")
+
+    # 1) 比特币 24/7 全天候监控
+    if isinstance(b_chg, (int, float)):
+        if b_chg <= -4.0:
+            candidates.append({
+                "key": "btc_down",
+                "msg": f"比特币急跌触发雷达：24h 下挫 {b_chg}%（现价 ${b_info.get('last')}）",
+            })
+        elif b_chg >= 5.0:
+            candidates.append({
+                "key": "btc_up",
+                "msg": f"比特币暴涨触发雷达：24h 大涨 +{b_chg}%（现价 ${b_info.get('last')}）",
+            })
+
+    # 2) 黄金与 23/5 美股期货（周末休市期不校验，防止重复播报周五旧波动）
+    if not futures_closed:
+        if isinstance(g_chg, (int, float)):
+            if g_chg <= -1.5:
+                candidates.append({
+                    "key": "gold_down",
+                    "msg": f"黄金杀跌触发雷达：跌 {g_chg}%（现价 {g_info.get('last')}）",
+                })
+            elif g_chg >= 2.0:
+                candidates.append({
+                    "key": "gold_up",
+                    "msg": f"黄金暴涨触发雷达：涨 +{g_chg}%（现价 {g_info.get('last')}）",
+                })
+
+        if isinstance(nq_chg, (int, float)) or isinstance(es_chg, (int, float)):
+            nq_v = nq_chg if isinstance(nq_chg, (int, float)) else 0.0
+            es_v = es_chg if isinstance(es_chg, (int, float)) else 0.0
+            cross_down = (
+                (isinstance(b_chg, (int, float)) and b_chg <= -2.5)
+                or (isinstance(g_chg, (int, float)) and g_chg <= -1.0)
+                or (isinstance(d_chg, (int, float)) and d_chg >= 0.3)
+            )
+            if (nq_v <= -1.5 or es_v <= -1.2) and cross_down:
+                candidates.append({
+                    "key": "futures_cross_down",
+                    "msg": f"23/5 期货跨资产共振杀跌：NQ({nq_v:+}%)、ES({es_v:+}%) 与 BTC({b_chg}%)/黄金({g_chg}%)/美元({d_chg}%) 联动恶化",
+                })
+            elif nq_v <= -2.5 or es_v <= -2.0:
+                candidates.append({
+                    "key": "futures_extreme_down",
+                    "msg": f"美股期货极端下挫：NQ({nq_v:+}%)、ES({es_v:+}%)",
+                })
+            elif nq_v >= 2.5 or es_v >= 2.0:
+                candidates.append({
+                    "key": "futures_extreme_up",
+                    "msg": f"美股期货极端拉升：NQ({nq_v:+}%)、ES({es_v:+}%)",
+                })
+
+    # 3) 美东工作日白天资金管道突发红警（亚欧盘与周末跳过，防旧数刷屏）
+    if is_us_daytime_weekday and isinstance(nyfed, dict):
+        if nyfed.get("sofr") and nyfed.get("effr"):
+            spread_bps = round((nyfed["sofr"][0]["rate"] - nyfed["effr"][0]["rate"]) * 100, 1)
+            if spread_bps >= 15:
+                candidates.append({
+                    "key": "sofr_spike",
+                    "msg": f"隔夜钱荒红警：SOFR 高于 EFFR 达 {spread_bps} bps",
+                })
+        if nyfed.get("srf_recent"):
+            latest_srf = nyfed["srf_recent"][0]["accepted_b"]
+            if latest_srf >= 20:
+                candidates.append({
+                    "key": "srf_spike",
+                    "msg": f"美联储 SRF 应急借钱飙升：最新用量 {latest_srf}B",
+                })
+
+    return candidates
+
+
+# ================= 5. 全维硬规则评级引擎 =================
+def evaluate_hard_alerts(snapshot: dict, fresh_radar_alerts: list = None):
     red_alerts = []
     yellow_alerts = []
     is_weekend = snapshot.get("is_weekend", False)
 
-    # 1) TGA 单日剧烈波动
+    # 1) TGA
     tga = snapshot["1_liquidity_pool"].get("tga_daily")
     if isinstance(tga, list) and len(tga) >= 2:
         diff = round(tga[0]["tga_billions"] - tga[1]["tga_billions"], 2)
@@ -267,7 +436,7 @@ def evaluate_hard_alerts(snapshot: dict):
             direction = "单日大幅抽水" if diff > 0 else "单日大幅放水"
             yellow_alerts.append(f"TGA {direction} {abs(diff)}B（最新余额 {tga[0]['tga_billions']}B）")
 
-    # 2) 商业银行准备金红线
+    # 2) 准备金
     res = snapshot["1_liquidity_pool"].get("bank_reserves_millions")
     if isinstance(res, list) and res:
         res_t = round(res[-1]["value"] / 1e6, 3)
@@ -276,7 +445,7 @@ def evaluate_hard_alerts(snapshot: dict):
         elif res_t < 3.00:
             yellow_alerts.append(f"商业银行准备金逼近警戒区（最新 {res_t}T）")
 
-    # 3) 资金管道（SOFR-EFFR 利差、SRF 应急借钱、ON RRP 蓄水池）
+    # 3) 资金管道
     plumbing = snapshot["2_funding_plumbing"].get("nyfed")
     if isinstance(plumbing, dict) and "sofr" in plumbing:
         if plumbing.get("sofr") and plumbing.get("effr"):
@@ -298,7 +467,7 @@ def evaluate_hard_alerts(snapshot: dict):
             if latest_rrp < 20:
                 yellow_alerts.append(f"ON RRP 流动性缓冲垫近乎耗尽（仅剩 {latest_rrp}B）")
 
-    # 4) 投资级企业债利差
+    # 4) 投资级信用利差
     ig = snapshot["3_credit_and_rates"].get("ig_oas_pct")
     if isinstance(ig, list) and len(ig) >= 5:
         latest_ig = ig[-1]["value"]
@@ -308,84 +477,97 @@ def evaluate_hard_alerts(snapshot: dict):
         elif latest_ig >= 1.05 or week_chg_bps >= 6:
             yellow_alerts.append(f"投资级信用利差承压：IG OAS {latest_ig}%（近5日变化 {week_chg_bps:+} bps）")
 
-    # 5) 黄金、比特币与跨资产流动性挤兑规则
+    # 5) 跨资产与 23/5 期货
     mkt = snapshot["4_market_check"].get("yahoo_quotes", {})
     g_info = mkt.get("gold_futures") or {}
     b_info = mkt.get("btc_usd") or {}
     s_info = mkt.get("sp500") or {}
+    es_info = mkt.get("es_futures") or {}
+    nq_info = mkt.get("nq_futures") or {}
     d_info = mkt.get("dxy") or {}
 
     g_chg = g_info.get("chg_pct")
     b_chg = b_info.get("chg_pct")
     s_chg = s_info.get("chg_pct")
+    es_chg = es_info.get("chg_pct")
+    nq_chg = nq_info.get("chg_pct")
     d_chg = d_info.get("chg_pct")
 
-    # 比特币 24/7 全天候判定（周末也会实时触发）
     if isinstance(b_chg, (int, float)):
-        if b_chg <= -5.0:
+        if b_chg <= -4.0:
             red_alerts.append(f"比特币流动性急杀红警：单日大跌 {b_chg}%（现价 ${b_info.get('last')}）")
-        elif b_chg >= 6.0 and is_weekend:
-            yellow_alerts.append(f"比特币周末强势拉升：单日大涨 +{b_chg}%（现价 ${b_info.get('last')}）")
-        elif b_chg <= -3.0:
-            yellow_alerts.append(f"比特币承压回撤：单日下跌 {b_chg}%（现价 ${b_info.get('last')}）")
         elif b_chg >= 5.0:
             yellow_alerts.append(f"比特币强势异动：单日大涨 +{b_chg}%（现价 ${b_info.get('last')}）")
+        elif b_chg <= -3.0:
+            yellow_alerts.append(f"比特币承压回撤：单日下跌 {b_chg}%（现价 ${b_info.get('last')}）")
 
-    # 黄金与股金联动（工作日全量判定；周末传统市场休市，避免重复播报周五旧红警）
     if not is_weekend:
         if isinstance(g_chg, (int, float)):
-            if g_chg <= -2.5:
+            if g_chg <= -2.0:
                 red_alerts.append(f"黄金流动性杀跌红警：单日大跌 {g_chg}%（现价 {g_info.get('last')}）")
-            elif g_chg >= 3.0:
+            elif g_chg >= 2.5:
                 red_alerts.append(f"黄金避险/宽松异动红警：单日暴涨 +{g_chg}%（现价 {g_info.get('last')}）")
             elif abs(g_chg) >= 1.5:
                 yellow_alerts.append(f"黄金剧烈波动：单日变化 {g_chg:+}%（现价 {g_info.get('last')}）")
 
+        if isinstance(nq_chg, (int, float)) or isinstance(es_chg, (int, float)):
+            nq_v = nq_chg if isinstance(nq_chg, (int, float)) else 0.0
+            es_v = es_chg if isinstance(es_chg, (int, float)) else 0.0
+            cross_down = (
+                (isinstance(b_chg, (int, float)) and b_chg <= -2.5)
+                or (isinstance(g_chg, (int, float)) and g_chg <= -1.0)
+                or (isinstance(d_chg, (int, float)) and d_chg >= 0.3)
+            )
+            if (nq_v <= -1.5 or es_v <= -1.2) and cross_down:
+                red_alerts.append(f"23/5 期货跨资产共振杀跌：NQ({nq_v:+}%)、ES({es_v:+}%) 与跨资产同步走弱")
+            elif nq_v <= -2.5 or es_v <= -2.0:
+                red_alerts.append(f"美股期货极端下挫：NQ({nq_v:+}%)、ES({es_v:+}%)")
+            elif abs(nq_v) >= 1.5 or abs(es_v) >= 1.2:
+                yellow_alerts.append(f"美股期货显著波动（注意薄盘回补风险）：NQ({nq_v:+}%)、ES({es_v:+}%)")
+
         if all(isinstance(x, (int, float)) for x in (b_chg, g_chg, s_chg)):
             if b_chg <= -3.0 and g_chg <= -1.0 and s_chg <= -1.0:
-                red_alerts.append(
-                    f"股金币三杀（典型美元荒补保证金信号）：BTC({b_chg}%)、黄金({g_chg}%)、标普({s_chg}%) 同步下挫"
-                )
+                red_alerts.append(f"股金币三杀：BTC({b_chg}%)、黄金({g_chg}%)、标普({s_chg}%) 同步下挫")
         if all(isinstance(x, (int, float)) for x in (g_chg, s_chg, d_chg)):
             if g_chg <= -1.0 and s_chg <= -1.0 and d_chg >= 0.3:
-                red_alerts.append(
-                    f"股金同杀 + 美元走强：黄金({g_chg}%)、标普({s_chg}%) 同跌，DXY 上涨 +{d_chg}%"
-                )
+                red_alerts.append(f"股金同杀 + 美元走强：黄金({g_chg}%)、标普({s_chg}%) 同跌，DXY +{d_chg}%")
 
-    if red_alerts:
-        level = "RED"
-    elif yellow_alerts:
-        level = "YELLOW"
-    else:
-        level = "GREEN"
+    # 合并雷达新触发项（去重）
+    for item in (fresh_radar_alerts or []):
+        if item["msg"] not in red_alerts:
+            red_alerts.insert(0, item["msg"])
 
+    level = "RED" if red_alerts else ("YELLOW" if yellow_alerts else "GREEN")
     return {
         "system_alert_level": level,
         "red_alerts": red_alerts,
         "yellow_alerts": yellow_alerts,
+        "radar_triggers": [x["msg"] for x in (fresh_radar_alerts or [])],
     }
 
 
-def collect_all_macro_data():
+def collect_all_macro_data(run_mode: str, prefetched_quotes=None, prefetched_nyfed=None, fresh_radar_alerts=None):
     us_now = get_us_eastern_now()
-    is_weekend = us_now.weekday() in (5, 6)  # 5=周六, 6=周日（美东时间）
+    is_weekend = us_now.weekday() in (5, 6)
 
     tasks = {
         "tga": fetch_tga_daily,
         "reserves": lambda: fetch_fred_latest("WRESBAL", 8),
         "fed_assets": lambda: fetch_fred_latest("WALCL", 6),
-        "nyfed": fetch_nyfed_plumbing,
         "buybacks": fetch_treasury_buybacks,
         "us10y": lambda: fetch_fred_latest("DGS10", 10),
         "us10y_backup": fetch_us10y_yahoo_backup,
         "us2y": lambda: fetch_fred_latest("DGS2", 10),
         "ig_oas": lambda: fetch_fred_latest("BAMLC0A0CM", 10),
         "hy_oas": lambda: fetch_fred_latest("BAMLH0A0HYM2", 10),
-        "yahoo": fetch_yahoo_quotes,
         "broad_usd": lambda: fetch_fred_latest("DTWEXBGS", 6),
         "fred_vix": lambda: fetch_fred_latest("VIXCLS", 6),
-        "news": lambda: fetch_macro_news_bundle(is_weekend=is_weekend),
+        "news": lambda: fetch_macro_news_bundle(run_mode=run_mode, is_weekend=is_weekend),
     }
+    if prefetched_quotes is None:
+        tasks["yahoo"] = fetch_yahoo_quotes
+    if prefetched_nyfed is None:
+        tasks["nyfed"] = fetch_nyfed_plumbing
 
     res = {}
     with ThreadPoolExecutor(max_workers=10) as pool:
@@ -393,7 +575,11 @@ def collect_all_macro_data():
         for k, fut in future_map.items():
             res[k] = fut.result()
 
-    # 若 FRED 10Y 美债超时失败，自动启用 Yahoo ^TNX 备用数据
+    if prefetched_quotes is not None:
+        res["yahoo"] = prefetched_quotes
+    if prefetched_nyfed is not None:
+        res["nyfed"] = prefetched_nyfed
+
     us10y_data = res["us10y"]
     if not isinstance(us10y_data, list) or not us10y_data:
         if isinstance(res["us10y_backup"], list) and res["us10y_backup"]:
@@ -403,6 +589,7 @@ def collect_all_macro_data():
     snapshot = {
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "us_eastern_time": us_now.strftime("%Y-%m-%d %H:%M %Z"),
+        "run_mode": run_mode,
         "is_weekend": is_weekend,
         "1_liquidity_pool": {
             "tga_daily": res["tga"],
@@ -426,61 +613,93 @@ def collect_all_macro_data():
         },
         "5_news_and_calendar": {
             "macro_news_headlines": res["news"],
-            "calendar_reminders": check_upcoming_calendar(is_weekend=is_weekend),
+            "calendar_reminders": check_upcoming_calendar(run_mode=run_mode, is_weekend=is_weekend),
         },
     }
-    snapshot["0_hard_rule_alerts"] = evaluate_hard_alerts(snapshot)
+    snapshot["0_hard_rule_alerts"] = evaluate_hard_alerts(snapshot, fresh_radar_alerts=fresh_radar_alerts)
     return snapshot
 
 
-# ================= 4. AI 全部信息综合分析引擎 =================
-def analyze_with_gemini(macro_snapshot: dict) -> str:
-    if not GEMINI_API_KEY:
-        raise ValueError("缺少 GEMINI_API_KEY，请检查 GitHub Repository Secrets 配置。")
-
+# ================= 6. AI 三模式分级分析引擎 =================
+def build_prompt(macro_snapshot: dict) -> str:
     today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    run_mode = macro_snapshot.get("run_mode", "daily_brief")
     is_weekend = macro_snapshot.get("is_weekend", False)
+    data_str = json.dumps(macro_snapshot, ensure_ascii=False, indent=2)
 
-    weekend_instruction = (
-        """
-【周末值守特别指令】：
-当前为美东周末（传统美债、财政部与美联储休市，前 3 维宏观数据沿用周五最新收盘值）。
-请不要把周五的旧涨跌误报为“今日盘中异动”；请把分析重点放在：
-1) 24 小时连续交易的比特币最新走势是否释放了流动性领先信号；
-2) 周末突发地缘、政策、美联储表态、AI 或加密行业新闻；
-3) 综合周五遗留的流动性矛盾与周末新消息，给出周一美股/黄金开盘的跳空与仓位应对预案。
+    if run_mode == "premarket_brief":
+        return f"""
+你是一名华尔街宏观流动性与跨资产策略总监。今天是 {today_str}（UTC），当前正值美股常规盘前突击窗口（美东 {macro_snapshot.get("us_eastern_time")}，距 09:30 开盘不到 1 小时）。
+以下是最新抓取的全维度数据与新闻（JSON）：
+{data_str}
+
+请用简洁、高密度的纯文本中文（不要 Markdown 表格，也不要在标题前加 # 或 * 符号），严格按以下 4 个标题输出《美股盘前突击简报》：
+
+一、【盘前红绿灯与 08:00/08:30 数据核查】
+给出 🟢绿灯 / 🟡黄灯 / 🔴红灯，并一句话概括今晚开盘最大矛盾；重点核对刚刚公布的 08:00 ET SOFR-EFFR 利差，以及新闻中是否出现 08:30 ET 重磅经济数据（CPI/非农/PCE/失业金等）超预期冲击。
+
+二、【亚欧盘与 23/5 夜盘跨资产速览】
+精炼列出 ES/NQ 连续期货、黄金、比特币、美元指数与 10Y 美债收益率的最新位置与涨跌，并判断夜盘异动是“真流动性驱动”还是“薄盘插针假信号”。
+
+三、【近 12 小时核心催化剂提炼】
+从新闻流中挑出 2–3 条最可能主导今晚美股走势的突发消息或美联储/AI债动态。
+
+四、【今晚 22:30 开盘攻防策略】
+分别用 1–2 句话给出美股科技/AI、黄金、比特币今晚的开盘应对节奏（防回补/逢低承接/减杠杆防守）及紧盯的 1–2 个临界点。
 """
+
+    if run_mode == "radar_scan":
+        return f"""
+你是一名华尔街 24 小时宏观风险监控总监。当前时间 {today_str}（UTC），美东 {macro_snapshot.get("us_eastern_time")}。
+静默雷达刚刚监测到市场触发以下即时异动警报：{json.dumps(macro_snapshot['0_hard_rule_alerts'].get('radar_triggers', []), ensure_ascii=False)}。
+以下是同步拉取的全维度背景数据与突发新闻（JSON）：
+{data_str}
+
+请用极其精炼、直击要害的纯文本中文（不要 Markdown 表格，不要在标题前加 # 或 *），按以下 3 个标题输出《24h 异动雷达急报》：
+
+一、【突发红警与真伪定性】
+先一句话复述触发了什么红警，再立刻定性：这是“跨资产真去杠杆/宏观黑天鹅冲击”，还是“单一资产杠杆清算/薄盘假插针”？（若处于美东非工作时段，明确标注底层 TGA/SRF 管道尚未开盘验证）。
+
+二、【导火索排查与跨资产联动】
+结合新闻流与实时行情（BTC、黄金、ES/NQ 期货、美元），指出最可能的触发原因，并检查其他资产是否正在跟跌或背离。
+
+三、【即时风控与操作应对】
+给出未来 4–12 小时最核心的风控动作（严禁夜盘市价止损、是否等待常规盘确认、重点观察哪个反弹或破位信号）。
+"""
+
+    weekend_note = (
+        "\n【周末值守指令】：当前为美东周末（财政部、美联储与传统期货休市，沿用周五收盘基线），请把分析重心放在 24h 比特币走势、周末突发宏观/地缘/AI 新闻以及下周一开盘跳空应对预案。\n"
         if is_weekend
         else ""
     )
-
-    prompt = f"""
+    title_prefix = "周末值守 · " if is_weekend else ""
+    return f"""
 你是一名华尔街宏观流动性与跨资产策略总监。今天是 {today_str}（UTC），美东时间 {macro_snapshot.get("us_eastern_time")}。
-以下是程序刚从美国财政部、纽约联储、FRED、跨资产行情以及全球宏观财经 RSS 抓取的全维度最新数据（JSON）：
-{json.dumps(macro_snapshot, ensure_ascii=False, indent=2)}
-{weekend_instruction}
+以下是程序刚从美国财政部、纽约联储、FRED、跨资产现货与 23/5 连续期货以及全球宏观财经 RSS 抓取的全维度最新数据（JSON）：
+{data_str}
+{weekend_note}
 【分析原则】：
 - 绝不能只看单一指标（例如只看到 TGA 下降就盲目喊多）。
-- 把 5_news_and_calendar 中的财经新闻标题与前 4 维硬数据相互印证，重点排查：回购市场钱荒、美债回购异常抛售、AI 数据中心发债挤出效应、银行风控收紧、美联储官员表态，以及黄金/比特币是否已率先计价流动性收紧。
+- 把新闻标题与前 4 维硬数据相互印证，重点排查：回购市场钱荒、美债回购异常抛售、AI 数据中心发债挤出效应、银行风控收紧、美联储官员表态，以及期货/黄金/比特币是否已率先计价流动性变化。
 
 【输出要求】：
-请用简洁、高密度的纯文本中文（不要使用 Markdown 表格，方便手机阅读），严格按以下 7 个标题开头输出《{"周末值守 · " if is_weekend else ""}每日全维宏观流动性总结报告》：
+请用简洁、高密度的纯文本中文（不要 Markdown 表格，不要在标题前加 # 或 *），严格按以下 7 个标题开头输出《{title_prefix}每日全维宏观流动性总结报告》：
 
 一、【红绿灯总评级】
-结合 0_hard_rule_alerts 硬警报与新闻面，给出 🟢绿灯 / 🟡黄灯 / 🔴红灯，并用两句话点破当前最核心的宏观矛盾。
+结合硬警报与新闻面，给出 🟢绿灯 / 🟡黄灯 / 🔴红灯，并用两句话点破当前最核心的宏观矛盾。
 
 二、【四维数据与跨资产速览】
-分 4 行精炼列出最关键的最新数值与变化（如为周末，注明传统市场为周五收盘基线，突出 BTC 实时变动）：
+分 4 行精炼列出最关键的最新数值与变化（同时体现 ES=F/NQ=F 连续期货表现）：
 • 总量水池（TGA / 准备金 / ON RRP）
 • 资金管道（SOFR-EFFR 利差 / SRF 用量 / 美债回购）
 • 信用与利率（10Y / 2Y / IG 与 HY 利差）
-• 跨资产反馈（黄金 / 比特币 / 标普 / 纳指 / 美元 / VIX）
+• 跨资产反馈（黄金 / 比特币 / ES与NQ期货 / 标普与纳指 / 美元 / VIX）
 
 三、【近 48 小时关键新闻提炼】
-从抓取的官方公告与财经 RSS 中筛选出真正影响美元流动性、美债/AI债供给或风险偏好的 2–4 条重点动态，并用一句话解读其市场含义（若无重大突发，明确说明“消息面平稳”）。
+筛选出真正影响美元流动性、美债/AI债供给或风险偏好的 2–4 条重点动态并一句话解读（若无重大突发，明确说明“消息面平稳”）。
 
-四、【信号冲突检测（防单一视角误判）】
-强制核对“总量数据（TGA/准备金）”与“管道压力（回购/信用利差）”及“高弹性资产（黄金/比特币）”是否存在背离？若出现冲突，说明哪一方在短期内占主导。
+四、【信号冲突检测（防单一视角与薄盘误判）】
+强制核对“总量数据（TGA/准备金）”、“管道压力（回购/信用利差）”与“24h 高弹性资产（NQ期货/黄金/比特币）”是否存在背离？说明哪一方在短期占主导。
 
 五、【未来 7 天日历雷区】
 结合 calendar_reminders 与新闻中提及的议程，列出未来一周需防范的关键事件或结算节点。
@@ -490,9 +709,15 @@ def analyze_with_gemini(macro_snapshot: dict) -> str:
 • 反方杀跌风险（证伪条件）：
 
 七、【美股科技/AI、黄金与比特币交易映射】
-分别用 1–2 句话给出{"下周开盘及" if is_weekend else ""}未来 3–5 个交易日的防守/进攻节奏，以及最值得紧盯的 1–2 个观察临界点。
+分别用 1–2 句话给出未来 3–5 个交易日的防守/进攻节奏，以及最值得紧盯的 1–2 个观察临界点。
 """
 
+
+def analyze_with_gemini(macro_snapshot: dict) -> str:
+    if not GEMINI_API_KEY:
+        raise ValueError("缺少 GEMINI_API_KEY，请检查 GitHub Repository Secrets 配置。")
+
+    prompt = build_prompt(macro_snapshot)
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
     headers = {"x-goog-api-key": GEMINI_API_KEY, "Content-Type": "application/json"}
 
@@ -515,27 +740,29 @@ def analyze_with_gemini(macro_snapshot: dict) -> str:
     return "".join(p.get("text", "") for p in parts).strip()
 
 
-# ================= 5. 生成供 GitHub Pages 网页读取的 latest_report.json =================
+# ================= 7. 生成网页 JSON（严格兼容 index.html schema 2.0） =================
 def parse_report_sections(report_text: str):
-    """将 7 段式 AI 文本拆分为结构化数组，供网页折叠手风琴渲染"""
-    pattern = re.compile(r"(?m)^([一二三四五六七]、[^\n]+)")
+    pattern = re.compile(r"(?m)^(?:#+\s*|\*\*)?([一二三四五六七]、[^\n*]+)\**")
     matches = list(pattern.finditer(report_text))
     if not matches:
-        return [{"id": 1, "title": "每日全维宏观流动性总结报告", "content": report_text}]
+        return [{"id": 1, "title": "宏观流动性实时简报", "content": report_text}]
 
     sections = []
     for idx, m in enumerate(matches):
         start = m.end()
         end = matches[idx + 1].start() if idx + 1 < len(matches) else len(report_text)
-        title = m.group(1).strip()
-        body = report_text[start:end].strip()
-        sections.append({"id": idx + 1, "title": title, "content": body})
+        sections.append({
+            "id": idx + 1,
+            "title": m.group(1).strip(),
+            "content": report_text[start:end].strip(),
+        })
     return sections
 
 
 def build_web_payload(snapshot: dict, report_text: str):
     now_utc = datetime.now(timezone.utc)
     now_bjt = now_utc + timedelta(hours=8)
+    run_mode = snapshot.get("run_mode", "daily_brief")
     is_weekend = snapshot.get("is_weekend", False)
 
     tga_list = snapshot["1_liquidity_pool"].get("tga_daily")
@@ -560,15 +787,20 @@ def build_web_payload(snapshot: dict, report_text: str):
     hy_list = credit.get("hy_oas_pct")
 
     sections = parse_report_sections(report_text)
-    headline = sections[0]["content"].splitlines()[0] if sections and sections[0].get("content") else "宏观流动性每日监控更新"
-    if is_weekend and "周末" not in headline:
-        headline = f"【周末值守】{headline}"
+    headline = sections[0]["content"].splitlines()[0] if sections and sections[0].get("content") else "宏观流动性实时监控更新"
+    tag_map = {
+        "premarket_brief": "【盘前突击】",
+        "radar_scan": "【24h雷达急报】",
+    }
+    prefix_tag = tag_map.get(run_mode, "【周末值守】" if is_weekend else "")
+    if prefix_tag and prefix_tag not in headline:
+        headline = f"{prefix_tag}{headline}"
 
     return {
         "schema_version": "2.0",
         "generated_at_utc": now_utc.strftime("%Y-%m-%d %H:%M UTC"),
         "generated_at_bjt": now_bjt.strftime("%Y-%m-%d %H:%M 北京时间"),
-        "mode": "intraday_alert" if ALERT_ONLY else ("weekend_watch" if is_weekend else "daily_brief"),
+        "mode": run_mode if run_mode != "daily_brief" else ("weekend_watch" if is_weekend else "daily_brief"),
         "is_weekend": is_weekend,
         "model": GEMINI_MODEL,
         "level": snapshot["0_hard_rule_alerts"]["system_alert_level"],
@@ -614,7 +846,7 @@ def save_latest_report_json(payload: dict):
     print(f"[INFO] 已成功生成 {OUTPUT_JSON_PATH}")
 
 
-# ================= 6. Telegram 推送模块 =================
+# ================= 8. Telegram 推送 =================
 def send_telegram(text: str):
     if not TG_BOT_TOKEN or not TG_CHAT_ID:
         print("[WARN] 未配置 Telegram 密钥，跳过推送。")
@@ -630,25 +862,63 @@ def send_telegram(text: str):
 
 
 def main():
-    snapshot = collect_all_macro_data()
-    alerts = snapshot["0_hard_rule_alerts"]
-    level = alerts["system_alert_level"]
-    is_weekend = snapshot.get("is_weekend", False)
-    news_cnt = len(snapshot["5_news_and_calendar"].get("macro_news_headlines", []))
-    print(f"[INFO] 采集完成，周末模式={is_weekend}，模型={GEMINI_MODEL}，硬规则评级={level}，新闻条数={news_cnt}")
+    us_now = get_us_eastern_now()
+    print(f"[INFO] 启动监控，模式={RUN_MODE}，美东时间={us_now.strftime('%Y-%m-%d %H:%M %Z')}")
 
-    if ALERT_ONLY and level != "RED":
-        print("[INFO] 当前为红灯巡检模式，未触发红灯警报，静默结束。")
+    # 模式 A：24h 极速静默雷达（先扫盘，无新警报直接 3 秒退出，0 AI 消耗）
+    if RUN_MODE == "radar_scan":
+        is_us_daytime_weekday = (us_now.weekday() < 5) and (8 <= us_now.hour <= 17)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            f_q = pool.submit(safe_call, "YahooQuotes", fetch_yahoo_quotes)
+            f_ny = pool.submit(safe_call, "NYFed", fetch_nyfed_plumbing) if is_us_daytime_weekday else None
+            quotes = f_q.result()
+            nyfed = f_ny.result() if f_ny else None
+
+        if not isinstance(quotes, dict):
+            quotes = {}
+
+        candidates = evaluate_radar_candidates(quotes, nyfed, us_now)
+        if not candidates:
+            print("[INFO] 24h 雷达巡检平静，未触及任何异动阈值，静默结束。")
+            return
+
+        state = load_alert_state()
+        fresh_alerts = filter_cooled_alerts(candidates, state)
+        if not fresh_alerts:
+            print("[INFO] 触发项均在 4 小时冷却期内，防刷屏静默结束。")
+            return
+
+        print(f"[ALERT] 触发新异动警报 {len(fresh_alerts)} 条，唤醒 AI 深度分析...")
+        snapshot = collect_all_macro_data(
+            run_mode="radar_scan",
+            prefetched_quotes=quotes,
+            prefetched_nyfed=nyfed,
+            fresh_radar_alerts=fresh_alerts,
+        )
+        report = analyze_with_gemini(snapshot)
+        save_latest_report_json(build_web_payload(snapshot, report))
+        save_alert_state([x["key"] for x in fresh_alerts], state)
+
+        final_msg = "⚡【24h 异动雷达急报】⚡\n\n" + report
+        print(final_msg)
+        send_telegram(final_msg)
         return
 
-    report = analyze_with_gemini(snapshot)
-    web_payload = build_web_payload(snapshot, report)
-    save_latest_report_json(web_payload)
+    # 模式 B & C：早间全量复盘（daily_brief）或 晚间盘前突击（premarket_brief）
+    snapshot = collect_all_macro_data(run_mode=RUN_MODE)
+    level = snapshot["0_hard_rule_alerts"]["system_alert_level"]
+    is_weekend = snapshot.get("is_weekend", False)
+    print(f"[INFO] 采集完成，模式={RUN_MODE}，周末={is_weekend}，硬规则评级={level}")
 
-    if ALERT_ONLY:
-        prefix = "🚨【周末红灯急报】🚨\n\n" if is_weekend else "🚨【盘中红灯急报】🚨\n\n"
+    report = analyze_with_gemini(snapshot)
+    save_latest_report_json(build_web_payload(snapshot, report))
+
+    if RUN_MODE == "premarket_brief":
+        prefix = "🎯【晚间美股盘前突击简报】\n\n"
+    elif is_weekend:
+        prefix = "🌙【周末全维值守简报】\n\n"
     else:
-        prefix = "🌙【周末全维值守简报】\n\n" if is_weekend else ""
+        prefix = ""
 
     final_msg = prefix + report
     print(final_msg)
