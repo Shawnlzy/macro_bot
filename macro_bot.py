@@ -22,7 +22,10 @@ RUN_MODE = os.getenv("RUN_MODE", "daily_brief").strip().lower() or "daily_brief"
 
 OUTPUT_JSON_PATH = "latest_report.json"
 STATE_JSON_PATH = "alert_state.json"
-RADAR_COOLDOWN_HOURS = 4  # 同一方向警报 4 小时内不重复刷屏
+HISTORY_DIR = "history"
+HISTORY_INDEX_PATH = os.path.join(HISTORY_DIR, "index.json")
+HISTORY_RETENTION_DAYS = 30  # 自动保留最近 30 天历史归档
+RADAR_COOLDOWN_HOURS = 4     # 同一方向警报 4 小时内不重复刷屏
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
@@ -332,9 +335,8 @@ def check_upcoming_calendar(run_mode: str, is_weekend: bool):
     return notes
 
 
-# ================= 4. 极速静默雷达检测（先扫盘，不触线不花 AI 额度） =================
+# ================= 4. 极速静默雷达检测 =================
 def evaluate_radar_candidates(quotes: dict, nyfed: dict, us_now: datetime) -> list:
-    """返回本次雷达扫描触发的候选警报列表 [{'key': ..., 'msg': ...}]"""
     candidates = []
     futures_closed = is_cme_futures_closed(us_now)
     is_us_daytime_weekday = (us_now.weekday() < 5) and (8 <= us_now.hour <= 17)
@@ -351,7 +353,6 @@ def evaluate_radar_candidates(quotes: dict, nyfed: dict, us_now: datetime) -> li
     es_chg = es_info.get("chg_pct")
     d_chg = d_info.get("chg_pct")
 
-    # 1) 比特币 24/7 全天候监控
     if isinstance(b_chg, (int, float)):
         if b_chg <= -4.0:
             candidates.append({
@@ -364,7 +365,6 @@ def evaluate_radar_candidates(quotes: dict, nyfed: dict, us_now: datetime) -> li
                 "msg": f"比特币暴涨触发雷达：24h 大涨 +{b_chg}%（现价 ${b_info.get('last')}）",
             })
 
-    # 2) 黄金与 23/5 美股期货（周末休市期不校验，防止重复播报周五旧波动）
     if not futures_closed:
         if isinstance(g_chg, (int, float)):
             if g_chg <= -1.5:
@@ -402,7 +402,6 @@ def evaluate_radar_candidates(quotes: dict, nyfed: dict, us_now: datetime) -> li
                     "msg": f"美股期货极端拉升：NQ({nq_v:+}%)、ES({es_v:+}%)",
                 })
 
-    # 3) 美东工作日白天资金管道突发红警（亚欧盘与周末跳过，防旧数刷屏）
     if is_us_daytime_weekday and isinstance(nyfed, dict):
         if nyfed.get("sofr") and nyfed.get("effr"):
             spread_bps = round((nyfed["sofr"][0]["rate"] - nyfed["effr"][0]["rate"]) * 100, 1)
@@ -428,7 +427,6 @@ def evaluate_hard_alerts(snapshot: dict, fresh_radar_alerts: list = None):
     yellow_alerts = []
     is_weekend = snapshot.get("is_weekend", False)
 
-    # 1) TGA
     tga = snapshot["1_liquidity_pool"].get("tga_daily")
     if isinstance(tga, list) and len(tga) >= 2:
         diff = round(tga[0]["tga_billions"] - tga[1]["tga_billions"], 2)
@@ -436,7 +434,6 @@ def evaluate_hard_alerts(snapshot: dict, fresh_radar_alerts: list = None):
             direction = "单日大幅抽水" if diff > 0 else "单日大幅放水"
             yellow_alerts.append(f"TGA {direction} {abs(diff)}B（最新余额 {tga[0]['tga_billions']}B）")
 
-    # 2) 准备金
     res = snapshot["1_liquidity_pool"].get("bank_reserves_millions")
     if isinstance(res, list) and res:
         res_t = round(res[-1]["value"] / 1e6, 3)
@@ -445,7 +442,6 @@ def evaluate_hard_alerts(snapshot: dict, fresh_radar_alerts: list = None):
         elif res_t < 3.00:
             yellow_alerts.append(f"商业银行准备金逼近警戒区（最新 {res_t}T）")
 
-    # 3) 资金管道
     plumbing = snapshot["2_funding_plumbing"].get("nyfed")
     if isinstance(plumbing, dict) and "sofr" in plumbing:
         if plumbing.get("sofr") and plumbing.get("effr"):
@@ -467,7 +463,6 @@ def evaluate_hard_alerts(snapshot: dict, fresh_radar_alerts: list = None):
             if latest_rrp < 20:
                 yellow_alerts.append(f"ON RRP 流动性缓冲垫近乎耗尽（仅剩 {latest_rrp}B）")
 
-    # 4) 投资级信用利差
     ig = snapshot["3_credit_and_rates"].get("ig_oas_pct")
     if isinstance(ig, list) and len(ig) >= 5:
         latest_ig = ig[-1]["value"]
@@ -477,7 +472,6 @@ def evaluate_hard_alerts(snapshot: dict, fresh_radar_alerts: list = None):
         elif latest_ig >= 1.05 or week_chg_bps >= 6:
             yellow_alerts.append(f"投资级信用利差承压：IG OAS {latest_ig}%（近5日变化 {week_chg_bps:+} bps）")
 
-    # 5) 跨资产与 23/5 期货
     mkt = snapshot["4_market_check"].get("yahoo_quotes", {})
     g_info = mkt.get("gold_futures") or {}
     b_info = mkt.get("btc_usd") or {}
@@ -532,7 +526,6 @@ def evaluate_hard_alerts(snapshot: dict, fresh_radar_alerts: list = None):
             if g_chg <= -1.0 and s_chg <= -1.0 and d_chg >= 0.3:
                 red_alerts.append(f"股金同杀 + 美元走强：黄金({g_chg}%)、标普({s_chg}%) 同跌，DXY +{d_chg}%")
 
-    # 合并雷达新触发项（去重）
     for item in (fresh_radar_alerts or []):
         if item["msg"] not in red_alerts:
             red_alerts.insert(0, item["msg"])
@@ -740,7 +733,7 @@ def analyze_with_gemini(macro_snapshot: dict) -> str:
     return "".join(p.get("text", "") for p in parts).strip()
 
 
-# ================= 7. 生成网页 JSON（严格兼容 index.html schema 2.0） =================
+# ================= 7. 构造网页数据 & 自动归档近 30 天历史 =================
 def parse_report_sections(report_text: str):
     pattern = re.compile(r"(?m)^(?:#+\s*|\*\*)?([一二三四五六七]、[^\n*]+)\**")
     matches = list(pattern.finditer(report_text))
@@ -759,6 +752,46 @@ def parse_report_sections(report_text: str):
     return sections
 
 
+def extract_latest_buyback(buybacks):
+    """提取最新一次美债回购的关键数值，供网页独立回购卡片直接读取"""
+    if not isinstance(buybacks, list) or not buybacks:
+        return None
+    latest = buybacks[0]
+
+    def _to_float(keys):
+        for k in keys:
+            v = latest.get(k)
+            if v not in (None, "", "null"):
+                try:
+                    return float(v)
+                except ValueError:
+                    pass
+        return None
+
+    sub = _to_float(["total_par_amt_submitted", "par_amt_submitted", "total_offers_amt"])
+    acc = _to_float(["total_par_amt_accepted", "par_amt_accepted", "total_accepted_amt"])
+    # 兼容美元元单位与百万美元单位，统一换算成十亿美元 (B)
+    def _to_billions(v):
+        if v is None:
+            return None
+        if v > 1e7:
+            return round(v / 1e9, 2)
+        if v > 1000:
+            return round(v / 1e3, 2)
+        return round(v, 2)
+
+    sub_b = _to_billions(sub)
+    acc_b = _to_billions(acc)
+    ratio = round(sub_b / acc_b, 2) if (sub_b is not None and acc_b and acc_b > 0) else None
+    return {
+        "operation_date": latest.get("operation_date"),
+        "operation_type": latest.get("operation_type"),
+        "submitted_b": sub_b,
+        "accepted_b": acc_b,
+        "offer_to_cover": ratio,
+    }
+
+
 def build_web_payload(snapshot: dict, report_text: str):
     now_utc = datetime.now(timezone.utc)
     now_bjt = now_utc + timedelta(hours=8)
@@ -768,6 +801,7 @@ def build_web_payload(snapshot: dict, report_text: str):
     tga_list = snapshot["1_liquidity_pool"].get("tga_daily")
     res_list = snapshot["1_liquidity_pool"].get("bank_reserves_millions")
     nyfed = snapshot["2_funding_plumbing"].get("nyfed")
+    buybacks = snapshot["2_funding_plumbing"].get("treasury_buybacks")
     credit = snapshot["3_credit_and_rates"]
     quotes = snapshot["4_market_check"].get("yahoo_quotes", {})
 
@@ -796,11 +830,14 @@ def build_web_payload(snapshot: dict, report_text: str):
     if prefix_tag and prefix_tag not in headline:
         headline = f"{prefix_tag}{headline}"
 
+    resolved_mode = run_mode if run_mode != "daily_brief" else ("weekend_watch" if is_weekend else "daily_brief")
+
     return {
         "schema_version": "2.0",
         "generated_at_utc": now_utc.strftime("%Y-%m-%d %H:%M UTC"),
         "generated_at_bjt": now_bjt.strftime("%Y-%m-%d %H:%M 北京时间"),
-        "mode": run_mode if run_mode != "daily_brief" else ("weekend_watch" if is_weekend else "daily_brief"),
+        "date_bjt": now_bjt.strftime("%Y-%m-%d"),
+        "mode": resolved_mode,
         "is_weekend": is_weekend,
         "model": GEMINI_MODEL,
         "level": snapshot["0_hard_rule_alerts"]["system_alert_level"],
@@ -815,6 +852,7 @@ def build_web_payload(snapshot: dict, report_text: str):
             "effr_pct": effr_latest,
             "sofr_effr_spread_bps": spread_bps,
             "srf_billions": srf_latest,
+            "buyback_latest": extract_latest_buyback(buybacks),
             "us10y_pct": us10y_list[-1]["value"] if isinstance(us10y_list, list) and us10y_list else None,
             "us2y_pct": us2y_list[-1]["value"] if isinstance(us2y_list, list) and us2y_list else None,
             "ig_oas_pct": ig_list[-1]["value"] if isinstance(ig_list, list) and ig_list else None,
@@ -840,10 +878,97 @@ def build_web_payload(snapshot: dict, report_text: str):
     }
 
 
-def save_latest_report_json(payload: dict):
+def save_latest_and_archive(payload: dict):
+    """写入 latest_report.json，同时按北京时间归档至 history/ 并自动清理 30 天前旧档"""
+    # 1) 写入最新报告
     with open(OUTPUT_JSON_PATH, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    print(f"[INFO] 已成功生成 {OUTPUT_JSON_PATH}")
+    print(f"[INFO] 已更新 {OUTPUT_JSON_PATH}")
+
+    # 2) 归档到 history/YYYY-MM-DD_HHMM_<mode>.json
+    os.makedirs(HISTORY_DIR, exist_ok=True)
+    now_utc = datetime.now(timezone.utc)
+    now_bjt = now_utc + timedelta(hours=8)
+    date_str = now_bjt.strftime("%Y-%m-%d")
+    hhmm_str = now_bjt.strftime("%H%M")
+    mode = payload.get("mode", "daily_brief")
+
+    archive_id = f"{date_str}_{hhmm_str}_{mode}"
+    filename = f"{archive_id}.json"
+    rel_file_path = f"{HISTORY_DIR}/{filename}"
+
+    with open(rel_file_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    print(f"[INFO] 已归档历史快照：{rel_file_path}")
+
+    # 3) 读取现有 history/index.json（同时兼容数组与对象包装格式）
+    existing_items = []
+    if os.path.exists(HISTORY_INDEX_PATH):
+        try:
+            with open(HISTORY_INDEX_PATH, "r", encoding="utf-8") as f:
+                raw_idx = json.load(f)
+                if isinstance(raw_idx, list):
+                    existing_items = raw_idx
+                elif isinstance(raw_idx, dict) and isinstance(raw_idx.get("items"), list):
+                    existing_items = raw_idx["items"]
+        except Exception as exc:
+            print(f"[WARN] 读取 {HISTORY_INDEX_PATH} 失败，将重建索引: {exc}")
+
+    new_entry = {
+        "id": archive_id,
+        "date": date_str,
+        "generated_at_bjt": payload.get("generated_at_bjt"),
+        "generated_at_utc": payload.get("generated_at_utc"),
+        "mode": mode,
+        "level": payload.get("level", "GREEN"),
+        "headline": (payload.get("headline") or "")[:90],
+        "file": rel_file_path,
+    }
+
+    # 去重后将最新一期置顶
+    merged = [new_entry] + [x for x in existing_items if isinstance(x, dict) and x.get("id") != archive_id]
+
+    # 4) 按 30 天窗口裁剪索引并物理清理过期文件
+    cutoff_date = (now_bjt - timedelta(days=HISTORY_RETENTION_DAYS)).date()
+    retained = []
+    kept_filenames = {"index.json"}
+
+    for item in merged:
+        item_date_str = (item.get("date") or "")[:10]
+        try:
+            item_dt = datetime.strptime(item_date_str, "%Y-%m-%d").date()
+            if item_dt < cutoff_date:
+                continue
+        except ValueError:
+            pass
+
+        item_file = item.get("file") or ""
+        base_name = os.path.basename(item_file)
+        if base_name and os.path.exists(os.path.join(HISTORY_DIR, base_name)):
+            retained.append(item)
+            kept_filenames.add(base_name)
+
+    # 清理 history/ 目录中已超期或孤立的旧 JSON 文件
+    removed_count = 0
+    for fname in os.listdir(HISTORY_DIR):
+        if fname.endswith(".json") and fname not in kept_filenames:
+            try:
+                os.remove(os.path.join(HISTORY_DIR, fname))
+                removed_count += 1
+            except OSError as exc:
+                print(f"[WARN] 清理旧归档 {fname} 失败: {exc}")
+
+    index_payload = {
+        "updated_at_utc": now_utc.strftime("%Y-%m-%d %H:%M UTC"),
+        "updated_at_bjt": now_bjt.strftime("%Y-%m-%d %H:%M 北京时间"),
+        "retention_days": HISTORY_RETENTION_DAYS,
+        "count": len(retained),
+        "items": retained,
+    }
+    with open(HISTORY_INDEX_PATH, "w", encoding="utf-8") as f:
+        json.dump(index_payload, f, ensure_ascii=False, indent=2)
+
+    print(f"[INFO] 已更新 {HISTORY_INDEX_PATH}（当前保留 {len(retained)} 条近 {HISTORY_RETENTION_DAYS} 天记录，清理过期文件 {removed_count} 个）")
 
 
 # ================= 8. Telegram 推送 =================
@@ -896,7 +1021,7 @@ def main():
             fresh_radar_alerts=fresh_alerts,
         )
         report = analyze_with_gemini(snapshot)
-        save_latest_report_json(build_web_payload(snapshot, report))
+        save_latest_and_archive(build_web_payload(snapshot, report))
         save_alert_state([x["key"] for x in fresh_alerts], state)
 
         final_msg = "⚡【24h 异动雷达急报】⚡\n\n" + report
@@ -911,7 +1036,7 @@ def main():
     print(f"[INFO] 采集完成，模式={RUN_MODE}，周末={is_weekend}，硬规则评级={level}")
 
     report = analyze_with_gemini(snapshot)
-    save_latest_report_json(build_web_payload(snapshot, report))
+    save_latest_and_archive(build_web_payload(snapshot, report))
 
     if RUN_MODE == "premarket_brief":
         prefix = "🎯【晚间美股盘前突击简报】\n\n"
