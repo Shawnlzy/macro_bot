@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-08 03:11 UTC",
-  "updated_at_bjt": "2026-12-08 11:11 北京时间",
+  "updated_at_utc": "2026-12-08 06:59 UTC",
+  "updated_at_bjt": "2026-12-08 14:59 北京时间",
   "retention_days": 30,
-  "count": 2,
+  "count": 3,
   "items": [
+    {
+      "id": "2026-12-08_1459_daily_brief",
+      "date": "2026-12-08",
+      "generated_at_bjt": "2026-12-08 14:59 北京时间",
+      "generated_at_utc": "2026-12-08 06:59 UTC",
+      "mode": "daily_brief",
+      "level": "YELLOW",
+      "headline": "🟡黄灯（高度警戒状态）。当前最核心的宏观矛盾在于：一方面，TGA 短期快速下降虽暂时安抚了月初的回购资金面，但商业银行准备金已逼近 2.905 万亿美元警戒线且 ON RRP 缓冲",
+      "file": "history/2026-12-08_1459_daily_brief.json"
+    },
     {
       "id": "2026-12-08_1111_premarket_brief",
       "date": "2026-12-08",
