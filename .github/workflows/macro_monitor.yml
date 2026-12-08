@@ -1,17 +1,16 @@
 name: Daily Macro Liquidity Monitor
 
 on:
-  schedule:
-    # 1) 每日早间全量复盘（含周末）：UTC 22:43 = 北京时间次日 06:43
-    - cron: '43 22 * * *'
-    # 2) 工作日晚间盘前突击：UTC 13:43 = 北京时间 21:43（21:00 SOFR + 21:30 CPI/非农后，22:30 开盘前）
-    - cron: '43 13 * * 1-5'
-    # 3) 24h 静默异动雷达：每 2 小时巡检一次（避开早晚报窗口，仅触线且不在冷却期才推送）
-    - cron: '17 0,2,4,6,8,10,12,16,18,20 * * *'
+  # 已停用 GitHub 易延迟的内置 schedule，改由 cron-job.org 调用 workflow_dispatch 精确准点触发
+  # 如暂不使用外部定时，去掉下方 4 行行首的 # 即可恢复
+  # schedule:
+  #   - cron: '43 22 * * *'
+  #   - cron: '43 13 * * 1-5'
+  #   - cron: '17 0,2,4,6,8,10,12,16,18,20 * * *'
   workflow_dispatch:
     inputs:
       mode:
-        description: '手动测试模式（默认跑完整早报）'
+        description: '运行模式（早报 / 晚间盘前 / 24h静默雷达）'
         required: false
         default: 'daily_brief'
         type: choice
@@ -45,6 +44,7 @@ jobs:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          IS_SCHEDULED: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
           RUN_MODE: >-
             ${{
               github.event_name == 'workflow_dispatch' && (inputs.mode || 'daily_brief') ||
