@@ -1,13 +1,13 @@
 {
   "schema_version": "2.0",
-  "generated_at_utc": "2026-12-08 06:59 UTC",
-  "generated_at_bjt": "2026-12-08 14:59 北京时间",
+  "generated_at_utc": "2026-12-08 09:25 UTC",
+  "generated_at_bjt": "2026-12-08 17:25 北京时间",
   "date_bjt": "2026-12-08",
   "mode": "daily_brief",
   "is_weekend": false,
   "model": "gemini-4-hydrogen",
   "level": "YELLOW",
-  "headline": "🟡黄灯（高度警戒状态）。当前最核心的宏观矛盾在于：一方面，TGA 短期快速下降虽暂时安抚了月初的回购资金面，但商业银行准备金已逼近 2.905 万亿美元警戒线且 ON RRP 缓冲垫几乎归零，底层美元流动性已丧失容错空间；另一方面，10Y 美债收益率站上 5% 关口、市场计价美联储 12 月加息叠加 AI 数据中心近 70 亿美元垃圾债发行的“挤出效应”，正在与隔夜期货及加密资产的脉冲反弹剧烈角力。",
+  "headline": "🟡黄灯（注：Gemini 接口连续 4 次拥堵/503，本次由系统自动输出硬数据兜底简报，原始错误：HTTP 503: {",
   "alerts": {
     "system_alert_level": "YELLOW",
     "red_alerts": [],
@@ -39,14 +39,14 @@
     "hy_oas_pct": 3.55,
     "markets": {
       "gold_futures": {
-        "last": 3809.8,
+        "last": 3799.4,
         "prev": 3784.8,
-        "chg_pct": 0.66
+        "chg_pct": 0.39
       },
       "btc_usd": {
-        "last": 47563.53,
-        "prev": 46408.95,
-        "chg_pct": 2.49
+        "last": 47912.67,
+        "prev": 47403.43,
+        "chg_pct": 1.07
       },
       "sp500": {
         "last": 7222.54,
@@ -59,24 +59,24 @@
         "chg_pct": -1.64
       },
       "es_futures": {
-        "last": 7258.5,
+        "last": 7271.0,
         "prev": 7231.25,
-        "chg_pct": 0.38
+        "chg_pct": 0.55
       },
       "nq_futures": {
-        "last": 26702.5,
+        "last": 26726.5,
         "prev": 26490.75,
-        "chg_pct": 0.8
+        "chg_pct": 0.89
       },
       "dxy": {
-        "last": 104.67,
+        "last": 104.81,
         "prev": 104.64,
-        "chg_pct": 0.03
+        "chg_pct": 0.16
       },
       "vix": {
-        "last": 23.26,
-        "prev": 21.67,
-        "chg_pct": 7.34
+        "last": 21.92,
+        "prev": 23.26,
+        "chg_pct": -5.76
       }
     }
   },
@@ -455,33 +455,33 @@
     },
     {
       "source": "Macro_Plumbing",
+      "title": "Current ARM mortgage rates report for Dec. 8, 2026 - Fortune",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9qaVg1WHJsM3RvNWtOdFk2NjdVcEhCYUtWZTdYNWNyQXM1YWdTU3dBY0Q3WVJTRkM2TUVPem8wSDVGTkFiY2M2T2lOZWNUWWdLSmJZN2hoUlNheHJIak1RYTZTcGxpT1F0SVJSNnRIREkyV0h6?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 08:01:00 GMT"
+    },
+    {
+      "source": "Macro_Plumbing",
       "title": "Where Winds Meet Nominated for Best Mobile Game at TGA 2026 - Inven Global",
       "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOa09JRkJMZlZIZS1VRXVBeEJ4VE9ZcW5lbDY4VkJuRC02c0Qzc3ZXQ21ZeHBCM1JGZU9senlzYURxZkxOYmRFUkFuQkdKQ1RtbzFwcEZYSi11ZzVTYkVybUJzb2ZWdHNWRzJNc3BHLXl6R1A1WHhFN1d1ZXk1N0lhaGtwaWhIeEJURVEyVzVpRjhkTkVmRmRxWmRRQnpDd3dNLVdaRA?oc=5",
       "pubDate": "Tue, 08 Dec 2026 01:45:50 GMT"
     },
     {
       "source": "Macro_Plumbing",
-      "title": "Current ARM mortgage rates report for Dec. 7, 2026 - Fortune",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9qNS1wNEQ1cVZwZFFqRXphRFBmTWYyU0RoRG1tYy1kQ0Uza2h3S0NkOWR6ZjRuU0V6WmxPS0N4UEpHSjVZZUVGdHlLMjk3OV9YSktqell5SE8taUc2MV9zdVRuRjVSU0RUYXROLWN2aGFldTQ?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 08:01:00 GMT"
-    },
-    {
-      "source": "Macro_Plumbing",
-      "title": "Qatar Central Bank launches interbank Qatari Riyal repo market through Bloomberg E-Bond - ILoveQatar.net",
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQT1RjOGNqcFJpTTc2cnhVbmRHci1HZFNqcDBneGdXWWNYVDVhUmVuQWRiZ2lVZ3F4TVpkbmdyNF8tNnVBTGkzcXlwOVk2MkxmbWdybERHOThzT0xSZVBiRTdEQVFMTkZJMF9JUFI1X0QwVHRCamgyUmJNdWxPcVNIbldwbGNucWVRRmRpUXh5SGpMcV8tM2FlZUtRUzB1WV9wR1dtZ1BEQXBleUJ5NnhfQXd2WWM0MFJ2REh3?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 06:39:00 GMT"
-    },
-    {
-      "source": "Macro_Plumbing",
-      "title": "The Game Awards 2026: All the Confirmed Game Announcements at This Year’s Show - Polygon.com",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPbGtfQjkxcms0djRWemE0X2ZiUGp0bDlRVEpFX2RCSHlYc1NxSFNFdk0td0hycXduMmFmNFFPckRQV0NvbGhaZW51RFh5cnZBTmlMbjY4ZDZLa1BqS3dzUnAxb3BMMFJlNHcyT0J2SHpKcGQ3MFhiR0Y1S2NvdGlKTXh0ODM3WnA0V3Nn?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:28:45 GMT"
-    },
-    {
-      "source": "Macro_Plumbing",
       "title": "Liquidity Mapping Around (SOFR) Price Events - Stock Traders Daily",
       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOcDl2bVBSdE1xX0ZiUE5aQXlDMWxwaXdfbTVWMmxZbGNBd010NndzSjJ1WDVoQXJrWDVMNU56alZYbnpPN0hsWkJtclE1SFphQi15VTFJdjR0czczTXdvNzBLUElVM1hpcnZuU3U1SHF2NFluVnRJbnlaZ3lhRHZ2cEhRWDlTRnhNZ2NRZjRsSFZaY3FvbHNTR2E1ajhZNnJFQ2ZtT1pKQUhlMGRHenBIamVIYkZFM2ZoTnBOdVF3?oc=5",
       "pubDate": "Mon, 07 Dec 2026 15:00:02 GMT"
+    },
+    {
+      "source": "Macro_Plumbing",
+      "title": "Resident Evil Veronica: Latest Teaser Officially Confirms Appearance at Tga 2026 - IMDb",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1rYnpHM2JNNDBrRkM5dEMyaC1Qb1pYNjVCUVB5aDhmeXRTQmpLY0FGLVRqWndFdERDdkFob09QNDFDVHVLODRrc29tUlE1aDJwbDBYTWJYSlduZWpKQjhuMQ?oc=5",
+      "pubDate": "Sun, 06 Dec 2026 14:48:34 GMT"
+    },
+    {
+      "source": "Macro_Plumbing",
+      "title": "Three-Month SOFR Futures,Sep-20 (SR3U32.CME) latest stock news and headlines - Yahoo Finance Australia",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE53TGJxaEFocWJTWGJRMlV1NF96NDNETmItRnJuNXpGVlJCWnpUQmZYbjlNS0Z2TjZMQ0p5d3phNmJ6TVkwQU50UXlRNURtN3pQNGtkcmJDVmdjcU05bnBRZQ?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 03:52:41 GMT"
     },
     {
       "source": "AI_Credit_Banks",
@@ -515,21 +515,27 @@
     },
     {
       "source": "AI_Credit_Banks",
-      "title": "Nasdaq Futures Struggle To Rebound After Tech Rout On AI Jitters, Fed Rate Hike Concerns: TSLA, OKLO, COGT, SOXX In Focus - TradingView",
-      "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxPUzdmdjN2UU9pZU5hRzR2eVl2ejhiUXRFWG5tNHBMT04yZXQtaXdHMjNBYk12NTVwa3dRcm52dlJXU0lFZi1OOG9wZjN1LVdGTWdJbXFrOWdXTnJCdmY0ZmthdWc1RTJVTExxSWJkcEowd2gzX2ZnQTNhc3hNM25OcEtDTGdkX1VLUng5TWh2QU9wSE5fR1dmclJPcTZoXzNmR19FS05nbmxyNXZ5WHpneE04MTdjaWowbDQ1S2JoLXJxWE5SZElCYjdDVUYyR3Y4SzRTbGptTlpOaTBMWlh6dldIUkwxQkxKZTNyOVZRYlVHN2JmR01IVjAtVHpJV0J6YngxNjFmR2k?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 03:59:00 GMT"
+      "title": "AI Debt Under Pressure: What Wider Spreads Mean for Tech - IG",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVjl6dVl6S3lFNW93dU1MNzJVMllSOXp5ODNZQTlZVkI1WHQ0U2ItY0RjeENnR0hfVjdWNE9ueGZja2NWaVVVV29odVBZVl93ZFdxQ2NqZlBUMEZfUi1xTkRUUXhpcW0xcDRhc3NuVkR2a1lyVEdCbXZ1VVdyWGpqTWRQN0ltNzM2TkFpaEt0UHltOV9fSHlGZkRWVWg0azlLVEJGX0hCTTZzUQ?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 12:30:49 GMT"
     },
     {
       "source": "Gold_BTC_Liquidity",
-      "title": "Gold subdued as markets await Fed decision - Reuters",
+      "title": "Gold steady ahead of Fed rate call, US inflation data - Reuters",
       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOXoyVDMweDgyOVNVUzNvV3dlVDRFMFBIb2w1ZEZveWw3eTdidzBrSWJubHBtQWNZZVRaOFdhTEZ6M2k0al9DZWxQUkpRd09VMF9RZWZuVDk1M004Z3QyZnlaX1lhZ1ZMMk1DMGpMOFRmRXljLXNUTWx6WlpjcVQ5RjRzbjk3U0tFbHdvX0tnbWlmMW1DRGVJ?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 05:35:34 GMT"
+      "pubDate": "Tue, 08 Dec 2026 08:40:10 GMT"
     },
     {
       "source": "Gold_BTC_Liquidity",
-      "title": "Gold Falls as Investors Await Fed Policy Signals - WSJ",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNN0UwWjRCV0JJcmVYVnh4SGRCQ3IwWG1oNnVEenVNYW1SS2w0cTloRm1IVjN3U29Ya2lJVDlBQm9ZM05Udk5RWnNlTUtXTEJjQTduT1MxeWtGUmJNRmV0MUNWa3RrdFZwLVVUWVFZN0x2NHlfUkZMdEF6QUlFMlpxcVZDQ19xMnhSbjQyMWlVSWJwQzRQRWl2TC11b2JWcmx1U1Rpb1JPMmg?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 02:25:00 GMT"
+      "title": "Gold prices steady as US Fed begins final policy meeting of 2026 - Anadolu Ajansı",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOdnNGeFpOM3dyV0xXU2pVcmk4VFJXRG1FeU9BRzlPS0xFX0FKb08zNmNWT2ZBMzNVS2R2NkxIdzlMbW02TDJiTDFObnZ6TXpLbWZObkcxanFyQWsxM1cxRkdBaXNDYWtoRzNRYnJBZDJkMGdYSmdUQWM2Q1FEcVN6d0ZTQmpDTjdVTFNLb2FuODRCckFXTHZGV0RSR3J3UlFRRjRF?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 07:44:29 GMT"
+    },
+    {
+      "source": "Gold_BTC_Liquidity",
+      "title": "Fed Hike Selloff Speeds Chinese Gold Buying as Low-Cost Miners Keep Margin - Crux Investor",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTWw4ZmRBLVNmaDBvUmF3OXBsTXhkeldFZW1sMlVPem1TbHgxWFlDSUNwb0R5R0dSN2RZdUxLdERWMWp1Ul9YX002VUw0TG1mRTJaSU1QNzhwR0tscVZoWVBLbktLRHdsY2pDTy05RUlQRHMyU3JlenJNWkkyTTFZeG9ISGZLQ19MbzZFYkJuMjJHXzVaVTlKdVFtLVdTOHpabWZtY3dyRlRwckE3VkE?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 08:41:45 GMT"
     },
     {
       "source": "Gold_BTC_Liquidity",
@@ -548,12 +554,6 @@
       "title": "Gold forecast: Fed decision and CPI could expose limits to dollar strength - FOREX.com",
       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWmFGd1ZYNVd4WG9pWHpobEYzT01jNUpkb081Z0RJTmhkb2EwSnB1cVNGaFJZVG9taXdMRXY0Uzl2cWdhb2pTZ2Q5aHBHZDV5R3RreW9OTjJVcGtabUhsWjlZdXl2ZE05azVnVjd3RVNGU2hyeDlOQlJURDdoMTh0SGxfMkxsY2Fmb1p1THN2MXVPVS1qMm9VcnBqa0hlQ0FCejhqNHBmcHNwT3M5dGJ2Q3lvcTF6YTFDaTJIWdIByAFBVV95cUxOc2lBV2g0S2N4LUg2bndsSjdVRFB4ejBVRFRLNjBqY2loNm41ZDFqMGF1TkZqQTZxTWVxWWRWSGM2N0xqOGc0ZGFNcGl2aXFGZ05mS0xSZzNQNlE4ampkSy1qaTRfVklHSnV0allXUVROdVdEcnBTNk5DSnVlZGYyMFJuazFRajBmWHZnZGhRUndOZUxCUE93U2FpNVpNMmNSTEp0TllsekU1RDFmNWhGQ3Y0OTJpUkx5T0s0NFdkNzBsaHFtWDR6dw?oc=5",
       "pubDate": "Mon, 07 Dec 2026 16:45:03 GMT"
-    },
-    {
-      "source": "Gold_BTC_Liquidity",
-      "title": "How to watch HLR Gold Cup at Silver Dollar 2027 on FloRacing. - FloRacing",
-      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNaW05YjBmWEtCTlhYMEg5VTVhMEpwcDRMN3JNemhObV8tRnNvbVdVblVIbVllUXpsNHE1Y19lSl83cFBNSzd2LVZGa1kwd2xFU2FJU3dQWVgyd2phUW9YZXhOZDVRa09MTTVVTkxTSnFMSTMxNDlXUVhPUGpRRkoycW1XbkRINW9Lcjh6XzgzXzhHVnZoLXRydEl5dG5CMlhUbjl4WnBvdmR4czZXSnVKZXhVc3NTVzloWVRtYk9sdmJhenM?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 01:18:45 GMT"
     }
   ],
   "calendar": [
@@ -562,44 +562,29 @@
   "ai_sections": [
     {
       "id": 1,
-      "title": "一、【红绿灯总评级】",
-      "content": "🟡黄灯（高度警戒状态）。当前最核心的宏观矛盾在于：一方面，TGA 短期快速下降虽暂时安抚了月初的回购资金面，但商业银行准备金已逼近 2.905 万亿美元警戒线且 ON RRP 缓冲垫几乎归零，底层美元流动性已丧失容错空间；另一方面，10Y 美债收益率站上 5% 关口、市场计价美联储 12 月加息叠加 AI 数据中心近 70 亿美元垃圾债发行的“挤出效应”，正在与隔夜期货及加密资产的脉冲反弹剧烈角力。"
+      "title": "一、【红绿灯总评级（AI拥堵降级兜底版）】",
+      "content": "🟡黄灯（注：Gemini 接口连续 4 次拥堵/503，本次由系统自动输出硬数据兜底简报，原始错误：HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high ）\n• [黄警] 商业银行准备金逼近警戒区（最新 2.905T）\n• [黄警] ON RRP 流动性缓冲垫近乎耗尽（仅剩 0.686B）"
     },
     {
       "id": 2,
       "title": "二、【四维数据与跨资产速览】",
-      "content": "• 总量水池：TGA 最新报 871.71B（12/04，较 11/30 的 1031.76B 四日回落约 160B 形成短期净投放）；商业银行准备金降至 2.905T（12/02，周环比缩水 58.2B，逼近警戒区）；ON RRP 仅剩 0.686B（12/07，流动性缓冲垫实质枯竭）；美联储总资产微升至 6.738T。\n• 资金管道：SOFR 报 3.91%、EFFR 报 3.89%（12/04），SOFR-EFFR 利差由月末高点 +14bps 收窄至 +2bps；SRF 隔夜用量由 12/02 的 2.604B 降至 12/07 的 0.008B；财政部回购方面，12/02 10Y-20Y 流动性支持操作获 75.775B 巨额投标但上限仅接纳 6B（长端抛压极重），12/03 现金管理回购接纳 12.5B，12/08 将进行 20Y-30Y 最高 6B 回购。\n• 信用与利率：10Y 美债收益率报 5.01%（12/03 一度冲至 5.08%），2Y 报 4.79%（2s10s 利差 +22bps）；IG OAS 报 0.94%（+1bp），HY OAS 走阔 7bps 至 3.55%，低评级信用端率先显露紧缩裂痕。\n• 跨资产反馈：美股现货承压，标普500收跌 1.02%（7222.54）、纳指100重挫 1.64%（26454.18），VIX 跳涨 7.34% 至 23.26；但 23/5 连续期货隔夜修复，ES=F 涨 0.38%（7258.5）、NQ=F 涨 0.80%（26702.5）；黄金期货涨 0.66%（3809.8），比特币涨 2.49%（47563.53），DXY 报 104.67（+0.03%）。"
+      "content": "• 总量水池：TGA 871.71B (2026-12-04) ｜ 商业银行准备金 2.905T ｜ ON RRP 0.686B\n• 资金管道：SOFR-EFFR 利差 +2.0 bps (SOFR 3.91% / EFFR 3.89%) ｜ SRF 最新用量 0.0B\n• 信用与利率：10Y 美债 5.01% ｜ IG 投资级利差 0.94%\n• 跨资产反馈：黄金 3799.4 (+0.39%) ｜ BTC 47912.67 (+1.07%) ｜ NQ期货 26726.5 (+0.89%) ｜ ES期货 7271.0 (+0.55%) ｜ 美元 104.81 (+0.16%) ｜ VIX 21.92 (-5.76%)"
     },
     {
       "id": 3,
-      "title": "三、【近 48 小时关键新闻提炼】",
-      "content": "1. 美联储加息预期与就业失速碰撞（CNBC/Reuters）：11月非农就业意外减少 6000 人，但市场与债市仍严阵以待美联储 12 月加息决策（同期印度央行亦超预期加息 50bps），政策不确定性与滞胀担忧压制长久期资产。\n2. AI 债务狂潮重塑美债与高收益债供给（Bloomberg/Yahoo/Investing）：AI 数据中心建设商重返垃圾债市场融资约 67亿至70 亿美元，正颠覆美债市场 40 年常态，直接引发高收益信用利差走阔并对无风险资金形成挤出。\n3. AI 估值与核心高管不确定性升温（CNBC/TradingView）：OECD 警告 AI 资产抛售或拖累全球增长，叠加黄仁勋国会作证后离职押注上升，触发美股科技股现货抛压。\n4. 加密财库资金遭 AI 虹吸（The Block/Yahoo）：比特币财库公司 Empery Digital 亏本清仓剩余 805 枚 BTC 以优先投入 AI 投资，折射部分中小机构现金流压力及内部资本再配置趋势。"
+      "title": "三、【近 48 小时原始新闻头条】",
+      "content": "• [Fed_Official] Federal Reserve Board announces approval of application by First Bancorp\n• [Fed_Official] Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure\n• [Fed_Official] Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions\n• [Fed_Official] Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans\n• [Fed_Official] Minutes of the Board's discount rate meetings on October 19 and October 28, 2026"
     },
     {
       "id": 4,
-      "title": "四、【信号冲突检测（防单一视角与薄盘误判）】",
-      "content": "当前存在显著的“三重背离”：第一，总量伪宽松与结构脆弱的背离。TGA 四日释放约 160B 确实暂时平抑了 SOFR 利差和 SRF 用量，但准备金跌至 2.905T 且 ON RRP 归零，叠加 12/02 财政部 10Y-20Y 回购出现逾 12 倍的超额投标（75.775B 抢 6B 额度），证明一级交易商长期美债库存极度拥挤，资金管道仍处于紧平衡边缘。第二，现货/信用端避险与 24h 高弹性资产反弹的背离。美股现货大跌、VIX 站上 23.26 且 HY 利差扩大至 3.55%，而 NQ 期货、比特币和黄金却在隔夜时段上涨。这主要系非美交易时段薄盘叠加 TGA 短期泄洪余温带来的技术性回补；但在 5% 美债利率、AI 垃圾债抽水与 FOMC 加息压顶下，美股现货端与信用市场的紧缩定价在中期占绝对主导，警惕隔夜期货诱多。"
-    },
-    {
-      "id": 5,
-      "title": "五、【未来 7 天日历雷区】",
-      "content": "1. 2026-12-08（今日）：美国财政部开展 20Y-30Y 期最高 60 亿美元流动性支持回购，需密切监测投标总额是否再度出现百亿级抛压，检验长端债市深度。\n2. 未来一周议程窗口（FOMC 利率决议与 CPI 通胀数据）：新闻面显示市场正紧盯即将落地的新一轮美联储加息决策及 CPI 数据，若通胀粘性迫使美联储维持鹰派加息路径，将直接冲击美债 5% 关口与科技股估值。\n3. 2026-12-15（仅剩 7 天）：美国季度企业缴税日。在 ON RRP 仅剩 0.686B 已无力缓冲的情况下，企业缴税导致的 TGA 回升将直接 1:1 抽干商业银行准备金，极易触发准备金跌破警戒线并引爆回购市场利率跳升。"
-    },
-    {
-      "id": 6,
-      "title": "六、【多空双视角推演】",
-      "content": "• 多头成立前提：今日 20Y-30Y 美债回购平稳消化卖盘并带动 10Y 收益率回落至 4.95% 下方；美联储因 11 月非农负增长在 12 月会议上释放鸽派安抚信号（暂缓加息或承诺流动性兜底）；同时 TGA 在缴税日前保持温和释放以托底准备金，推动 VIX 回落至 20 以内。\n• 反方杀跌风险（证伪条件）：12/15 缴税抽水前夕准备金跌破 2.85T 触发系统红警，SOFR-EFFR 利差再度突破 +10bps 且 SRF 单日用量急升；AI 数据中心发债继续抽血导致 HY OAS 突破 3.75%，10Y 美债收益率站稳 5.10% 上方，引发美股现货二次破位并带动 NQ 期货及比特币补跌。"
-    },
-    {
-      "id": 7,
-      "title": "七、【美股科技/AI、黄金与比特币交易映射】",
-      "content": "• 美股科技/AI：未来 3–5 个交易日维持防守减仓与对冲为主的节奏。AI 数据中心垃圾债放量与紧缩预期下，NQ 隔夜反弹不宜追多；紧盯 VIX 23.5–24.0 阻力区及 10Y 美债 5.08% 前高，若 10Y 突破 5.10% 且 HY OAS 持续走阔，果断削减高估值 AI 科技股净多头。\n• 黄金：维持“保留抗滞胀底仓、逢回调配置而不追高”节奏。黄金短期受美联储加息预期压制，但受益于非农负增长及美债流动性脆弱性溢价；紧盯 DXY 105.0 关口与今日 20Y-30Y 美债回购投标压力，若长端美债承压引发避险情绪，金价有望上试 3850 美元。\n• 比特币：采取“警惕薄盘反弹、严控杠杆”的中性偏防守节奏。尽管隔夜回升至 47563 美元，但企业财库抛售 BTC 转向 AI 的信号暴露了存量资金分流，且 12/15 缴税抽水对高贝塔资产杀伤力最大；紧盯 46000 美元前低支撑、48500 美元压力位及下周银行准备金能否守住 2.90T 关口。"
+      "title": "四、【日历雷区提醒】",
+      "content": "• 距离美国季度企业缴税日(2026-12-15)仅剩 7 天，注意 TGA 阶段性抽水。"
     }
   ],
-  "report_text": "一、【红绿灯总评级】\n🟡黄灯（高度警戒状态）。当前最核心的宏观矛盾在于：一方面，TGA 短期快速下降虽暂时安抚了月初的回购资金面，但商业银行准备金已逼近 2.905 万亿美元警戒线且 ON RRP 缓冲垫几乎归零，底层美元流动性已丧失容错空间；另一方面，10Y 美债收益率站上 5% 关口、市场计价美联储 12 月加息叠加 AI 数据中心近 70 亿美元垃圾债发行的“挤出效应”，正在与隔夜期货及加密资产的脉冲反弹剧烈角力。\n\n二、【四维数据与跨资产速览】\n• 总量水池：TGA 最新报 871.71B（12/04，较 11/30 的 1031.76B 四日回落约 160B 形成短期净投放）；商业银行准备金降至 2.905T（12/02，周环比缩水 58.2B，逼近警戒区）；ON RRP 仅剩 0.686B（12/07，流动性缓冲垫实质枯竭）；美联储总资产微升至 6.738T。\n• 资金管道：SOFR 报 3.91%、EFFR 报 3.89%（12/04），SOFR-EFFR 利差由月末高点 +14bps 收窄至 +2bps；SRF 隔夜用量由 12/02 的 2.604B 降至 12/07 的 0.008B；财政部回购方面，12/02 10Y-20Y 流动性支持操作获 75.775B 巨额投标但上限仅接纳 6B（长端抛压极重），12/03 现金管理回购接纳 12.5B，12/08 将进行 20Y-30Y 最高 6B 回购。\n• 信用与利率：10Y 美债收益率报 5.01%（12/03 一度冲至 5.08%），2Y 报 4.79%（2s10s 利差 +22bps）；IG OAS 报 0.94%（+1bp），HY OAS 走阔 7bps 至 3.55%，低评级信用端率先显露紧缩裂痕。\n• 跨资产反馈：美股现货承压，标普500收跌 1.02%（7222.54）、纳指100重挫 1.64%（26454.18），VIX 跳涨 7.34% 至 23.26；但 23/5 连续期货隔夜修复，ES=F 涨 0.38%（7258.5）、NQ=F 涨 0.80%（26702.5）；黄金期货涨 0.66%（3809.8），比特币涨 2.49%（47563.53），DXY 报 104.67（+0.03%）。\n\n三、【近 48 小时关键新闻提炼】\n1. 美联储加息预期与就业失速碰撞（CNBC/Reuters）：11月非农就业意外减少 6000 人，但市场与债市仍严阵以待美联储 12 月加息决策（同期印度央行亦超预期加息 50bps），政策不确定性与滞胀担忧压制长久期资产。\n2. AI 债务狂潮重塑美债与高收益债供给（Bloomberg/Yahoo/Investing）：AI 数据中心建设商重返垃圾债市场融资约 67亿至70 亿美元，正颠覆美债市场 40 年常态，直接引发高收益信用利差走阔并对无风险资金形成挤出。\n3. AI 估值与核心高管不确定性升温（CNBC/TradingView）：OECD 警告 AI 资产抛售或拖累全球增长，叠加黄仁勋国会作证后离职押注上升，触发美股科技股现货抛压。\n4. 加密财库资金遭 AI 虹吸（The Block/Yahoo）：比特币财库公司 Empery Digital 亏本清仓剩余 805 枚 BTC 以优先投入 AI 投资，折射部分中小机构现金流压力及内部资本再配置趋势。\n\n四、【信号冲突检测（防单一视角与薄盘误判）】\n当前存在显著的“三重背离”：第一，总量伪宽松与结构脆弱的背离。TGA 四日释放约 160B 确实暂时平抑了 SOFR 利差和 SRF 用量，但准备金跌至 2.905T 且 ON RRP 归零，叠加 12/02 财政部 10Y-20Y 回购出现逾 12 倍的超额投标（75.775B 抢 6B 额度），证明一级交易商长期美债库存极度拥挤，资金管道仍处于紧平衡边缘。第二，现货/信用端避险与 24h 高弹性资产反弹的背离。美股现货大跌、VIX 站上 23.26 且 HY 利差扩大至 3.55%，而 NQ 期货、比特币和黄金却在隔夜时段上涨。这主要系非美交易时段薄盘叠加 TGA 短期泄洪余温带来的技术性回补；但在 5% 美债利率、AI 垃圾债抽水与 FOMC 加息压顶下，美股现货端与信用市场的紧缩定价在中期占绝对主导，警惕隔夜期货诱多。\n\n五、【未来 7 天日历雷区】\n1. 2026-12-08（今日）：美国财政部开展 20Y-30Y 期最高 60 亿美元流动性支持回购，需密切监测投标总额是否再度出现百亿级抛压，检验长端债市深度。\n2. 未来一周议程窗口（FOMC 利率决议与 CPI 通胀数据）：新闻面显示市场正紧盯即将落地的新一轮美联储加息决策及 CPI 数据，若通胀粘性迫使美联储维持鹰派加息路径，将直接冲击美债 5% 关口与科技股估值。\n3. 2026-12-15（仅剩 7 天）：美国季度企业缴税日。在 ON RRP 仅剩 0.686B 已无力缓冲的情况下，企业缴税导致的 TGA 回升将直接 1:1 抽干商业银行准备金，极易触发准备金跌破警戒线并引爆回购市场利率跳升。\n\n六、【多空双视角推演】\n• 多头成立前提：今日 20Y-30Y 美债回购平稳消化卖盘并带动 10Y 收益率回落至 4.95% 下方；美联储因 11 月非农负增长在 12 月会议上释放鸽派安抚信号（暂缓加息或承诺流动性兜底）；同时 TGA 在缴税日前保持温和释放以托底准备金，推动 VIX 回落至 20 以内。\n• 反方杀跌风险（证伪条件）：12/15 缴税抽水前夕准备金跌破 2.85T 触发系统红警，SOFR-EFFR 利差再度突破 +10bps 且 SRF 单日用量急升；AI 数据中心发债继续抽血导致 HY OAS 突破 3.75%，10Y 美债收益率站稳 5.10% 上方，引发美股现货二次破位并带动 NQ 期货及比特币补跌。\n\n七、【美股科技/AI、黄金与比特币交易映射】\n• 美股科技/AI：未来 3–5 个交易日维持防守减仓与对冲为主的节奏。AI 数据中心垃圾债放量与紧缩预期下，NQ 隔夜反弹不宜追多；紧盯 VIX 23.5–24.0 阻力区及 10Y 美债 5.08% 前高，若 10Y 突破 5.10% 且 HY OAS 持续走阔，果断削减高估值 AI 科技股净多头。\n• 黄金：维持“保留抗滞胀底仓、逢回调配置而不追高”节奏。黄金短期受美联储加息预期压制，但受益于非农负增长及美债流动性脆弱性溢价；紧盯 DXY 105.0 关口与今日 20Y-30Y 美债回购投标压力，若长端美债承压引发避险情绪，金价有望上试 3850 美元。\n• 比特币：采取“警惕薄盘反弹、严控杠杆”的中性偏防守节奏。尽管隔夜回升至 47563 美元，但企业财库抛售 BTC 转向 AI 的信号暴露了存量资金分流，且 12/15 缴税抽水对高贝塔资产杀伤力最大；紧盯 46000 美元前低支撑、48500 美元压力位及下周银行准备金能否守住 2.90T 关口。",
+  "report_text": "一、【红绿灯总评级（AI拥堵降级兜底版）】\n🟡黄灯（注：Gemini 接口连续 4 次拥堵/503，本次由系统自动输出硬数据兜底简报，原始错误：HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high ）\n• [黄警] 商业银行准备金逼近警戒区（最新 2.905T）\n• [黄警] ON RRP 流动性缓冲垫近乎耗尽（仅剩 0.686B）\n\n二、【四维数据与跨资产速览】\n• 总量水池：TGA 871.71B (2026-12-04) ｜ 商业银行准备金 2.905T ｜ ON RRP 0.686B\n• 资金管道：SOFR-EFFR 利差 +2.0 bps (SOFR 3.91% / EFFR 3.89%) ｜ SRF 最新用量 0.0B\n• 信用与利率：10Y 美债 5.01% ｜ IG 投资级利差 0.94%\n• 跨资产反馈：黄金 3799.4 (+0.39%) ｜ BTC 47912.67 (+1.07%) ｜ NQ期货 26726.5 (+0.89%) ｜ ES期货 7271.0 (+0.55%) ｜ 美元 104.81 (+0.16%) ｜ VIX 21.92 (-5.76%)\n\n三、【近 48 小时原始新闻头条】\n• [Fed_Official] Federal Reserve Board announces approval of application by First Bancorp\n• [Fed_Official] Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure\n• [Fed_Official] Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions\n• [Fed_Official] Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans\n• [Fed_Official] Minutes of the Board's discount rate meetings on October 19 and October 28, 2026\n\n四、【日历雷区提醒】\n• 距离美国季度企业缴税日(2026-12-15)仅剩 7 天，注意 TGA 阶段性抽水。",
   "raw_snapshot": {
-    "generated_at_utc": "2026-12-08 06:58 UTC",
-    "us_eastern_time": "2026-12-08 01:58 EST",
+    "generated_at_utc": "2026-12-08 09:23 UTC",
+    "us_eastern_time": "2026-12-08 04:23 EST",
     "run_mode": "daily_brief",
     "is_weekend": false,
     "1_liquidity_pool": {
@@ -1156,14 +1141,14 @@
     "4_market_check": {
       "yahoo_quotes": {
         "gold_futures": {
-          "last": 3809.8,
+          "last": 3799.4,
           "prev": 3784.8,
-          "chg_pct": 0.66
+          "chg_pct": 0.39
         },
         "btc_usd": {
-          "last": 47563.53,
-          "prev": 46408.95,
-          "chg_pct": 2.49
+          "last": 47912.67,
+          "prev": 47403.43,
+          "chg_pct": 1.07
         },
         "sp500": {
           "last": 7222.54,
@@ -1176,24 +1161,24 @@
           "chg_pct": -1.64
         },
         "es_futures": {
-          "last": 7258.5,
+          "last": 7271.0,
           "prev": 7231.25,
-          "chg_pct": 0.38
+          "chg_pct": 0.55
         },
         "nq_futures": {
-          "last": 26702.5,
+          "last": 26726.5,
           "prev": 26490.75,
-          "chg_pct": 0.8
+          "chg_pct": 0.89
         },
         "dxy": {
-          "last": 104.67,
+          "last": 104.81,
           "prev": 104.64,
-          "chg_pct": 0.03
+          "chg_pct": 0.16
         },
         "vix": {
-          "last": 23.26,
-          "prev": 21.67,
-          "chg_pct": 7.34
+          "last": 21.92,
+          "prev": 23.26,
+          "chg_pct": -5.76
         }
       },
       "fred_broad_usd": [
@@ -1355,33 +1340,33 @@
         },
         {
           "source": "Macro_Plumbing",
+          "title": "Current ARM mortgage rates report for Dec. 8, 2026 - Fortune",
+          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9qaVg1WHJsM3RvNWtOdFk2NjdVcEhCYUtWZTdYNWNyQXM1YWdTU3dBY0Q3WVJTRkM2TUVPem8wSDVGTkFiY2M2T2lOZWNUWWdLSmJZN2hoUlNheHJIak1RYTZTcGxpT1F0SVJSNnRIREkyV0h6?oc=5",
+          "pubDate": "Tue, 08 Dec 2026 08:01:00 GMT"
+        },
+        {
+          "source": "Macro_Plumbing",
           "title": "Where Winds Meet Nominated for Best Mobile Game at TGA 2026 - Inven Global",
           "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOa09JRkJMZlZIZS1VRXVBeEJ4VE9ZcW5lbDY4VkJuRC02c0Qzc3ZXQ21ZeHBCM1JGZU9senlzYURxZkxOYmRFUkFuQkdKQ1RtbzFwcEZYSi11ZzVTYkVybUJzb2ZWdHNWRzJNc3BHLXl6R1A1WHhFN1d1ZXk1N0lhaGtwaWhIeEJURVEyVzVpRjhkTkVmRmRxWmRRQnpDd3dNLVdaRA?oc=5",
           "pubDate": "Tue, 08 Dec 2026 01:45:50 GMT"
         },
         {
           "source": "Macro_Plumbing",
-          "title": "Current ARM mortgage rates report for Dec. 7, 2026 - Fortune",
-          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9qNS1wNEQ1cVZwZFFqRXphRFBmTWYyU0RoRG1tYy1kQ0Uza2h3S0NkOWR6ZjRuU0V6WmxPS0N4UEpHSjVZZUVGdHlLMjk3OV9YSktqell5SE8taUc2MV9zdVRuRjVSU0RUYXROLWN2aGFldTQ?oc=5",
-          "pubDate": "Mon, 07 Dec 2026 08:01:00 GMT"
-        },
-        {
-          "source": "Macro_Plumbing",
-          "title": "Qatar Central Bank launches interbank Qatari Riyal repo market through Bloomberg E-Bond - ILoveQatar.net",
-          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQT1RjOGNqcFJpTTc2cnhVbmRHci1HZFNqcDBneGdXWWNYVDVhUmVuQWRiZ2lVZ3F4TVpkbmdyNF8tNnVBTGkzcXlwOVk2MkxmbWdybERHOThzT0xSZVBiRTdEQVFMTkZJMF9JUFI1X0QwVHRCamgyUmJNdWxPcVNIbldwbGNucWVRRmRpUXh5SGpMcV8tM2FlZUtRUzB1WV9wR1dtZ1BEQXBleUJ5NnhfQXd2WWM0MFJ2REh3?oc=5",
-          "pubDate": "Tue, 08 Dec 2026 06:39:00 GMT"
-        },
-        {
-          "source": "Macro_Plumbing",
-          "title": "The Game Awards 2026: All the Confirmed Game Announcements at This Year’s Show - Polygon.com",
-          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPbGtfQjkxcms0djRWemE0X2ZiUGp0bDlRVEpFX2RCSHlYc1NxSFNFdk0td0hycXduMmFmNFFPckRQV0NvbGhaZW51RFh5cnZBTmlMbjY4ZDZLa1BqS3dzUnAxb3BMMFJlNHcyT0J2SHpKcGQ3MFhiR0Y1S2NvdGlKTXh0ODM3WnA0V3Nn?oc=5",
-          "pubDate": "Mon, 07 Dec 2026 16:28:45 GMT"
-        },
-        {
-          "source": "Macro_Plumbing",
           "title": "Liquidity Mapping Around (SOFR) Price Events - Stock Traders Daily",
           "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOcDl2bVBSdE1xX0ZiUE5aQXlDMWxwaXdfbTVWMmxZbGNBd010NndzSjJ1WDVoQXJrWDVMNU56alZYbnpPN0hsWkJtclE1SFphQi15VTFJdjR0czczTXdvNzBLUElVM1hpcnZuU3U1SHF2NFluVnRJbnlaZ3lhRHZ2cEhRWDlTRnhNZ2NRZjRsSFZaY3FvbHNTR2E1ajhZNnJFQ2ZtT1pKQUhlMGRHenBIamVIYkZFM2ZoTnBOdVF3?oc=5",
           "pubDate": "Mon, 07 Dec 2026 15:00:02 GMT"
+        },
+        {
+          "source": "Macro_Plumbing",
+          "title": "Resident Evil Veronica: Latest Teaser Officially Confirms Appearance at Tga 2026 - IMDb",
+          "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1rYnpHM2JNNDBrRkM5dEMyaC1Qb1pYNjVCUVB5aDhmeXRTQmpLY0FGLVRqWndFdERDdkFob09QNDFDVHVLODRrc29tUlE1aDJwbDBYTWJYSlduZWpKQjhuMQ?oc=5",
+          "pubDate": "Sun, 06 Dec 2026 14:48:34 GMT"
+        },
+        {
+          "source": "Macro_Plumbing",
+          "title": "Three-Month SOFR Futures,Sep-20 (SR3U32.CME) latest stock news and headlines - Yahoo Finance Australia",
+          "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE53TGJxaEFocWJTWGJRMlV1NF96NDNETmItRnJuNXpGVlJCWnpUQmZYbjlNS0Z2TjZMQ0p5d3phNmJ6TVkwQU50UXlRNURtN3pQNGtkcmJDVmdjcU05bnBRZQ?oc=5",
+          "pubDate": "Mon, 07 Dec 2026 03:52:41 GMT"
         },
         {
           "source": "AI_Credit_Banks",
@@ -1415,21 +1400,27 @@
         },
         {
           "source": "AI_Credit_Banks",
-          "title": "Nasdaq Futures Struggle To Rebound After Tech Rout On AI Jitters, Fed Rate Hike Concerns: TSLA, OKLO, COGT, SOXX In Focus - TradingView",
-          "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxPUzdmdjN2UU9pZU5hRzR2eVl2ejhiUXRFWG5tNHBMT04yZXQtaXdHMjNBYk12NTVwa3dRcm52dlJXU0lFZi1OOG9wZjN1LVdGTWdJbXFrOWdXTnJCdmY0ZmthdWc1RTJVTExxSWJkcEowd2gzX2ZnQTNhc3hNM25OcEtDTGdkX1VLUng5TWh2QU9wSE5fR1dmclJPcTZoXzNmR19FS05nbmxyNXZ5WHpneE04MTdjaWowbDQ1S2JoLXJxWE5SZElCYjdDVUYyR3Y4SzRTbGptTlpOaTBMWlh6dldIUkwxQkxKZTNyOVZRYlVHN2JmR01IVjAtVHpJV0J6YngxNjFmR2k?oc=5",
-          "pubDate": "Tue, 08 Dec 2026 03:59:00 GMT"
+          "title": "AI Debt Under Pressure: What Wider Spreads Mean for Tech - IG",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVjl6dVl6S3lFNW93dU1MNzJVMllSOXp5ODNZQTlZVkI1WHQ0U2ItY0RjeENnR0hfVjdWNE9ueGZja2NWaVVVV29odVBZVl93ZFdxQ2NqZlBUMEZfUi1xTkRUUXhpcW0xcDRhc3NuVkR2a1lyVEdCbXZ1VVdyWGpqTWRQN0ltNzM2TkFpaEt0UHltOV9fSHlGZkRWVWg0azlLVEJGX0hCTTZzUQ?oc=5",
+          "pubDate": "Mon, 07 Dec 2026 12:30:49 GMT"
         },
         {
           "source": "Gold_BTC_Liquidity",
-          "title": "Gold subdued as markets await Fed decision - Reuters",
+          "title": "Gold steady ahead of Fed rate call, US inflation data - Reuters",
           "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOXoyVDMweDgyOVNVUzNvV3dlVDRFMFBIb2w1ZEZveWw3eTdidzBrSWJubHBtQWNZZVRaOFdhTEZ6M2k0al9DZWxQUkpRd09VMF9RZWZuVDk1M004Z3QyZnlaX1lhZ1ZMMk1DMGpMOFRmRXljLXNUTWx6WlpjcVQ5RjRzbjk3U0tFbHdvX0tnbWlmMW1DRGVJ?oc=5",
-          "pubDate": "Tue, 08 Dec 2026 05:35:34 GMT"
+          "pubDate": "Tue, 08 Dec 2026 08:40:10 GMT"
         },
         {
           "source": "Gold_BTC_Liquidity",
-          "title": "Gold Falls as Investors Await Fed Policy Signals - WSJ",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNN0UwWjRCV0JJcmVYVnh4SGRCQ3IwWG1oNnVEenVNYW1SS2w0cTloRm1IVjN3U29Ya2lJVDlBQm9ZM05Udk5RWnNlTUtXTEJjQTduT1MxeWtGUmJNRmV0MUNWa3RrdFZwLVVUWVFZN0x2NHlfUkZMdEF6QUlFMlpxcVZDQ19xMnhSbjQyMWlVSWJwQzRQRWl2TC11b2JWcmx1U1Rpb1JPMmg?oc=5",
-          "pubDate": "Tue, 08 Dec 2026 02:25:00 GMT"
+          "title": "Gold prices steady as US Fed begins final policy meeting of 2026 - Anadolu Ajansı",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOdnNGeFpOM3dyV0xXU2pVcmk4VFJXRG1FeU9BRzlPS0xFX0FKb08zNmNWT2ZBMzNVS2R2NkxIdzlMbW02TDJiTDFObnZ6TXpLbWZObkcxanFyQWsxM1cxRkdBaXNDYWtoRzNRYnJBZDJkMGdYSmdUQWM2Q1FEcVN6d0ZTQmpDTjdVTFNLb2FuODRCckFXTHZGV0RSR3J3UlFRRjRF?oc=5",
+          "pubDate": "Tue, 08 Dec 2026 07:44:29 GMT"
+        },
+        {
+          "source": "Gold_BTC_Liquidity",
+          "title": "Fed Hike Selloff Speeds Chinese Gold Buying as Low-Cost Miners Keep Margin - Crux Investor",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTWw4ZmRBLVNmaDBvUmF3OXBsTXhkeldFZW1sMlVPem1TbHgxWFlDSUNwb0R5R0dSN2RZdUxLdERWMWp1Ul9YX002VUw0TG1mRTJaSU1QNzhwR0tscVZoWVBLbktLRHdsY2pDTy05RUlQRHMyU3JlenJNWkkyTTFZeG9ISGZLQ19MbzZFYkJuMjJHXzVaVTlKdVFtLVdTOHpabWZtY3dyRlRwckE3VkE?oc=5",
+          "pubDate": "Tue, 08 Dec 2026 08:41:45 GMT"
         },
         {
           "source": "Gold_BTC_Liquidity",
@@ -1448,12 +1439,6 @@
           "title": "Gold forecast: Fed decision and CPI could expose limits to dollar strength - FOREX.com",
           "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWmFGd1ZYNVd4WG9pWHpobEYzT01jNUpkb081Z0RJTmhkb2EwSnB1cVNGaFJZVG9taXdMRXY0Uzl2cWdhb2pTZ2Q5aHBHZDV5R3RreW9OTjJVcGtabUhsWjlZdXl2ZE05azVnVjd3RVNGU2hyeDlOQlJURDdoMTh0SGxfMkxsY2Fmb1p1THN2MXVPVS1qMm9VcnBqa0hlQ0FCejhqNHBmcHNwT3M5dGJ2Q3lvcTF6YTFDaTJIWdIByAFBVV95cUxOc2lBV2g0S2N4LUg2bndsSjdVRFB4ejBVRFRLNjBqY2loNm41ZDFqMGF1TkZqQTZxTWVxWWRWSGM2N0xqOGc0ZGFNcGl2aXFGZ05mS0xSZzNQNlE4ampkSy1qaTRfVklHSnV0allXUVROdVdEcnBTNk5DSnVlZGYyMFJuazFRajBmWHZnZGhRUndOZUxCUE93U2FpNVpNMmNSTEp0TllsekU1RDFmNWhGQ3Y0OTJpUkx5T0s0NFdkNzBsaHFtWDR6dw?oc=5",
           "pubDate": "Mon, 07 Dec 2026 16:45:03 GMT"
-        },
-        {
-          "source": "Gold_BTC_Liquidity",
-          "title": "How to watch HLR Gold Cup at Silver Dollar 2027 on FloRacing. - FloRacing",
-          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNaW05YjBmWEtCTlhYMEg5VTVhMEpwcDRMN3JNemhObV8tRnNvbVdVblVIbVllUXpsNHE1Y19lSl83cFBNSzd2LVZGa1kwd2xFU2FJU3dQWVgyd2phUW9YZXhOZDVRa09MTTVVTkxTSnFMSTMxNDlXUVhPUGpRRkoycW1XbkRINW9Lcjh6XzgzXzhHVnZoLXRydEl5dG5CMlhUbjl4WnBvdmR4czZXSnVKZXhVc3NTVzloWVRtYk9sdmJhenM?oc=5",
-          "pubDate": "Tue, 08 Dec 2026 01:18:45 GMT"
         }
       ],
       "calendar_reminders": [
