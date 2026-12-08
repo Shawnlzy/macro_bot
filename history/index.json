@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-07 07:32 UTC",
-  "updated_at_bjt": "2026-12-07 15:32 北京时间",
+  "updated_at_utc": "2026-12-08 03:11 UTC",
+  "updated_at_bjt": "2026-12-08 11:11 北京时间",
   "retention_days": 30,
-  "count": 1,
+  "count": 2,
   "items": [
+    {
+      "id": "2026-12-08_1111_premarket_brief",
+      "date": "2026-12-08",
+      "generated_at_bjt": "2026-12-08 11:11 北京时间",
+      "generated_at_utc": "2026-12-08 03:11 UTC",
+      "mode": "premarket_brief",
+      "level": "YELLOW",
+      "headline": "【盘前突击】🟡黄灯（注：Gemini 接口连续 4 次拥堵/503，本次由系统自动输出硬数据兜底简报，原始错误：HTTP 503: {",
+      "file": "history/2026-12-08_1111_premarket_brief.json"
+    },
     {
       "id": "2026-12-07_1532_daily_brief",
       "date": "2026-12-07",
