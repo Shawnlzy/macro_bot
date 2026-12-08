@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-08 13:46 UTC",
-  "updated_at_bjt": "2026-12-08 21:46 北京时间",
+  "updated_at_utc": "2026-12-08 22:49 UTC",
+  "updated_at_bjt": "2026-12-09 06:49 北京时间",
   "retention_days": 30,
-  "count": 6,
+  "count": 7,
   "items": [
+    {
+      "id": "2026-12-09_0649_daily_brief",
+      "date": "2026-12-09",
+      "generated_at_bjt": "2026-12-09 06:49 北京时间",
+      "generated_at_utc": "2026-12-08 22:49 UTC",
+      "mode": "daily_brief",
+      "level": "YELLOW",
+      "headline": "🟡黄灯（紧缩边缘的脆弱平衡）",
+      "file": "history/2026-12-09_0649_daily_brief.json"
+    },
     {
       "id": "2026-12-08_2146_premarket_brief",
       "date": "2026-12-08",
