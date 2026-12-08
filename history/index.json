@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-08 09:25 UTC",
-  "updated_at_bjt": "2026-12-08 17:25 北京时间",
+  "updated_at_utc": "2026-12-08 09:35 UTC",
+  "updated_at_bjt": "2026-12-08 17:35 北京时间",
   "retention_days": 30,
-  "count": 4,
+  "count": 5,
   "items": [
+    {
+      "id": "2026-12-08_1735_premarket_brief",
+      "date": "2026-12-08",
+      "generated_at_bjt": "2026-12-08 17:35 北京时间",
+      "generated_at_utc": "2026-12-08 09:35 UTC",
+      "mode": "premarket_brief",
+      "level": "YELLOW",
+      "headline": "【盘前突击】综合信号：🟡黄灯（系统预警级别为 YELLOW，商业银行准备金跌至 2.905 万亿美元逼近警戒区，且 ON RRP 流动性缓冲垫仅剩 6.86 亿美元近乎耗尽）。",
+      "file": "history/2026-12-08_1735_premarket_brief.json"
+    },
     {
       "id": "2026-12-08_1725_daily_brief",
       "date": "2026-12-08",

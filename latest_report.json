@@ -1,13 +1,13 @@
 {
   "schema_version": "2.0",
-  "generated_at_utc": "2026-12-08 09:25 UTC",
-  "generated_at_bjt": "2026-12-08 17:25 北京时间",
+  "generated_at_utc": "2026-12-08 09:35 UTC",
+  "generated_at_bjt": "2026-12-08 17:35 北京时间",
   "date_bjt": "2026-12-08",
-  "mode": "daily_brief",
+  "mode": "premarket_brief",
   "is_weekend": false,
   "model": "gemini-4-hydrogen",
   "level": "YELLOW",
-  "headline": "🟡黄灯（注：Gemini 接口连续 4 次拥堵/503，本次由系统自动输出硬数据兜底简报，原始错误：HTTP 503: {",
+  "headline": "【盘前突击】综合信号：🟡黄灯（系统预警级别为 YELLOW，商业银行准备金跌至 2.905 万亿美元逼近警戒区，且 ON RRP 流动性缓冲垫仅剩 6.86 亿美元近乎耗尽）。",
   "alerts": {
     "system_alert_level": "YELLOW",
     "red_alerts": [],
@@ -39,14 +39,14 @@
     "hy_oas_pct": 3.55,
     "markets": {
       "gold_futures": {
-        "last": 3799.4,
+        "last": 3806.4,
         "prev": 3784.8,
-        "chg_pct": 0.39
+        "chg_pct": 0.57
       },
       "btc_usd": {
-        "last": 47912.67,
+        "last": 47829.88,
         "prev": 47403.43,
-        "chg_pct": 1.07
+        "chg_pct": 0.9
       },
       "sp500": {
         "last": 7222.54,
@@ -59,24 +59,24 @@
         "chg_pct": -1.64
       },
       "es_futures": {
-        "last": 7271.0,
+        "last": 7267.25,
         "prev": 7231.25,
-        "chg_pct": 0.55
+        "chg_pct": 0.5
       },
       "nq_futures": {
-        "last": 26726.5,
+        "last": 26711.0,
         "prev": 26490.75,
-        "chg_pct": 0.89
+        "chg_pct": 0.83
       },
       "dxy": {
-        "last": 104.81,
+        "last": 104.82,
         "prev": 104.64,
-        "chg_pct": 0.16
+        "chg_pct": 0.17
       },
       "vix": {
-        "last": 21.92,
+        "last": 21.91,
         "prev": 23.26,
-        "chg_pct": -5.76
+        "chg_pct": -5.8
       }
     }
   },
@@ -456,7 +456,7 @@
     {
       "source": "Macro_Plumbing",
       "title": "Current ARM mortgage rates report for Dec. 8, 2026 - Fortune",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9qaVg1WHJsM3RvNWtOdFk2NjdVcEhCYUtWZTdYNWNyQXM1YWdTU3dBY0Q3WVJTRkM2TUVPem8wSDVGTkFiY2M2T2lOZWNUWWdLSmJZN2hoUlNheHJIak1RYTZTcGxpT1F0SVJSNnRIREkyV0h6?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBJWGo1bDNpMzRkUkw3eW02QUJhQXpCV3lrR01SaGF0U18tVDJBQ2xsT3JETTFfU0E2cEhOd3pUSklHTGFYdGhIc2RSRnhQcUF6ek1NdmJjTkw1emhRUHl6cUpzTk5rRGY3cUhEa1BfU2dMZnc?oc=5",
       "pubDate": "Tue, 08 Dec 2026 08:01:00 GMT"
     },
     {
@@ -485,15 +485,15 @@
     },
     {
       "source": "AI_Credit_Banks",
-      "title": "AI Debt Binge Is Upending a 40-Year Norm in the US Bond Market - Bloomberg.com",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcDh3S2JjRHo3MkloMF9tTFFDN01CR2Q2aWJ0Q29KYU9aRUpyS29IQmR5elF1LVd4RDE4TVJFTkZIc1BXRjZnZzRmYWRDbTNYYlNPdXAzSVEwV0FQelFJcjVrS0hEYjRqZ2otTkRVVHp0ekNHcFFsUEEzTVVrYzhqZHUxREJocjZMc0lEM0NWZmRBaGtmaXd4Y0RkaTNQRS1LenJidmNMUnFjOF9HM2hCbTM1dw?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 12:30:00 GMT"
-    },
-    {
-      "source": "AI_Credit_Banks",
       "title": "AI Data Center Builders Tap Junk Bond Market For Nearly $7B - Yahoo Finance",
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOVkR6ZVNmZ0xZV05XVjBnNW5YSjFTVXo5RTBnSGNrS0Y3bWN0ZUp6S0F0YTFfLTZTTnFvbFhpY1M3cHZaNjhMUE53amdqTkZSc09JemhtaHV4VWdpWmd4b1B1alBSTGl2ZjJIU2JndE9VRHBBOXltY0dreWdITk9QQ3NVbmZQVWFMNGRzVG5GVEUxMHRUOXc?oc=5",
       "pubDate": "Mon, 07 Dec 2026 20:43:09 GMT"
+    },
+    {
+      "source": "AI_Credit_Banks",
+      "title": "AI Debt Binge Is Upending a 40-Year Norm in the US Bond Market - Bloomberg.com",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcDh3S2JjRHo3MkloMF9tTFFDN01CR2Q2aWJ0Q29KYU9aRUpyS29IQmR5elF1LVd4RDE4TVJFTkZIc1BXRjZnZzRmYWRDbTNYYlNPdXAzSVEwV0FQelFJcjVrS0hEYjRqZ2otTkRVVHp0ekNHcFFsUEEzTVVrYzhqZHUxREJocjZMc0lEM0NWZmRBaGtmaXd4Y0RkaTNQRS1LenJidmNMUnFjOF9HM2hCbTM1dw?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 12:30:00 GMT"
     },
     {
       "source": "AI_Credit_Banks",
@@ -557,35 +557,36 @@
     }
   ],
   "calendar": [
+    "当前为美股常规盘前突击窗口（21:43 BJT / 08:43 ET）：刚落地 08:00 SOFR 与 08:30 宏观数据，距 09:30 开盘不到 1 小时。",
     "距离美国季度企业缴税日(2026-12-15)仅剩 7 天，注意 TGA 阶段性抽水。"
   ],
   "ai_sections": [
     {
       "id": 1,
-      "title": "一、【红绿灯总评级（AI拥堵降级兜底版）】",
-      "content": "🟡黄灯（注：Gemini 接口连续 4 次拥堵/503，本次由系统自动输出硬数据兜底简报，原始错误：HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high ）\n• [黄警] 商业银行准备金逼近警戒区（最新 2.905T）\n• [黄警] ON RRP 流动性缓冲垫近乎耗尽（仅剩 0.686B）"
+      "title": "一、【盘前红绿灯与 08:00/08:30 数据核查】",
+      "content": "综合信号：🟡黄灯（系统预警级别为 YELLOW，商业银行准备金跌至 2.905 万亿美元逼近警戒区，且 ON RRP 流动性缓冲垫仅剩 6.86 亿美元近乎耗尽）。\n核心矛盾：美联储今日开启年度最后一次议息会议且市场正定价加息落地，叠加 AI 算力债放量抽水与长端利率破 5% 压制估值，但夜盘股指期货在昨日现金盘重挫后缩量反抽，今晚开盘面临“流动性枯竭与加息紧缩预期”对撞“技术性空头回补”的剧烈博弈。\n08:00 ET 资金面核查：数据池最新落表的 SOFR（12-04）为 3.91%、EFFR 为 3.89%，利差已从 11-30 月末的 +14bp 显著收敛至 +2bp，昨日（12-07）SRF 隔夜回购用量仅 0.008B，反映短端回购管道暂未发生踩踏；今日 08:00 ET 最新定盘尚未更新入库，但鉴于距离 12-15 季度企业缴税抽水仅剩 7 天且 TGA 仍高达 8717 亿美元，极度单薄的 ON RRP 缓冲垫意味着任何超预期资金需求都将直接撞击银行准备金。\n08:30 ET 宏观数据核查：新闻流与日历显示今日 08:30 ET 并无 CPI、PCE 或非农等重磅宏观数据冲击（本周焦点仍集中在 12-04 意外录得减少 6000 人的 11 月疲软非农，以及即将落地的联储利率决议与后续美国通胀数据）。"
     },
     {
       "id": 2,
-      "title": "二、【四维数据与跨资产速览】",
-      "content": "• 总量水池：TGA 871.71B (2026-12-04) ｜ 商业银行准备金 2.905T ｜ ON RRP 0.686B\n• 资金管道：SOFR-EFFR 利差 +2.0 bps (SOFR 3.91% / EFFR 3.89%) ｜ SRF 最新用量 0.0B\n• 信用与利率：10Y 美债 5.01% ｜ IG 投资级利差 0.94%\n• 跨资产反馈：黄金 3799.4 (+0.39%) ｜ BTC 47912.67 (+1.07%) ｜ NQ期货 26726.5 (+0.89%) ｜ ES期货 7271.0 (+0.55%) ｜ 美元 104.81 (+0.16%) ｜ VIX 21.92 (-5.76%)"
+      "title": "二、【亚欧盘与 23/5 夜盘跨资产速览】",
+      "content": "ES 连续期货：7267.25（+0.50%，对比标普500现金前值收跌 1.02% 至 7222.54）\nNQ 连续期货：26711.00（+0.83%，对比纳指100现金前值收跌 1.64% 至 26454.18）\n黄金期货：3806.40（+0.57%）\n比特币（BTC/USD）：47829.88（+0.90%）\n美元指数（DXY）：104.82（+0.17%，广义美元指数同步攀升至 124.59 高位）\n10Y 美债收益率（12-04 最新）：5.01%（上周高点一度触及 5.08%，2Y 美债报 4.79%）\nVIX 恐慌指数：21.91（-5.80%）\n\n性质研判：夜盘多头反抽属于典型的“薄盘情绪修复与空头回补假信号”，而非“真流动性驱动”。一方面，美元指数维持 104.82 偏强走势且 10Y 美债利率锚定在 5% 关口上方，银行准备金同步走低，宏观水池并未增量放水；另一方面，期指、黄金与比特币在昨日美股杀跌后同步温和反弹伴随 VIX 回落，更多是联储决议前的仓位再平衡，需警惕美股正式开盘后机构真实抛压回归。"
     },
     {
       "id": 3,
-      "title": "三、【近 48 小时原始新闻头条】",
-      "content": "• [Fed_Official] Federal Reserve Board announces approval of application by First Bancorp\n• [Fed_Official] Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure\n• [Fed_Official] Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions\n• [Fed_Official] Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans\n• [Fed_Official] Minutes of the Board's discount rate meetings on October 19 and October 28, 2026"
+      "title": "三、【近 12 小时核心催化剂提炼】",
+      "content": "1. 美联储开启年底议息，加息路径引发债市深度博弈：美联储今日正式召开 2026 年最后一次货币政策会议，市场普遍严阵以待即将到来的加息决议；尽管上周五 11 月非农意外负增长 6000 人令部分债市投资者质疑加息必要性，但媒体聚焦“联储加息之后更棘手的政策前景”，利率中枢上移持续考验跨资产定价。\n2. AI 数据中心约 67 亿美元垃圾债放量，科技信用利差警报拉响：近 12 小时多家媒体报道 AI 算力基建商重返高收益债市融资近 70 亿美元，AI 狂飙突进的举债潮正颠覆美债市场 40 年常规，带动高收益债利差（HY OAS）由 3.48% 回升至 3.55%（IG OAS 报 0.94%），市场开始定价“信用利差走阔对高估值科技股的反噬”。\n3. 比特币财库公司开启抛售与资金向 AI 虹吸：继财库公司折价亏损抛售 805 枚 BTC 后，Empery Digital 宣布清仓全部剩余比特币以优先保障 AI 投资，叠加联储加息抛售潮下亚洲买盘接力黄金，凸显高风险投机资产内部正经历剧烈的存量流动性腾挪。"
     },
     {
       "id": 4,
-      "title": "四、【日历雷区提醒】",
-      "content": "• 距离美国季度企业缴税日(2026-12-15)仅剩 7 天，注意 TGA 阶段性抽水。"
+      "title": "四、【今晚 22:30 开盘攻防策略】",
+      "content": "美股科技/AI：采取“防高开低走+逢高减杠杆”策略，切勿在纳指现金昨日重挫 1.64% 后盲目追涨夜盘反弹，警惕开盘后 AI 发债抽水与长端利率压力引发二次回踩。紧盯 10Y 美债收益率 5.05% 与 HY OAS 3.60% 两个临界点，若开盘后双双向上突破，果断削减高负债与高估值算力多头敞口。\n黄金：受益于联储决议前避险配置及逢低实体买盘承接，维持“不追高、依托支撑位逢低承接”节奏。紧盯 DXY 105.00 整数关口以及今日美国财政部 20Y-30Y 最高 60 亿美元流动性支持回购操作落地后的长端美债走势，若美元站稳 105.00 且美债续跌，谨防金价回撤测试 3780 美元一线支撑。\n比特币：受制于美股上市财库公司清仓转投 AI 的结构性抛压，今晚宜“减杠杆防守、观察与 NQ 的联动强弱”，避免在准备金紧绷期重仓博弈反弹。紧盯 47400 美元（昨日支撑位）与 48500 美元区间突破，若开盘后科技股承压并带动 BTC 跌破 47400 美元，需防范流动性抽水引发的快速下杀。"
     }
   ],
-  "report_text": "一、【红绿灯总评级（AI拥堵降级兜底版）】\n🟡黄灯（注：Gemini 接口连续 4 次拥堵/503，本次由系统自动输出硬数据兜底简报，原始错误：HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high ）\n• [黄警] 商业银行准备金逼近警戒区（最新 2.905T）\n• [黄警] ON RRP 流动性缓冲垫近乎耗尽（仅剩 0.686B）\n\n二、【四维数据与跨资产速览】\n• 总量水池：TGA 871.71B (2026-12-04) ｜ 商业银行准备金 2.905T ｜ ON RRP 0.686B\n• 资金管道：SOFR-EFFR 利差 +2.0 bps (SOFR 3.91% / EFFR 3.89%) ｜ SRF 最新用量 0.0B\n• 信用与利率：10Y 美债 5.01% ｜ IG 投资级利差 0.94%\n• 跨资产反馈：黄金 3799.4 (+0.39%) ｜ BTC 47912.67 (+1.07%) ｜ NQ期货 26726.5 (+0.89%) ｜ ES期货 7271.0 (+0.55%) ｜ 美元 104.81 (+0.16%) ｜ VIX 21.92 (-5.76%)\n\n三、【近 48 小时原始新闻头条】\n• [Fed_Official] Federal Reserve Board announces approval of application by First Bancorp\n• [Fed_Official] Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure\n• [Fed_Official] Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions\n• [Fed_Official] Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans\n• [Fed_Official] Minutes of the Board's discount rate meetings on October 19 and October 28, 2026\n\n四、【日历雷区提醒】\n• 距离美国季度企业缴税日(2026-12-15)仅剩 7 天，注意 TGA 阶段性抽水。",
+  "report_text": "《美股盘前突击简报》\n\n一、【盘前红绿灯与 08:00/08:30 数据核查】\n综合信号：🟡黄灯（系统预警级别为 YELLOW，商业银行准备金跌至 2.905 万亿美元逼近警戒区，且 ON RRP 流动性缓冲垫仅剩 6.86 亿美元近乎耗尽）。\n核心矛盾：美联储今日开启年度最后一次议息会议且市场正定价加息落地，叠加 AI 算力债放量抽水与长端利率破 5% 压制估值，但夜盘股指期货在昨日现金盘重挫后缩量反抽，今晚开盘面临“流动性枯竭与加息紧缩预期”对撞“技术性空头回补”的剧烈博弈。\n08:00 ET 资金面核查：数据池最新落表的 SOFR（12-04）为 3.91%、EFFR 为 3.89%，利差已从 11-30 月末的 +14bp 显著收敛至 +2bp，昨日（12-07）SRF 隔夜回购用量仅 0.008B，反映短端回购管道暂未发生踩踏；今日 08:00 ET 最新定盘尚未更新入库，但鉴于距离 12-15 季度企业缴税抽水仅剩 7 天且 TGA 仍高达 8717 亿美元，极度单薄的 ON RRP 缓冲垫意味着任何超预期资金需求都将直接撞击银行准备金。\n08:30 ET 宏观数据核查：新闻流与日历显示今日 08:30 ET 并无 CPI、PCE 或非农等重磅宏观数据冲击（本周焦点仍集中在 12-04 意外录得减少 6000 人的 11 月疲软非农，以及即将落地的联储利率决议与后续美国通胀数据）。\n\n二、【亚欧盘与 23/5 夜盘跨资产速览】\nES 连续期货：7267.25（+0.50%，对比标普500现金前值收跌 1.02% 至 7222.54）\nNQ 连续期货：26711.00（+0.83%，对比纳指100现金前值收跌 1.64% 至 26454.18）\n黄金期货：3806.40（+0.57%）\n比特币（BTC/USD）：47829.88（+0.90%）\n美元指数（DXY）：104.82（+0.17%，广义美元指数同步攀升至 124.59 高位）\n10Y 美债收益率（12-04 最新）：5.01%（上周高点一度触及 5.08%，2Y 美债报 4.79%）\nVIX 恐慌指数：21.91（-5.80%）\n\n性质研判：夜盘多头反抽属于典型的“薄盘情绪修复与空头回补假信号”，而非“真流动性驱动”。一方面，美元指数维持 104.82 偏强走势且 10Y 美债利率锚定在 5% 关口上方，银行准备金同步走低，宏观水池并未增量放水；另一方面，期指、黄金与比特币在昨日美股杀跌后同步温和反弹伴随 VIX 回落，更多是联储决议前的仓位再平衡，需警惕美股正式开盘后机构真实抛压回归。\n\n三、【近 12 小时核心催化剂提炼】\n1. 美联储开启年底议息，加息路径引发债市深度博弈：美联储今日正式召开 2026 年最后一次货币政策会议，市场普遍严阵以待即将到来的加息决议；尽管上周五 11 月非农意外负增长 6000 人令部分债市投资者质疑加息必要性，但媒体聚焦“联储加息之后更棘手的政策前景”，利率中枢上移持续考验跨资产定价。\n2. AI 数据中心约 67 亿美元垃圾债放量，科技信用利差警报拉响：近 12 小时多家媒体报道 AI 算力基建商重返高收益债市融资近 70 亿美元，AI 狂飙突进的举债潮正颠覆美债市场 40 年常规，带动高收益债利差（HY OAS）由 3.48% 回升至 3.55%（IG OAS 报 0.94%），市场开始定价“信用利差走阔对高估值科技股的反噬”。\n3. 比特币财库公司开启抛售与资金向 AI 虹吸：继财库公司折价亏损抛售 805 枚 BTC 后，Empery Digital 宣布清仓全部剩余比特币以优先保障 AI 投资，叠加联储加息抛售潮下亚洲买盘接力黄金，凸显高风险投机资产内部正经历剧烈的存量流动性腾挪。\n\n四、【今晚 22:30 开盘攻防策略】\n美股科技/AI：采取“防高开低走+逢高减杠杆”策略，切勿在纳指现金昨日重挫 1.64% 后盲目追涨夜盘反弹，警惕开盘后 AI 发债抽水与长端利率压力引发二次回踩。紧盯 10Y 美债收益率 5.05% 与 HY OAS 3.60% 两个临界点，若开盘后双双向上突破，果断削减高负债与高估值算力多头敞口。\n黄金：受益于联储决议前避险配置及逢低实体买盘承接，维持“不追高、依托支撑位逢低承接”节奏。紧盯 DXY 105.00 整数关口以及今日美国财政部 20Y-30Y 最高 60 亿美元流动性支持回购操作落地后的长端美债走势，若美元站稳 105.00 且美债续跌，谨防金价回撤测试 3780 美元一线支撑。\n比特币：受制于美股上市财库公司清仓转投 AI 的结构性抛压，今晚宜“减杠杆防守、观察与 NQ 的联动强弱”，避免在准备金紧绷期重仓博弈反弹。紧盯 47400 美元（昨日支撑位）与 48500 美元区间突破，若开盘后科技股承压并带动 BTC 跌破 47400 美元，需防范流动性抽水引发的快速下杀。",
   "raw_snapshot": {
-    "generated_at_utc": "2026-12-08 09:23 UTC",
-    "us_eastern_time": "2026-12-08 04:23 EST",
-    "run_mode": "daily_brief",
+    "generated_at_utc": "2026-12-08 09:35 UTC",
+    "us_eastern_time": "2026-12-08 04:35 EST",
+    "run_mode": "premarket_brief",
     "is_weekend": false,
     "1_liquidity_pool": {
       "tga_daily": [
@@ -1141,14 +1142,14 @@
     "4_market_check": {
       "yahoo_quotes": {
         "gold_futures": {
-          "last": 3799.4,
+          "last": 3806.4,
           "prev": 3784.8,
-          "chg_pct": 0.39
+          "chg_pct": 0.57
         },
         "btc_usd": {
-          "last": 47912.67,
+          "last": 47829.88,
           "prev": 47403.43,
-          "chg_pct": 1.07
+          "chg_pct": 0.9
         },
         "sp500": {
           "last": 7222.54,
@@ -1161,24 +1162,24 @@
           "chg_pct": -1.64
         },
         "es_futures": {
-          "last": 7271.0,
+          "last": 7267.25,
           "prev": 7231.25,
-          "chg_pct": 0.55
+          "chg_pct": 0.5
         },
         "nq_futures": {
-          "last": 26726.5,
+          "last": 26711.0,
           "prev": 26490.75,
-          "chg_pct": 0.89
+          "chg_pct": 0.83
         },
         "dxy": {
-          "last": 104.81,
+          "last": 104.82,
           "prev": 104.64,
-          "chg_pct": 0.16
+          "chg_pct": 0.17
         },
         "vix": {
-          "last": 21.92,
+          "last": 21.91,
           "prev": 23.26,
-          "chg_pct": -5.76
+          "chg_pct": -5.8
         }
       },
       "fred_broad_usd": [
@@ -1341,7 +1342,7 @@
         {
           "source": "Macro_Plumbing",
           "title": "Current ARM mortgage rates report for Dec. 8, 2026 - Fortune",
-          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9qaVg1WHJsM3RvNWtOdFk2NjdVcEhCYUtWZTdYNWNyQXM1YWdTU3dBY0Q3WVJTRkM2TUVPem8wSDVGTkFiY2M2T2lOZWNUWWdLSmJZN2hoUlNheHJIak1RYTZTcGxpT1F0SVJSNnRIREkyV0h6?oc=5",
+          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBJWGo1bDNpMzRkUkw3eW02QUJhQXpCV3lrR01SaGF0U18tVDJBQ2xsT3JETTFfU0E2cEhOd3pUSklHTGFYdGhIc2RSRnhQcUF6ek1NdmJjTkw1emhRUHl6cUpzTk5rRGY3cUhEa1BfU2dMZnc?oc=5",
           "pubDate": "Tue, 08 Dec 2026 08:01:00 GMT"
         },
         {
@@ -1370,15 +1371,15 @@
         },
         {
           "source": "AI_Credit_Banks",
-          "title": "AI Debt Binge Is Upending a 40-Year Norm in the US Bond Market - Bloomberg.com",
-          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcDh3S2JjRHo3MkloMF9tTFFDN01CR2Q2aWJ0Q29KYU9aRUpyS29IQmR5elF1LVd4RDE4TVJFTkZIc1BXRjZnZzRmYWRDbTNYYlNPdXAzSVEwV0FQelFJcjVrS0hEYjRqZ2otTkRVVHp0ekNHcFFsUEEzTVVrYzhqZHUxREJocjZMc0lEM0NWZmRBaGtmaXd4Y0RkaTNQRS1LenJidmNMUnFjOF9HM2hCbTM1dw?oc=5",
-          "pubDate": "Mon, 07 Dec 2026 12:30:00 GMT"
-        },
-        {
-          "source": "AI_Credit_Banks",
           "title": "AI Data Center Builders Tap Junk Bond Market For Nearly $7B - Yahoo Finance",
           "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOVkR6ZVNmZ0xZV05XVjBnNW5YSjFTVXo5RTBnSGNrS0Y3bWN0ZUp6S0F0YTFfLTZTTnFvbFhpY1M3cHZaNjhMUE53amdqTkZSc09JemhtaHV4VWdpWmd4b1B1alBSTGl2ZjJIU2JndE9VRHBBOXltY0dreWdITk9QQ3NVbmZQVWFMNGRzVG5GVEUxMHRUOXc?oc=5",
           "pubDate": "Mon, 07 Dec 2026 20:43:09 GMT"
+        },
+        {
+          "source": "AI_Credit_Banks",
+          "title": "AI Debt Binge Is Upending a 40-Year Norm in the US Bond Market - Bloomberg.com",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcDh3S2JjRHo3MkloMF9tTFFDN01CR2Q2aWJ0Q29KYU9aRUpyS29IQmR5elF1LVd4RDE4TVJFTkZIc1BXRjZnZzRmYWRDbTNYYlNPdXAzSVEwV0FQelFJcjVrS0hEYjRqZ2otTkRVVHp0ekNHcFFsUEEzTVVrYzhqZHUxREJocjZMc0lEM0NWZmRBaGtmaXd4Y0RkaTNQRS1LenJidmNMUnFjOF9HM2hCbTM1dw?oc=5",
+          "pubDate": "Mon, 07 Dec 2026 12:30:00 GMT"
         },
         {
           "source": "AI_Credit_Banks",
@@ -1442,6 +1443,7 @@
         }
       ],
       "calendar_reminders": [
+        "当前为美股常规盘前突击窗口（21:43 BJT / 08:43 ET）：刚落地 08:00 SOFR 与 08:30 宏观数据，距 09:30 开盘不到 1 小时。",
         "距离美国季度企业缴税日(2026-12-15)仅剩 7 天，注意 TGA 阶段性抽水。"
       ]
     },
