@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-09 13:46 UTC",
-  "updated_at_bjt": "2026-12-09 21:46 北京时间",
+  "updated_at_utc": "2026-12-09 16:19 UTC",
+  "updated_at_bjt": "2026-12-10 00:19 北京时间",
   "retention_days": 30,
-  "count": 8,
+  "count": 9,
   "items": [
+    {
+      "id": "2026-12-10_0019_radar_scan",
+      "date": "2026-12-10",
+      "generated_at_bjt": "2026-12-10 00:19 北京时间",
+      "generated_at_utc": "2026-12-09 16:19 UTC",
+      "mode": "radar_scan",
+      "level": "RED",
+      "headline": "【24h雷达急报】雷达监测到比特币 24 小时暴涨 +7.05%（现价 $50,633.66）触发最高级别红色警报。",
+      "file": "history/2026-12-10_0019_radar_scan.json"
+    },
     {
       "id": "2026-12-09_2146_premarket_brief",
       "date": "2026-12-09",

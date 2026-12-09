@@ -1,22 +1,26 @@
 {
   "schema_version": "2.0",
-  "generated_at_utc": "2026-12-09 13:46 UTC",
-  "generated_at_bjt": "2026-12-09 21:46 北京时间",
-  "date_bjt": "2026-12-09",
-  "mode": "premarket_brief",
+  "generated_at_utc": "2026-12-09 16:19 UTC",
+  "generated_at_bjt": "2026-12-10 00:19 北京时间",
+  "date_bjt": "2026-12-10",
+  "mode": "radar_scan",
   "is_weekend": false,
   "model": "gemini-4-hydrogen",
-  "level": "YELLOW",
-  "headline": "【盘前突击】状态：🟡黄灯。",
+  "level": "RED",
+  "headline": "【24h雷达急报】雷达监测到比特币 24 小时暴涨 +7.05%（现价 $50,633.66）触发最高级别红色警报。",
   "alerts": {
-    "system_alert_level": "YELLOW",
-    "red_alerts": [],
+    "system_alert_level": "RED",
+    "red_alerts": [
+      "比特币暴涨触发雷达：24h 大涨 +7.05%（现价 $50633.66）"
+    ],
     "yellow_alerts": [
       "商业银行准备金逼近警戒区（最新 2.905T）",
       "ON RRP 流动性缓冲垫近乎耗尽（仅剩 0.481B）",
-      "比特币强势异动：单日大涨 +5.02%（现价 $49673.59）"
+      "比特币强势异动：单日大涨 +7.05%（现价 $50633.66）"
     ],
-    "radar_triggers": []
+    "radar_triggers": [
+      "比特币暴涨触发雷达：24h 大涨 +7.05%（现价 $50633.66）"
+    ]
   },
   "kpis": {
     "tga_billions": 885.75,
@@ -36,48 +40,48 @@
     },
     "us10y_pct": 5.01,
     "us2y_pct": 4.79,
-    "ig_oas_pct": 0.96,
-    "hy_oas_pct": 3.63,
+    "ig_oas_pct": 0.95,
+    "hy_oas_pct": 3.6,
     "markets": {
       "gold_futures": {
-        "last": 3804.7,
+        "last": 3813.6,
         "prev": 3797.1,
-        "chg_pct": 0.2
+        "chg_pct": 0.43
       },
       "btc_usd": {
-        "last": 49673.59,
+        "last": 50633.66,
         "prev": 47297.52,
-        "chg_pct": 5.02
+        "chg_pct": 7.05
       },
       "sp500": {
-        "last": 7257.08,
-        "prev": 7222.54,
-        "chg_pct": 0.48
+        "last": 7260.17,
+        "prev": 7257.08,
+        "chg_pct": 0.04
       },
       "nasdaq100": {
-        "last": 26691.38,
-        "prev": 26454.18,
-        "chg_pct": 0.9
+        "last": 26835.64,
+        "prev": 26691.38,
+        "chg_pct": 0.54
       },
       "es_futures": {
-        "last": 7242.75,
+        "last": 7276.25,
         "prev": 7261.5,
-        "chg_pct": -0.26
+        "chg_pct": 0.2
       },
       "nq_futures": {
-        "last": 26576.5,
+        "last": 26912.0,
         "prev": 26713.0,
-        "chg_pct": -0.51
+        "chg_pct": 0.74
       },
       "dxy": {
-        "last": 104.61,
+        "last": 104.68,
         "prev": 104.74,
-        "chg_pct": -0.12
+        "chg_pct": -0.06
       },
       "vix": {
-        "last": 22.02,
+        "last": 21.2,
         "prev": 21.83,
-        "chg_pct": 0.87
+        "chg_pct": -2.89
       }
     }
   },
@@ -210,10 +214,6 @@
     ],
     "ig_oas_series": [
       {
-        "date": "2026-11-24",
-        "value": 0.98
-      },
-      {
         "date": "2026-11-25",
         "value": 0.99
       },
@@ -248,6 +248,10 @@
       {
         "date": "2026-12-07",
         "value": 0.96
+      },
+      {
+        "date": "2026-12-08",
+        "value": 0.95
       }
     ],
     "sofr_series": [
@@ -422,7 +426,7 @@
       "source": "CNBC_Finance",
       "title": "Jamie Dimon, David Solomon to attend White House AI security meeting",
       "link": "https://www.cnbc.com/2026/12/09/white-house-ai-security-meeting.html",
-      "pubDate": "Wed, 09 Dec 2026 12:26:13 GMT"
+      "pubDate": "Wed, 09 Dec 2026 14:35:28 GMT"
     },
     {
       "source": "CNBC_Finance",
@@ -444,15 +448,15 @@
     },
     {
       "source": "Macro_Plumbing",
-      "title": "Current ARM mortgage rates report for Dec. 9, 2026 - Fortune",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE04U1VPVGlHWkUwTnNtaHlPNEpCdVVvM0c4dFdOWlIyT0JSenVDcjl1Z0hvdjhkTGVqSmM5cHZhSnFXMnplY3djWkxydTRTYUFWNWYzS1VHUE1LNXlJeERKMHlnRUtSQjVGOWFfcDlJTmYyMDA?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 08:01:00 GMT"
+      "title": "Wall Street’s Balance Sheets Are Full, and a Record Treasury Buyback Shows It - https://www.connectmoney.com/",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPcUtQU3RWS2VpM2VqQ1pQbGtrTFJKNkZxNlp6VGEySmJWNUFfZzlXY0l4SHMtZ1FvaWJhRVJZLUd5N0dKbXVwVWYwS3h5U0JhajcwMkdGOHY0LU9EQ1Q4Z1JzRTlaV0IzOE9SVTJxUy1VMDE4OGNUZDFBYjEzbXhiZnc1ZmpLME5rbzBOWTY0T25vUjNZcUotbm1UWmsxRmYtVmh2cG1CYmw2VF9zWHlGUWJHSQ?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 15:03:36 GMT"
     },
     {
       "source": "Macro_Plumbing",
-      "title": "Asia Pacific Roundup: TGA seeks feedback on regulating patient-matched medical devices - RAPS",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNmhCM1F6SUlHQk41MUdYTV8zbVVWeHpXdmNjN0RkeGhCM3VDVDNDeTJaa0xvaWtPcWcxZDJiT0NpRUc5SU9ZS0drNV84MDBDSzF1QTc5WW9HRG1iVk84R3J5LVNkdWs1cG95RnBPcWFseW5QQUozSkRaZFM4alZITy1XOXBoMXJmVUw3YjU1QlhsRC1rTG5MMnpBTHhQR19mb1RITGNGbVdzNkVMSWliWEFTc01yeU9ZQWVtSg?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 14:42:00 GMT"
+      "title": "Current ARM mortgage rates report for Dec. 9, 2026 - Fortune",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE04U1VPVGlHWkUwTnNtaHlPNEpCdVVvM0c4dFdOWlIyT0JSenVDcjl1Z0hvdjhkTGVqSmM5cHZhSnFXMnplY3djWkxydTRTYUFWNWYzS1VHUE1LNXlJeERKMHlnRUtSQjVGOWFfcDlJTmYyMDA?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 08:01:00 GMT"
     },
     {
       "source": "Macro_Plumbing",
@@ -480,15 +484,15 @@
     },
     {
       "source": "AI_Credit_Banks",
-      "title": "AI Data Center Builders Tap Junk Bond Market For Nearly $7B - Yahoo Finance",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOVkR6ZVNmZ0xZV05XVjBnNW5YSjFTVXo5RTBnSGNrS0Y3bWN0ZUp6S0F0YTFfLTZTTnFvbFhpY1M3cHZaNjhMUE53amdqTkZSc09JemhtaHV4VWdpWmd4b1B1alBSTGl2ZjJIU2JndE9VRHBBOXltY0dreWdITk9QQ3NVbmZQVWFMNGRzVG5GVEUxMHRUOXc?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 20:43:09 GMT"
-    },
-    {
-      "source": "AI_Credit_Banks",
       "title": "Watch Apollo Says Power a Bottleneck for Data Center Projects - Bloomberg",
       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNTWcwekJNRm92cEZyRXJ0eUhISUktZ1VaeUEwT1FsYmlpZk8wMXZXRzVyZVlnazlwdUNSb2dfemZoZUNOaTJBeXpvMy01UUlpSHd6ODRFUkpXb2E4T0dOWHZ4c2ZPdGk5NzBqcGt2WTJ0YzNoWk5hX1l2cUY4QVVNWFNuRlpvWDY3WFRzblV4SlFDTmJMYTR4eHBvV0tyZ0lidXBhTTJrcFM1YkNVcXZhNGVBZTVXTnY5ZEZtYmVQOUZ4UmtVLXFxNThn?oc=5",
       "pubDate": "Wed, 09 Dec 2026 08:02:08 GMT"
+    },
+    {
+      "source": "AI_Credit_Banks",
+      "title": "Apollo: The Fed is fighting the wrong battle - TradingView",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQTWd0ckdZWGNGeG15czZ2SUI2WkFvaVJ2VlFqT1ZHUkJnOFRLbFpRM1pmVVIyZXl1REdicWxTWjJSa2g0emxSSVp3Y09SRW1ydVdoODVfN1ZFSG9vRjNZcU83b3B6bUJ2bzRDeUNxbWJ4N1RWVl9jS1V1QVlPOHpGUHpMZEpTNzN4Y1lkcHVESXZRbnJ0aUZQT0FoUVBHWFZfazMwUXp6S2Qwdw?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 14:21:55 GMT"
     },
     {
       "source": "AI_Credit_Banks",
@@ -498,15 +502,9 @@
     },
     {
       "source": "AI_Credit_Banks",
-      "title": "AI debt binge is upending a 40-year norm in the U.S. bond market - Asset Securitization Report",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZHo1Z3NVMFFNN2NHT0UtN0RlOHNhRURnQ1BLUWZ5enRwbGNrVTM0dzJlYTZOSGlIVnZkcEY5Zmt1T3VCTGZmd2xmc3puQ3JpcUdZQkZpNDBQS3J0MDlhVUJ0dzdqQ3pZa05OMDdRcTFWeEdENmpTa3VOYktXQWNYV2dHR1l5ZXh3ck5SeERCQm5fbWRBWXZyMy1YTlZoZHNMZzVxV1hEek5RYm1VZzJQZUhFMlZjMHc?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:38:47 GMT"
-    },
-    {
-      "source": "AI_Credit_Banks",
-      "title": "Data-center Developers Return to Junk-bond Market After Two-month Drought - Briefs Finance",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVkp1VUtVeDlPYldDaU05a2lic2k0WTRkMURmOF9FalQxWmdhdUs5cUlia0tVQzFJakREdFJMd3dqN3kxZkFITW1pSGdWUG9PdnlLN0pYZlB5bFQ2RzczRHRDQXZzMnU3Q3N3N0ZLR3ZDM2RsTXJKa0FWaVZ3ZlZ1MmtVUk9ZWFFwWC0zbDVCQzc?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 15:20:00 GMT"
+      "title": "AI Data Center Builders Tap Junk Bond Market For Nearly $7B - Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOVkR6ZVNmZ0xZV05XVjBnNW5YSjFTVXo5RTBnSGNrS0Y3bWN0ZUp6S0F0YTFfLTZTTnFvbFhpY1M3cHZaNjhMUE53amdqTkZSc09JemhtaHV4VWdpWmd4b1B1alBSTGl2ZjJIU2JndE9VRHBBOXltY0dreWdITk9QQ3NVbmZQVWFMNGRzVG5GVEUxMHRUOXc?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 20:43:09 GMT"
     },
     {
       "source": "AI_Credit_Banks",
@@ -515,10 +513,34 @@
       "pubDate": "Tue, 08 Dec 2026 09:26:00 GMT"
     },
     {
+      "source": "AI_Credit_Banks",
+      "title": "Bond investors brace for Fed hike, but some wonder if it's warranted - Reuters",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNb1BsWjczajBuazdKdXJUNmlYYk9hOVhVdnFJMmpWWE95WXR6akpieWoyNmh2d0tBQjcyaFVuSHRHQ2NDamEwOFJMVlNJZENNT3lKWnJSX0pScTRPQ2paVEFaaFF4TWI3TGZvZFFmNHRUTlRpVU5ycG1iMG5ISGlhSFIxdGZoNXh5RE5sQkotSkJKMGM2dGc5ZlI1dTNucERkSEt4NFF3?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 18:23:49 GMT"
+    },
+    {
       "source": "Gold_BTC_Liquidity",
       "title": "Gold rises as dollar pauses ahead of Fed rate decision - Reuters",
       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdDZnZV9vOHJ6R3l6NXlzZXIwU0dXd2xxRlJWb3MtUDcxWXp6Z1RXck9mUS1kZmJFbXlxcTQ1WDBCR2g4MWVLTEhLajd6aTlOLWd2dk5kZnd6dVdtZ0pDNkhpNk1IcE9pN1NHZ3JzdXJIZFotTnU2Sjk4c0NweTBRa1RkQzFiLXZrbkRoWkowSGs?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 11:58:26 GMT"
+      "pubDate": "Wed, 09 Dec 2026 13:32:19 GMT"
+    },
+    {
+      "source": "Gold_BTC_Liquidity",
+      "title": "Fed is about to make a big mistake, experts say. Bitcoin tops $48,000 - CoinDesk",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcmxOelBnTVlrV1o4eXFZY0szWDNXNWpITlR6dUFFVkZnVmsya3paNDlqbDJFWU9McUVWM3N4b1A1dDRZclVqZlRTVHBsSTI1OVQ3cGl5dnRfMXl0cTdFNDYtbnlLQ19CYmZ2Q3FGa1pGclFPYzJoYzNPZTI3elZQdmRKVnh1Ym1vanQtbzRlUWVpbTdzNlRTMkhGZUM1WnpnRmdsQTg1V1FXN1JjRkJiSFBmTQ?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 10:19:09 GMT"
+    },
+    {
+      "source": "Gold_BTC_Liquidity",
+      "title": "Fed Could Trigger Gold Price Rally Even If Interest Rates Rise, Analysts Say - Forbes",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRGFWSEFwd3hRdHZtaEFhVjVHQWVnTkkyZnB0U2kyMm5FZHQ4Yk1kenVxai1SVmxOQXlObDJOME5lMHVTYmszeldJZC1mMnJ2LTI5a0dmY0gzRkxhYW5XdnVMcG9JMk9oMkVjRHJvcUpJNXM0Yml1ekE1YWdtTUp0UWlxZEtJTlNBZG0yTUJHN05MaTI4MUNrMTd4SXdIbnJRTnlpOUtDTnN3QQ?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 15:40:02 GMT"
+    },
+    {
+      "source": "Gold_BTC_Liquidity",
+      "title": "GameStop exited its entire Bitcoin treasury, selling coins at nearly 20% below purchase price - Quartz",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9KeE1nZE9oNkhuN2h5YVRxY2l3UEE5TGpOMjdXY2xRZjdLeEhUUWtoSDlCZGhiNTlST00tQlZ2ejI5YTY3WDhyMi1sRXZDSUhfSVNxeGdaWHFwbjZuZDhZUEhQSVk2Zk9qRFp0dmlqQ1ZfQTRNR0xWV1dDam1NUQ?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 13:47:20 GMT"
     },
     {
       "source": "Gold_BTC_Liquidity",
@@ -528,60 +550,42 @@
     },
     {
       "source": "Gold_BTC_Liquidity",
-      "title": "GameStop Sells $329M in Bitcoin, Exiting the Treasury It Built for $500M - Decrypt",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQNnBPNXhXR3hwWHJCSVZHSDNMYnpfODdkay1LSDBMVnJITzZzNHlIMzJBT25peDY1dWp3V0VhMlhUelhqVlpFcndNc1RlbjN1MktUcXRGeE1lYXo0Rl9EbXA1Qk03TXZVLWxJZGRzYzJ2Y0J4QU5MWWowT3d6QkM0TDFTMmNmX3JnajZXTnRaZEJEUk5fWVBjdmFmYw?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 09:49:02 GMT"
-    },
-    {
-      "source": "Gold_BTC_Liquidity",
       "title": "Buy Gold Before The Fed Hike Or Wait? - Trefis",
       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOSk5Xd3drUGpfN19jTGh1WEhpZkh2MjV0bklPb1hpakZzQWlHWVN5VnBRbmhTTnJHOExreVNVbEQwc3dhaGE4TUdwY2tod2V4NHVDQ3doN3JxVUQ1REdyaXpIQ1AtRW5oRlFZMExFSEd4OGoza25NWGZpdlIwZXV2cTZOUGZfNTRBNW5CTG1MRkcycHdHM0t0ZzRqWkg?oc=5",
       "pubDate": "Wed, 09 Dec 2026 11:05:44 GMT"
     },
     {
-      "source": "Gold_BTC_Liquidity",
-      "title": "GameStop Sells 3,858 BTC for $328.7 Million, Exits Bitcoin Treasury: 17 outlets compared - NewsCord",
-      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQSGlBQWlzcEYyWi10YkwyNXpnNFhLcTQ2b01ORGFWekdKTjlWWFNNN1lTNWJZZm9fQ1hnS2hwcjQxWWlvVDA2a3NERS1XYmxsNzdPU1lRRGs3N2VNTkthUm0tNnVkSDU4UGEyYll4bG1RU3VnVlo2MzFYbDM3VjE5T0g3YVV4eG11SFhGckVWdnBSb0FIVXNkRVBpWGJyaVdzNmpYWHY3Z0ZRX053WllwTUg4WXptNjlzanBJVlk1Sl9hZ3pUVFk2Vjc3R2Vfb19idDRF?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 11:19:52 GMT"
-    },
-    {
-      "source": "Gold_BTC_Liquidity",
-      "title": "Buoyant bitcoin tops $48,000 as analysts call Fed rate increase a big mistake - CoinDesk",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcmxOelBnTVlrV1o4eXFZY0szWDNXNWpITlR6dUFFVkZnVmsya3paNDlqbDJFWU9McUVWM3N4b1A1dDRZclVqZlRTVHBsSTI1OVQ3cGl5dnRfMXl0cTdFNDYtbnlLQ19CYmZ2Q3FGa1pGclFPYzJoYzNPZTI3elZQdmRKVnh1Ym1vanQtbzRlUWVpbTdzNlRTMkhGZUM1WnpnRmdsQTg1V1FXN1JjRkJiSFBmTQ?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 10:19:09 GMT"
+      "source": "Breaking_Shock",
+      "title": "Trump Wrote Directly to Fed Officials to Push for Lower Rates - The New York Times",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNMk0wQ1A3MXplX0lNQklyM2tyeXo0dWgtOFZPS2xyX1dNWEpBY0pjb3I1aHhxSFZWaUVvLUYtbllsd0w1LVEwaHNlSy1fUkZBOW8wRXd4c1RXNlNTM0NROS1VMzdtSWF5Qlh0OF9xejRKSXBMOEdTQ0lrMUpNclNxcXN1emd0TTBvLWlESFFmWG1FdkRHUVFpUTlxTFhqUER4Vk5jbTBXUnRBYzBUZmt3?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 03:09:29 GMT"
     }
   ],
   "calendar": [
-    "当前为美股常规盘前突击窗口（21:43 BJT / 08:43 ET）：刚落地 08:00 SOFR 与 08:30 宏观数据，距 09:30 开盘不到 1 小时。",
     "距离美国季度企业缴税日(2026-12-15)仅剩 6 天，注意 TGA 阶段性抽水。"
   ],
   "ai_sections": [
     {
       "id": 1,
-      "title": "一、【盘前红绿灯与 08:00/08:30 数据核查】",
-      "content": "状态：🟡黄灯。\n今晚开盘最大矛盾：商业银行准备金滑落至 2.905 万亿美元警戒边缘且 ON RRP 缓冲垫近乎耗尽（仅剩 0.481B），在美联储今日即将顶住白宫降息施压落地加息的背景下，高无风险利率（10Y 美债 5.01%）与信用利差走阔正在挤压风险资产估值。\n08:00 ET 资金管道核查：最新公布的 SOFR（12-08）报 3.91%，EFFR（12-07）报 3.89%，SOFR-EFFR 利差维持在 +2 bps 的平稳区间；今日（12-09）SRF 隔夜回购仅成交 0.008B，回购市场暂未见结构性挤兑。但需警惕财政部 TGA 账户仍居 885.75B 高位，且距离 12 月 15 日美国季度企业缴税抽水仅剩 6 天，短期流动性池缺乏增量回补。\n08:30 ET 宏观数据核查：今晨新闻流未出现 08:30 ET 公布的 CPI、非农、PCE 或初请失业金等重磅经济数据超预期冲击，盘前定价完全围绕日内即将落地的美联储利率决议与政策声明展开。"
+      "title": "一、【突发红警与真伪定性】",
+      "content": "雷达监测到比特币 24 小时暴涨 +7.05%（现价 $50,633.66）触发最高级别红色警报。\n当前处于美东常规交易时段（11:15 EST），底层货币市场管道实时运转且已获验证：今日 SRF 用量仅 0.008B，SOFR（3.91%）与 EFFR（3.89%）利差维持在 2bps 的极度平稳状态，高收益债信用利差（HY OAS）微幅收窄至 3.60%。因此，本次异动明确属于“单一资产空头杠杆清算叠加政策叙事催化的逼空暴涨”，而非“跨资产真去杠杆或宏观黑天鹅冲击”。"
     },
     {
       "id": 2,
-      "title": "二、【亚欧盘与 23/5 夜盘跨资产速览】",
-      "content": "ES 标普连续期货报 7242.75（-0.26%），NQ 纳指连续期货报 26576.50（-0.51%），温和回吐前一交易日现货（标普 +0.48%、纳指 100 +0.90%）的部分涨幅；黄金期货报 3804.70（+0.20%）；比特币现报 49673.59（+5.02%）；美元指数 DXY 报 104.61（-0.12%）；10Y 美债收益率最新报 5.01%（2Y 报 4.79%，2s10s 利差 +22 bps），VIX 恐慌指数维持在 22.02（+0.87%）的高位。\n信号性质定性：比特币夜盘异动属于典型的“薄盘博弈脉冲”而非真流动性驱动。当前银行准备金逼近红线、ON RRP 见底、HY OAS 高收益债信用利差由 3.48% 连续走阔至 3.63%，宏观水池并无放水基础；股指期货回落与高 VIX 反映了真实避险情绪，而比特币逆势大涨 +5.02% 更多是决议前部分资金押注“加息政策失误”触发的情绪性逼空。"
+      "title": "二、【导火索排查与跨资产联动】",
+      "content": "核心导火索源于美联储议息前夕的政治摩擦与“政策失误”交易：特朗普直接致信美联储要求降息，但消息指沃什（Warsh）领导的美联储仍将顶住压力推进 12 月加息甚至春季续加。市场押注美联储过度紧缩将酿成政策失误并触发长期法币贬值对冲需求；叠加 GameStop 清仓退出比特币国库导致利空出尽、诱发空头踩踏回补，共同引爆买盘。此外，财政部近期密集实施现金管理与流动性支持回购（12 月初单次回购达 125 亿美元），缓解了一级交易商资产负债表满载带来的长端美债压力。\n跨资产联动方面，其他市场并未出现流动性抽血或恐慌跟跌，而是呈现温和避险与科技股偏多的微幅共振：黄金同步上涨 +0.43%（$3,813.6），纳指 100 涨 +0.54%（NQ 期货 +0.74%），标普 500 涨 +0.04%（ES 期货 +0.20%），美元指数微跌 -0.06%（104.68），VIX 恐慌指数回落 -2.89% 至 21.20。传统股债汇走势冷静，印证了暴涨主要集中于加密资产内部盘面。"
     },
     {
       "id": 3,
-      "title": "三、【近 12 小时核心催化剂提炼】",
-      "content": "1. 美联储决议前政治冲突公开化：CNBC 今晨报道，面对特朗普公开要求将利率降至“所有国家最低水平”的施压，以 Warsh 为首的美联储预计仍将强硬推进 12 月加息，且市场调查显示通胀忧虑或指向明年春季再度加息，持续压制股债风险偏好。\n2. AI 基建举债潮撞上电力瓶颈与信用定价重估：阿波罗（Apollo）今晨警告电力已成为数据中心项目的硬瓶颈；叠加为 Meta、Anthropic 建设数据中心的开发商在沉寂两个月后重返垃圾债市场融资近 70 亿美元，直接触发信用市场对“AI 债务狂欢”的警惕，推动 IG/HY 信用利差同步反弹。\n3. 比特币无视企业清仓逆势冲高：GameStop 宣布彻底清空其 3,858 枚比特币储备（套现约 3.29 亿美元，较 5 亿美元建仓成本录得亏损），但比特币受“分析师质疑美联储加息系重大失误”观点带动不跌反涨逾 5%，逼近 5 万美元关口。"
-    },
-    {
-      "id": 4,
-      "title": "四、【今晚 22:30 开盘攻防策略】",
-      "content": "美股科技与 AI：减杠杆防守，严防高估值回补。10Y 美债站上 5.01% 叠加 AI 数据中心密集发垃圾债融资，高负债与长久期科技股承压，开盘后紧盯 NQ 期货 26500 点整数位及 HY OAS 是否突破 3.70%（前高 3.77%），未见 VIX 回落至 21 下方前不宜盲目抄底。\n黄金：逢低承接为主，克制盘初追高。美元指数回调至 104.61 支撑金价站上 3800 美元（现报 3804.7），但若今晚美联储鹰派加息推升 10Y 收益率再探 5.08% 前高，金价极易出现剧烈回踩，重点观察 3780 至 3800 美元区间的承接买盘力度。\n比特币：切忌追高，降杠杆防插针回补。单日 +5.02% 涨幅已明显背离 22.02 的 VIX 与紧缩流动性环境，且 50000 美元关口上方获利盘与美联储决议波动叠加，开盘建议逢高减仓锁利，紧盯 50000 美元阻力突破有效性及下方 48000 美元防线。"
+      "title": "三、【即时风控与操作应对】",
+      "content": "尽管当下融资管道平稳，但宏观底层安全垫已极度脆弱：商业银行准备金跌至 2.905 万亿美元警戒线，ON RRP 缓冲垫仅剩 0.481B 近乎耗尽，且距离 12 月 15 日季度企业缴税日（TGA 抽水）仅剩 6 天。\n未来 4–12 小时严禁在现价情绪化追高，空头亦严禁在日内剧烈波动中盲目市价止损，应等待美东常规盘收盘（16:00 EST）确认量价与资金费率承接力。重点紧盯两大信号：\n1. 价格确认信号：观察 BTC 能否站稳 $50,000 整数关口并带动 NQ 期货扩大涨幅；若回吐并放量跌破 $48,000–$48,500 突破区间，则定性为假突破多杀多陷阱。\n2. 流动性预警信号：紧盯 10 年期美债收益率（最新 5.01%）是否再度向上突破 5.08% 前高，以及 SOFR 是否因准备金抽紧而跳升至 4.00% 上方；在无 ON RRP 缓冲垫的情况下，一旦资金利率异动，所有高贝塔资产将面临瞬间反转下跌。"
     }
   ],
-  "report_text": "美股盘前突击简报（2026-12-09 08:45 EST / 21:45 BJT）\n\n一、【盘前红绿灯与 08:00/08:30 数据核查】\n状态：🟡黄灯。\n今晚开盘最大矛盾：商业银行准备金滑落至 2.905 万亿美元警戒边缘且 ON RRP 缓冲垫近乎耗尽（仅剩 0.481B），在美联储今日即将顶住白宫降息施压落地加息的背景下，高无风险利率（10Y 美债 5.01%）与信用利差走阔正在挤压风险资产估值。\n08:00 ET 资金管道核查：最新公布的 SOFR（12-08）报 3.91%，EFFR（12-07）报 3.89%，SOFR-EFFR 利差维持在 +2 bps 的平稳区间；今日（12-09）SRF 隔夜回购仅成交 0.008B，回购市场暂未见结构性挤兑。但需警惕财政部 TGA 账户仍居 885.75B 高位，且距离 12 月 15 日美国季度企业缴税抽水仅剩 6 天，短期流动性池缺乏增量回补。\n08:30 ET 宏观数据核查：今晨新闻流未出现 08:30 ET 公布的 CPI、非农、PCE 或初请失业金等重磅经济数据超预期冲击，盘前定价完全围绕日内即将落地的美联储利率决议与政策声明展开。\n\n二、【亚欧盘与 23/5 夜盘跨资产速览】\nES 标普连续期货报 7242.75（-0.26%），NQ 纳指连续期货报 26576.50（-0.51%），温和回吐前一交易日现货（标普 +0.48%、纳指 100 +0.90%）的部分涨幅；黄金期货报 3804.70（+0.20%）；比特币现报 49673.59（+5.02%）；美元指数 DXY 报 104.61（-0.12%）；10Y 美债收益率最新报 5.01%（2Y 报 4.79%，2s10s 利差 +22 bps），VIX 恐慌指数维持在 22.02（+0.87%）的高位。\n信号性质定性：比特币夜盘异动属于典型的“薄盘博弈脉冲”而非真流动性驱动。当前银行准备金逼近红线、ON RRP 见底、HY OAS 高收益债信用利差由 3.48% 连续走阔至 3.63%，宏观水池并无放水基础；股指期货回落与高 VIX 反映了真实避险情绪，而比特币逆势大涨 +5.02% 更多是决议前部分资金押注“加息政策失误”触发的情绪性逼空。\n\n三、【近 12 小时核心催化剂提炼】\n1. 美联储决议前政治冲突公开化：CNBC 今晨报道，面对特朗普公开要求将利率降至“所有国家最低水平”的施压，以 Warsh 为首的美联储预计仍将强硬推进 12 月加息，且市场调查显示通胀忧虑或指向明年春季再度加息，持续压制股债风险偏好。\n2. AI 基建举债潮撞上电力瓶颈与信用定价重估：阿波罗（Apollo）今晨警告电力已成为数据中心项目的硬瓶颈；叠加为 Meta、Anthropic 建设数据中心的开发商在沉寂两个月后重返垃圾债市场融资近 70 亿美元，直接触发信用市场对“AI 债务狂欢”的警惕，推动 IG/HY 信用利差同步反弹。\n3. 比特币无视企业清仓逆势冲高：GameStop 宣布彻底清空其 3,858 枚比特币储备（套现约 3.29 亿美元，较 5 亿美元建仓成本录得亏损），但比特币受“分析师质疑美联储加息系重大失误”观点带动不跌反涨逾 5%，逼近 5 万美元关口。\n\n四、【今晚 22:30 开盘攻防策略】\n美股科技与 AI：减杠杆防守，严防高估值回补。10Y 美债站上 5.01% 叠加 AI 数据中心密集发垃圾债融资，高负债与长久期科技股承压，开盘后紧盯 NQ 期货 26500 点整数位及 HY OAS 是否突破 3.70%（前高 3.77%），未见 VIX 回落至 21 下方前不宜盲目抄底。\n黄金：逢低承接为主，克制盘初追高。美元指数回调至 104.61 支撑金价站上 3800 美元（现报 3804.7），但若今晚美联储鹰派加息推升 10Y 收益率再探 5.08% 前高，金价极易出现剧烈回踩，重点观察 3780 至 3800 美元区间的承接买盘力度。\n比特币：切忌追高，降杠杆防插针回补。单日 +5.02% 涨幅已明显背离 22.02 的 VIX 与紧缩流动性环境，且 50000 美元关口上方获利盘与美联储决议波动叠加，开盘建议逢高减仓锁利，紧盯 50000 美元阻力突破有效性及下方 48000 美元防线。",
+  "report_text": "《24h 异动雷达急报》\n\n一、【突发红警与真伪定性】\n雷达监测到比特币 24 小时暴涨 +7.05%（现价 $50,633.66）触发最高级别红色警报。\n当前处于美东常规交易时段（11:15 EST），底层货币市场管道实时运转且已获验证：今日 SRF 用量仅 0.008B，SOFR（3.91%）与 EFFR（3.89%）利差维持在 2bps 的极度平稳状态，高收益债信用利差（HY OAS）微幅收窄至 3.60%。因此，本次异动明确属于“单一资产空头杠杆清算叠加政策叙事催化的逼空暴涨”，而非“跨资产真去杠杆或宏观黑天鹅冲击”。\n\n二、【导火索排查与跨资产联动】\n核心导火索源于美联储议息前夕的政治摩擦与“政策失误”交易：特朗普直接致信美联储要求降息，但消息指沃什（Warsh）领导的美联储仍将顶住压力推进 12 月加息甚至春季续加。市场押注美联储过度紧缩将酿成政策失误并触发长期法币贬值对冲需求；叠加 GameStop 清仓退出比特币国库导致利空出尽、诱发空头踩踏回补，共同引爆买盘。此外，财政部近期密集实施现金管理与流动性支持回购（12 月初单次回购达 125 亿美元），缓解了一级交易商资产负债表满载带来的长端美债压力。\n跨资产联动方面，其他市场并未出现流动性抽血或恐慌跟跌，而是呈现温和避险与科技股偏多的微幅共振：黄金同步上涨 +0.43%（$3,813.6），纳指 100 涨 +0.54%（NQ 期货 +0.74%），标普 500 涨 +0.04%（ES 期货 +0.20%），美元指数微跌 -0.06%（104.68），VIX 恐慌指数回落 -2.89% 至 21.20。传统股债汇走势冷静，印证了暴涨主要集中于加密资产内部盘面。\n\n三、【即时风控与操作应对】\n尽管当下融资管道平稳，但宏观底层安全垫已极度脆弱：商业银行准备金跌至 2.905 万亿美元警戒线，ON RRP 缓冲垫仅剩 0.481B 近乎耗尽，且距离 12 月 15 日季度企业缴税日（TGA 抽水）仅剩 6 天。\n未来 4–12 小时严禁在现价情绪化追高，空头亦严禁在日内剧烈波动中盲目市价止损，应等待美东常规盘收盘（16:00 EST）确认量价与资金费率承接力。重点紧盯两大信号：\n1. 价格确认信号：观察 BTC 能否站稳 $50,000 整数关口并带动 NQ 期货扩大涨幅；若回吐并放量跌破 $48,000–$48,500 突破区间，则定性为假突破多杀多陷阱。\n2. 流动性预警信号：紧盯 10 年期美债收益率（最新 5.01%）是否再度向上突破 5.08% 前高，以及 SOFR 是否因准备金抽紧而跳升至 4.00% 上方；在无 ON RRP 缓冲垫的情况下，一旦资金利率异动，所有高贝塔资产将面临瞬间反转下跌。",
   "raw_snapshot": {
-    "generated_at_utc": "2026-12-09 13:45 UTC",
-    "us_eastern_time": "2026-12-09 08:45 EST",
-    "run_mode": "premarket_brief",
+    "generated_at_utc": "2026-12-09 16:15 UTC",
+    "us_eastern_time": "2026-12-09 11:15 EST",
+    "run_mode": "radar_scan",
     "is_weekend": false,
     "1_liquidity_pool": {
       "tga_daily": [
@@ -741,6 +745,10 @@
         ],
         "effr": [
           {
+            "date": "2026-12-08",
+            "rate": 3.89
+          },
+          {
             "date": "2026-12-07",
             "rate": 3.89
           },
@@ -774,10 +782,6 @@
           },
           {
             "date": "2026-11-24",
-            "rate": 3.88
-          },
-          {
-            "date": "2026-11-23",
             "rate": 3.88
           }
         ],
@@ -1054,10 +1058,6 @@
       ],
       "ig_oas_pct": [
         {
-          "date": "2026-11-24",
-          "value": 0.98
-        },
-        {
           "date": "2026-11-25",
           "value": 0.99
         },
@@ -1092,13 +1092,13 @@
         {
           "date": "2026-12-07",
           "value": 0.96
+        },
+        {
+          "date": "2026-12-08",
+          "value": 0.95
         }
       ],
       "hy_oas_pct": [
-        {
-          "date": "2026-11-24",
-          "value": 3.72
-        },
         {
           "date": "2026-11-25",
           "value": 3.77
@@ -1134,50 +1134,54 @@
         {
           "date": "2026-12-07",
           "value": 3.63
+        },
+        {
+          "date": "2026-12-08",
+          "value": 3.6
         }
       ]
     },
     "4_market_check": {
       "yahoo_quotes": {
         "gold_futures": {
-          "last": 3804.7,
+          "last": 3813.6,
           "prev": 3797.1,
-          "chg_pct": 0.2
+          "chg_pct": 0.43
         },
         "btc_usd": {
-          "last": 49673.59,
+          "last": 50633.66,
           "prev": 47297.52,
-          "chg_pct": 5.02
+          "chg_pct": 7.05
         },
         "sp500": {
-          "last": 7257.08,
-          "prev": 7222.54,
-          "chg_pct": 0.48
+          "last": 7260.17,
+          "prev": 7257.08,
+          "chg_pct": 0.04
         },
         "nasdaq100": {
-          "last": 26691.38,
-          "prev": 26454.18,
-          "chg_pct": 0.9
+          "last": 26835.64,
+          "prev": 26691.38,
+          "chg_pct": 0.54
         },
         "es_futures": {
-          "last": 7242.75,
+          "last": 7276.25,
           "prev": 7261.5,
-          "chg_pct": -0.26
+          "chg_pct": 0.2
         },
         "nq_futures": {
-          "last": 26576.5,
+          "last": 26912.0,
           "prev": 26713.0,
-          "chg_pct": -0.51
+          "chg_pct": 0.74
         },
         "dxy": {
-          "last": 104.61,
+          "last": 104.68,
           "prev": 104.74,
-          "chg_pct": -0.12
+          "chg_pct": -0.06
         },
         "vix": {
-          "last": 22.02,
+          "last": 21.2,
           "prev": 21.83,
-          "chg_pct": 0.87
+          "chg_pct": -2.89
         }
       },
       "fred_broad_usd": [
@@ -1208,10 +1212,6 @@
       ],
       "fred_vix": [
         {
-          "date": "2026-11-30",
-          "value": 21.85
-        },
-        {
           "date": "2026-12-01",
           "value": 19.08
         },
@@ -1230,6 +1230,10 @@
         {
           "date": "2026-12-07",
           "value": 23.26
+        },
+        {
+          "date": "2026-12-08",
+          "value": 21.83
         }
       ]
     },
@@ -1305,7 +1309,7 @@
           "source": "CNBC_Finance",
           "title": "Jamie Dimon, David Solomon to attend White House AI security meeting",
           "link": "https://www.cnbc.com/2026/12/09/white-house-ai-security-meeting.html",
-          "pubDate": "Wed, 09 Dec 2026 12:26:13 GMT"
+          "pubDate": "Wed, 09 Dec 2026 14:35:28 GMT"
         },
         {
           "source": "CNBC_Finance",
@@ -1327,15 +1331,15 @@
         },
         {
           "source": "Macro_Plumbing",
-          "title": "Current ARM mortgage rates report for Dec. 9, 2026 - Fortune",
-          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE04U1VPVGlHWkUwTnNtaHlPNEpCdVVvM0c4dFdOWlIyT0JSenVDcjl1Z0hvdjhkTGVqSmM5cHZhSnFXMnplY3djWkxydTRTYUFWNWYzS1VHUE1LNXlJeERKMHlnRUtSQjVGOWFfcDlJTmYyMDA?oc=5",
-          "pubDate": "Wed, 09 Dec 2026 08:01:00 GMT"
+          "title": "Wall Street’s Balance Sheets Are Full, and a Record Treasury Buyback Shows It - https://www.connectmoney.com/",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPcUtQU3RWS2VpM2VqQ1pQbGtrTFJKNkZxNlp6VGEySmJWNUFfZzlXY0l4SHMtZ1FvaWJhRVJZLUd5N0dKbXVwVWYwS3h5U0JhajcwMkdGOHY0LU9EQ1Q4Z1JzRTlaV0IzOE9SVTJxUy1VMDE4OGNUZDFBYjEzbXhiZnc1ZmpLME5rbzBOWTY0T25vUjNZcUotbm1UWmsxRmYtVmh2cG1CYmw2VF9zWHlGUWJHSQ?oc=5",
+          "pubDate": "Wed, 09 Dec 2026 15:03:36 GMT"
         },
         {
           "source": "Macro_Plumbing",
-          "title": "Asia Pacific Roundup: TGA seeks feedback on regulating patient-matched medical devices - RAPS",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNmhCM1F6SUlHQk41MUdYTV8zbVVWeHpXdmNjN0RkeGhCM3VDVDNDeTJaa0xvaWtPcWcxZDJiT0NpRUc5SU9ZS0drNV84MDBDSzF1QTc5WW9HRG1iVk84R3J5LVNkdWs1cG95RnBPcWFseW5QQUozSkRaZFM4alZITy1XOXBoMXJmVUw3YjU1QlhsRC1rTG5MMnpBTHhQR19mb1RITGNGbVdzNkVMSWliWEFTc01yeU9ZQWVtSg?oc=5",
-          "pubDate": "Mon, 07 Dec 2026 14:42:00 GMT"
+          "title": "Current ARM mortgage rates report for Dec. 9, 2026 - Fortune",
+          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE04U1VPVGlHWkUwTnNtaHlPNEpCdVVvM0c4dFdOWlIyT0JSenVDcjl1Z0hvdjhkTGVqSmM5cHZhSnFXMnplY3djWkxydTRTYUFWNWYzS1VHUE1LNXlJeERKMHlnRUtSQjVGOWFfcDlJTmYyMDA?oc=5",
+          "pubDate": "Wed, 09 Dec 2026 08:01:00 GMT"
         },
         {
           "source": "Macro_Plumbing",
@@ -1363,15 +1367,15 @@
         },
         {
           "source": "AI_Credit_Banks",
-          "title": "AI Data Center Builders Tap Junk Bond Market For Nearly $7B - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOVkR6ZVNmZ0xZV05XVjBnNW5YSjFTVXo5RTBnSGNrS0Y3bWN0ZUp6S0F0YTFfLTZTTnFvbFhpY1M3cHZaNjhMUE53amdqTkZSc09JemhtaHV4VWdpWmd4b1B1alBSTGl2ZjJIU2JndE9VRHBBOXltY0dreWdITk9QQ3NVbmZQVWFMNGRzVG5GVEUxMHRUOXc?oc=5",
-          "pubDate": "Mon, 07 Dec 2026 20:43:09 GMT"
-        },
-        {
-          "source": "AI_Credit_Banks",
           "title": "Watch Apollo Says Power a Bottleneck for Data Center Projects - Bloomberg",
           "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNTWcwekJNRm92cEZyRXJ0eUhISUktZ1VaeUEwT1FsYmlpZk8wMXZXRzVyZVlnazlwdUNSb2dfemZoZUNOaTJBeXpvMy01UUlpSHd6ODRFUkpXb2E4T0dOWHZ4c2ZPdGk5NzBqcGt2WTJ0YzNoWk5hX1l2cUY4QVVNWFNuRlpvWDY3WFRzblV4SlFDTmJMYTR4eHBvV0tyZ0lidXBhTTJrcFM1YkNVcXZhNGVBZTVXTnY5ZEZtYmVQOUZ4UmtVLXFxNThn?oc=5",
           "pubDate": "Wed, 09 Dec 2026 08:02:08 GMT"
+        },
+        {
+          "source": "AI_Credit_Banks",
+          "title": "Apollo: The Fed is fighting the wrong battle - TradingView",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQTWd0ckdZWGNGeG15czZ2SUI2WkFvaVJ2VlFqT1ZHUkJnOFRLbFpRM1pmVVIyZXl1REdicWxTWjJSa2g0emxSSVp3Y09SRW1ydVdoODVfN1ZFSG9vRjNZcU83b3B6bUJ2bzRDeUNxbWJ4N1RWVl9jS1V1QVlPOHpGUHpMZEpTNzN4Y1lkcHVESXZRbnJ0aUZQT0FoUVBHWFZfazMwUXp6S2Qwdw?oc=5",
+          "pubDate": "Wed, 09 Dec 2026 14:21:55 GMT"
         },
         {
           "source": "AI_Credit_Banks",
@@ -1381,15 +1385,9 @@
         },
         {
           "source": "AI_Credit_Banks",
-          "title": "AI debt binge is upending a 40-year norm in the U.S. bond market - Asset Securitization Report",
-          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZHo1Z3NVMFFNN2NHT0UtN0RlOHNhRURnQ1BLUWZ5enRwbGNrVTM0dzJlYTZOSGlIVnZkcEY5Zmt1T3VCTGZmd2xmc3puQ3JpcUdZQkZpNDBQS3J0MDlhVUJ0dzdqQ3pZa05OMDdRcTFWeEdENmpTa3VOYktXQWNYV2dHR1l5ZXh3ck5SeERCQm5fbWRBWXZyMy1YTlZoZHNMZzVxV1hEek5RYm1VZzJQZUhFMlZjMHc?oc=5",
-          "pubDate": "Mon, 07 Dec 2026 16:38:47 GMT"
-        },
-        {
-          "source": "AI_Credit_Banks",
-          "title": "Data-center Developers Return to Junk-bond Market After Two-month Drought - Briefs Finance",
-          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVkp1VUtVeDlPYldDaU05a2lic2k0WTRkMURmOF9FalQxWmdhdUs5cUlia0tVQzFJakREdFJMd3dqN3kxZkFITW1pSGdWUG9PdnlLN0pYZlB5bFQ2RzczRHRDQXZzMnU3Q3N3N0ZLR3ZDM2RsTXJKa0FWaVZ3ZlZ1MmtVUk9ZWFFwWC0zbDVCQzc?oc=5",
-          "pubDate": "Tue, 08 Dec 2026 15:20:00 GMT"
+          "title": "AI Data Center Builders Tap Junk Bond Market For Nearly $7B - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOVkR6ZVNmZ0xZV05XVjBnNW5YSjFTVXo5RTBnSGNrS0Y3bWN0ZUp6S0F0YTFfLTZTTnFvbFhpY1M3cHZaNjhMUE53amdqTkZSc09JemhtaHV4VWdpWmd4b1B1alBSTGl2ZjJIU2JndE9VRHBBOXltY0dreWdITk9QQ3NVbmZQVWFMNGRzVG5GVEUxMHRUOXc?oc=5",
+          "pubDate": "Mon, 07 Dec 2026 20:43:09 GMT"
         },
         {
           "source": "AI_Credit_Banks",
@@ -1398,10 +1396,34 @@
           "pubDate": "Tue, 08 Dec 2026 09:26:00 GMT"
         },
         {
+          "source": "AI_Credit_Banks",
+          "title": "Bond investors brace for Fed hike, but some wonder if it's warranted - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNb1BsWjczajBuazdKdXJUNmlYYk9hOVhVdnFJMmpWWE95WXR6akpieWoyNmh2d0tBQjcyaFVuSHRHQ2NDamEwOFJMVlNJZENNT3lKWnJSX0pScTRPQ2paVEFaaFF4TWI3TGZvZFFmNHRUTlRpVU5ycG1iMG5ISGlhSFIxdGZoNXh5RE5sQkotSkJKMGM2dGc5ZlI1dTNucERkSEt4NFF3?oc=5",
+          "pubDate": "Mon, 07 Dec 2026 18:23:49 GMT"
+        },
+        {
           "source": "Gold_BTC_Liquidity",
           "title": "Gold rises as dollar pauses ahead of Fed rate decision - Reuters",
           "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdDZnZV9vOHJ6R3l6NXlzZXIwU0dXd2xxRlJWb3MtUDcxWXp6Z1RXck9mUS1kZmJFbXlxcTQ1WDBCR2g4MWVLTEhLajd6aTlOLWd2dk5kZnd6dVdtZ0pDNkhpNk1IcE9pN1NHZ3JzdXJIZFotTnU2Sjk4c0NweTBRa1RkQzFiLXZrbkRoWkowSGs?oc=5",
-          "pubDate": "Wed, 09 Dec 2026 11:58:26 GMT"
+          "pubDate": "Wed, 09 Dec 2026 13:32:19 GMT"
+        },
+        {
+          "source": "Gold_BTC_Liquidity",
+          "title": "Fed is about to make a big mistake, experts say. Bitcoin tops $48,000 - CoinDesk",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcmxOelBnTVlrV1o4eXFZY0szWDNXNWpITlR6dUFFVkZnVmsya3paNDlqbDJFWU9McUVWM3N4b1A1dDRZclVqZlRTVHBsSTI1OVQ3cGl5dnRfMXl0cTdFNDYtbnlLQ19CYmZ2Q3FGa1pGclFPYzJoYzNPZTI3elZQdmRKVnh1Ym1vanQtbzRlUWVpbTdzNlRTMkhGZUM1WnpnRmdsQTg1V1FXN1JjRkJiSFBmTQ?oc=5",
+          "pubDate": "Wed, 09 Dec 2026 10:19:09 GMT"
+        },
+        {
+          "source": "Gold_BTC_Liquidity",
+          "title": "Fed Could Trigger Gold Price Rally Even If Interest Rates Rise, Analysts Say - Forbes",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRGFWSEFwd3hRdHZtaEFhVjVHQWVnTkkyZnB0U2kyMm5FZHQ4Yk1kenVxai1SVmxOQXlObDJOME5lMHVTYmszeldJZC1mMnJ2LTI5a0dmY0gzRkxhYW5XdnVMcG9JMk9oMkVjRHJvcUpJNXM0Yml1ekE1YWdtTUp0UWlxZEtJTlNBZG0yTUJHN05MaTI4MUNrMTd4SXdIbnJRTnlpOUtDTnN3QQ?oc=5",
+          "pubDate": "Wed, 09 Dec 2026 15:40:02 GMT"
+        },
+        {
+          "source": "Gold_BTC_Liquidity",
+          "title": "GameStop exited its entire Bitcoin treasury, selling coins at nearly 20% below purchase price - Quartz",
+          "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9KeE1nZE9oNkhuN2h5YVRxY2l3UEE5TGpOMjdXY2xRZjdLeEhUUWtoSDlCZGhiNTlST00tQlZ2ejI5YTY3WDhyMi1sRXZDSUhfSVNxeGdaWHFwbjZuZDhZUEhQSVk2Zk9qRFp0dmlqQ1ZfQTRNR0xWV1dDam1NUQ?oc=5",
+          "pubDate": "Wed, 09 Dec 2026 13:47:20 GMT"
         },
         {
           "source": "Gold_BTC_Liquidity",
@@ -1411,43 +1433,34 @@
         },
         {
           "source": "Gold_BTC_Liquidity",
-          "title": "GameStop Sells $329M in Bitcoin, Exiting the Treasury It Built for $500M - Decrypt",
-          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQNnBPNXhXR3hwWHJCSVZHSDNMYnpfODdkay1LSDBMVnJITzZzNHlIMzJBT25peDY1dWp3V0VhMlhUelhqVlpFcndNc1RlbjN1MktUcXRGeE1lYXo0Rl9EbXA1Qk03TXZVLWxJZGRzYzJ2Y0J4QU5MWWowT3d6QkM0TDFTMmNmX3JnajZXTnRaZEJEUk5fWVBjdmFmYw?oc=5",
-          "pubDate": "Wed, 09 Dec 2026 09:49:02 GMT"
-        },
-        {
-          "source": "Gold_BTC_Liquidity",
           "title": "Buy Gold Before The Fed Hike Or Wait? - Trefis",
           "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOSk5Xd3drUGpfN19jTGh1WEhpZkh2MjV0bklPb1hpakZzQWlHWVN5VnBRbmhTTnJHOExreVNVbEQwc3dhaGE4TUdwY2tod2V4NHVDQ3doN3JxVUQ1REdyaXpIQ1AtRW5oRlFZMExFSEd4OGoza25NWGZpdlIwZXV2cTZOUGZfNTRBNW5CTG1MRkcycHdHM0t0ZzRqWkg?oc=5",
           "pubDate": "Wed, 09 Dec 2026 11:05:44 GMT"
         },
         {
-          "source": "Gold_BTC_Liquidity",
-          "title": "GameStop Sells 3,858 BTC for $328.7 Million, Exits Bitcoin Treasury: 17 outlets compared - NewsCord",
-          "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQSGlBQWlzcEYyWi10YkwyNXpnNFhLcTQ2b01ORGFWekdKTjlWWFNNN1lTNWJZZm9fQ1hnS2hwcjQxWWlvVDA2a3NERS1XYmxsNzdPU1lRRGs3N2VNTkthUm0tNnVkSDU4UGEyYll4bG1RU3VnVlo2MzFYbDM3VjE5T0g3YVV4eG11SFhGckVWdnBSb0FIVXNkRVBpWGJyaVdzNmpYWHY3Z0ZRX053WllwTUg4WXptNjlzanBJVlk1Sl9hZ3pUVFk2Vjc3R2Vfb19idDRF?oc=5",
-          "pubDate": "Wed, 09 Dec 2026 11:19:52 GMT"
-        },
-        {
-          "source": "Gold_BTC_Liquidity",
-          "title": "Buoyant bitcoin tops $48,000 as analysts call Fed rate increase a big mistake - CoinDesk",
-          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcmxOelBnTVlrV1o4eXFZY0szWDNXNWpITlR6dUFFVkZnVmsya3paNDlqbDJFWU9McUVWM3N4b1A1dDRZclVqZlRTVHBsSTI1OVQ3cGl5dnRfMXl0cTdFNDYtbnlLQ19CYmZ2Q3FGa1pGclFPYzJoYzNPZTI3elZQdmRKVnh1Ym1vanQtbzRlUWVpbTdzNlRTMkhGZUM1WnpnRmdsQTg1V1FXN1JjRkJiSFBmTQ?oc=5",
-          "pubDate": "Wed, 09 Dec 2026 10:19:09 GMT"
+          "source": "Breaking_Shock",
+          "title": "Trump Wrote Directly to Fed Officials to Push for Lower Rates - The New York Times",
+          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNMk0wQ1A3MXplX0lNQklyM2tyeXo0dWgtOFZPS2xyX1dNWEpBY0pjb3I1aHhxSFZWaUVvLUYtbllsd0w1LVEwaHNlSy1fUkZBOW8wRXd4c1RXNlNTM0NROS1VMzdtSWF5Qlh0OF9xejRKSXBMOEdTQ0lrMUpNclNxcXN1emd0TTBvLWlESFFmWG1FdkRHUVFpUTlxTFhqUER4Vk5jbTBXUnRBYzBUZmt3?oc=5",
+          "pubDate": "Wed, 09 Dec 2026 03:09:29 GMT"
         }
       ],
       "calendar_reminders": [
-        "当前为美股常规盘前突击窗口（21:43 BJT / 08:43 ET）：刚落地 08:00 SOFR 与 08:30 宏观数据，距 09:30 开盘不到 1 小时。",
         "距离美国季度企业缴税日(2026-12-15)仅剩 6 天，注意 TGA 阶段性抽水。"
       ]
     },
     "0_hard_rule_alerts": {
-      "system_alert_level": "YELLOW",
-      "red_alerts": [],
+      "system_alert_level": "RED",
+      "red_alerts": [
+        "比特币暴涨触发雷达：24h 大涨 +7.05%（现价 $50633.66）"
+      ],
       "yellow_alerts": [
         "商业银行准备金逼近警戒区（最新 2.905T）",
         "ON RRP 流动性缓冲垫近乎耗尽（仅剩 0.481B）",
-        "比特币强势异动：单日大涨 +5.02%（现价 $49673.59）"
+        "比特币强势异动：单日大涨 +7.05%（现价 $50633.66）"
       ],
-      "radar_triggers": []
+      "radar_triggers": [
+        "比特币暴涨触发雷达：24h 大涨 +7.05%（现价 $50633.66）"
+      ]
     }
   }
 }
