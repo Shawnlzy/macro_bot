@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-09 16:19 UTC",
-  "updated_at_bjt": "2026-12-10 00:19 北京时间",
+  "updated_at_utc": "2026-12-09 22:46 UTC",
+  "updated_at_bjt": "2026-12-10 06:46 北京时间",
   "retention_days": 30,
-  "count": 9,
+  "count": 10,
   "items": [
+    {
+      "id": "2026-12-10_0646_daily_brief",
+      "date": "2026-12-10",
+      "generated_at_bjt": "2026-12-10 06:46 北京时间",
+      "generated_at_utc": "2026-12-09 22:46 UTC",
+      "mode": "daily_brief",
+      "level": "YELLOW",
+      "headline": "🟡黄灯",
+      "file": "history/2026-12-10_0646_daily_brief.json"
+    },
     {
       "id": "2026-12-10_0019_radar_scan",
       "date": "2026-12-10",
