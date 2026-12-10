@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-10 16:35 UTC",
-  "updated_at_bjt": "2026-12-11 00:35 北京时间",
+  "updated_at_utc": "2026-12-10 18:16 UTC",
+  "updated_at_bjt": "2026-12-11 02:16 北京时间",
   "retention_days": 30,
-  "count": 14,
+  "count": 15,
   "items": [
+    {
+      "id": "2026-12-11_0216_radar_scan",
+      "date": "2026-12-11",
+      "generated_at_bjt": "2026-12-11 02:16 北京时间",
+      "generated_at_utc": "2026-12-10 18:16 UTC",
+      "mode": "radar_scan",
+      "level": "RED",
+      "headline": "【24h雷达急报】雷达监测到黄金杀跌触发红警（跌 -1.59%，现价 3741.3），并同步引爆“股金同杀 + 美元走强”及“期货跨资产共振杀跌”红警（NQ 期货跌 -2.78%、",
+      "file": "history/2026-12-11_0216_radar_scan.json"
+    },
     {
       "id": "2026-12-11_0035_radar_scan",
       "date": "2026-12-11",
