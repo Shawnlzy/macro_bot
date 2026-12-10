@@ -1,23 +1,26 @@
 {
   "schema_version": "2.0",
-  "generated_at_utc": "2026-12-09 22:46 UTC",
-  "generated_at_bjt": "2026-12-10 06:46 北京时间",
+  "generated_at_utc": "2026-12-10 00:15 UTC",
+  "generated_at_bjt": "2026-12-10 08:15 北京时间",
   "date_bjt": "2026-12-10",
-  "mode": "daily_brief",
+  "mode": "radar_scan",
   "is_weekend": false,
   "model": "gemini-4-hydrogen",
-  "level": "YELLOW",
-  "headline": "🟡黄灯",
+  "level": "RED",
+  "headline": "【24h雷达急报】本次触发系统最高级别红警为：比特币 24 小时暴涨 +6.1%，现价突破五万美元整数关口至 $50180.46。",
   "alerts": {
-    "system_alert_level": "YELLOW",
-    "red_alerts": [],
+    "system_alert_level": "RED",
+    "red_alerts": [
+      "比特币暴涨触发雷达：24h 大涨 +6.1%（现价 $50180.46）"
+    ],
     "yellow_alerts": [
       "商业银行准备金逼近警戒区（最新 2.905T）",
       "ON RRP 流动性缓冲垫近乎耗尽（仅剩 0.281B）",
-      "比特币强势异动：单日大涨 +6.27%（现价 $50263.19）",
-      "黄金剧烈波动：单日变化 +1.62%（现价 3858.8）"
+      "比特币强势异动：单日大涨 +6.1%（现价 $50180.46）"
     ],
-    "radar_triggers": []
+    "radar_triggers": [
+      "比特币暴涨触发雷达：24h 大涨 +6.1%（现价 $50180.46）"
+    ]
   },
   "kpis": {
     "tga_billions": 860.6,
@@ -41,14 +44,14 @@
     "hy_oas_pct": 3.6,
     "markets": {
       "gold_futures": {
-        "last": 3858.8,
+        "last": 3844.8,
         "prev": 3797.1,
-        "chg_pct": 1.62
+        "chg_pct": 1.26
       },
       "btc_usd": {
-        "last": 50263.19,
+        "last": 50180.46,
         "prev": 47297.52,
-        "chg_pct": 6.27
+        "chg_pct": 6.1
       },
       "sp500": {
         "last": 7258.07,
@@ -61,19 +64,19 @@
         "chg_pct": 0.6
       },
       "es_futures": {
-        "last": 7275.0,
+        "last": 7296.75,
         "prev": 7261.5,
-        "chg_pct": 0.19
+        "chg_pct": 0.49
       },
       "nq_futures": {
-        "last": 26928.0,
+        "last": 27016.5,
         "prev": 26713.0,
-        "chg_pct": 0.8
+        "chg_pct": 1.14
       },
       "dxy": {
         "last": 104.58,
         "prev": 104.74,
-        "chg_pct": -0.16
+        "chg_pct": -0.15
       },
       "vix": {
         "last": 20.73,
@@ -385,6 +388,12 @@
     },
     {
       "source": "CNBC_Economy",
+      "title": "Peterson: Kevin Warsh isn't riding to Wall Street's rescue — or doing Trump any favors",
+      "link": "https://www.cnbc.com/2026/12/09/kevin-warsh-isnt-riding-to-wall-streets-rescue-or-doing-trump-any-favors.html",
+      "pubDate": "Wed, 09 Dec 2026 22:59:12 GMT"
+    },
+    {
+      "source": "CNBC_Economy",
       "title": "The closely watched CPI inflation report will be released Thursday. Here's what to expect",
       "link": "https://www.cnbc.com/2026/12/09/cpi-inflation-november-2026.html",
       "pubDate": "Wed, 09 Dec 2026 21:38:45 GMT"
@@ -412,12 +421,6 @@
       "title": "Jensen Huang spotlight hides bigger shift in U.S.-China tech race",
       "link": "https://www.cnbc.com/2026/12/09/us-china-tech-industrial-policy.html",
       "pubDate": "Wed, 09 Dec 2026 02:19:47 GMT"
-    },
-    {
-      "source": "CNBC_Economy",
-      "title": "Fed survey: After a December hike, inflation worries point to another one by spring",
-      "link": "https://www.cnbc.com/2026/12/08/fed-survey-rate-hikes-inflation.html",
-      "pubDate": "Tue, 08 Dec 2026 14:32:57 GMT"
     },
     {
       "source": "CNBC_Finance",
@@ -451,15 +454,15 @@
     },
     {
       "source": "Macro_Plumbing",
-      "title": "Federal Reserve rate hike talk and Treasury buyback concerns spark debate over gold and debt - WDAY Radio",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOSy1hcXNQRmJkT3p2VnF2aHFfNldqNENWOEpuZHEtaW5jcm1PR0xLRHdGVzBZUXpSem5tWWROZGdQQmhRMTA0dFlFY0I2TjgxQVNESXBndXN2TTREMlRIVzlJYXQxWUFhZm40VC0wdEU2eEdaZ0d3WjFrMVJ4MVhza1l4NEp1SnN2eHR0aHlRUl9NcW5hT25EajdCbl9idkRuQmhCbWRhNWFvdldPZjFOSkxQc2ZRN0Y1eTEzdWo3TjBRbXpxUmV1RW8tOFRDdzlqVEMyZkRfVUc?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 17:38:06 GMT"
-    },
-    {
-      "source": "Macro_Plumbing",
       "title": "How The Fed's Rate Decisions Move Mortgage Rates - Bankrate",
       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE91SnpCc3JDQ2J1ek5kNlZqSDNyYWczbWY0ZVJoX2hyNFZDcHREbEZwNjM5REVfdzRoa3pYNXJ1cEhFQjN3d19HRVBzQjgydTR6NzA2YU43WGJSdGgtbFZnb3JEUzRSeG9mXzZybmt0QzcxZW9sVHpwZkJR?oc=5",
       "pubDate": "Wed, 09 Dec 2026 20:01:45 GMT"
+    },
+    {
+      "source": "Macro_Plumbing",
+      "title": "Federal Reserve rate hike talk and Treasury buyback concerns spark debate over gold and debt - The Flag - AM 1100 and FM 92.3 WZFG",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPaWpidTZlM05KS3p4bjVwek0zb1I3Z1dNR3VwM01qMThqMTRqSWRDbjYwMHJzWW0takVLcGE2Qnl1eERPNG5WX0w4U25XbzJBckdEclJwb3ZaVE1hVk8yTktFME5tNE1wN1VhbXRlSDFTMWtsWUJodG01elZ6Nnc4a29MZWJ5M19WOWhFaFdCSmEyMi1ZaEJObi15ZjduMmtmS2lKMW50bjZtZy1wLUtJdkNhbHZUVEx2VEhUX192YWhPb25jNnZV?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 17:39:38 GMT"
     },
     {
       "source": "Macro_Plumbing",
@@ -469,15 +472,15 @@
     },
     {
       "source": "Macro_Plumbing",
-      "title": "Spyro: A Realm Beyond Release Window and Physical Release Leaked Before TGA Appearance - TechPowerUp",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxON081VEl1UUFqVkhHY25aOERrUmdxOHJLc1RXT0h2RnZMOF9kdlBSclRwUTNwdjhxZzcyOG12Nk9oM1phRU9ueEdWcVNrSEN4Xy1LNDBMQzJ5SVA5Zmo1U0hCT05PRTdIcnNlQndHalBsTWJsbmpMSEtUd2YwMy1WQUJxcnlVSDFPbFQ0MU5HOW92aVYyNEZuR1prbElJZXVXRElsUVJnQlBlSE5xS203MlZkZXVrSzRYeW90YtIBwgFBVV95cUxOX0dTUkhkRW5WQWVkNzFYYjg5NXBjc1ZrLU1jd1NyRmJoTUU4NU5lSjFwVVJLcEhoME41bGd0ZkF6dU5tVzJ2VGtNbkNBOGEtMjd3NWFFVWQyNUlNeFJaRXpma3FTenNUa3lMTHA1a2tHdHVua0dvbS1WR0txdm5lXy1fR2V2d1B3dWoyWklrVWNkUFhFUXR1bFluRmVKWVlZdmMzWENwUWNYNER3Y1JEQnBJMVNrUGtBNGNNOHpvWHItdw?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 18:20:40 GMT"
-    },
-    {
-      "source": "Macro_Plumbing",
       "title": "All Day of the Devs TGA 2026 Game Announcements - Siliconera",
       "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZ1lna2Fzb2g1WVlnLUZkRzBiY01oSkZiQWs4NHNoUFUydVRodnprby1XOVg3NTk1NkNyZUdzWG1hM3ktVmczSGFvQXE0a0prMHZkQWtPSzRfbUN4ZWVSQmhja0N2TEJud0FVXy1xRGd0SnVkYnJtSC00ajV2X2hxUw?oc=5",
       "pubDate": "Wed, 09 Dec 2026 19:01:00 GMT"
+    },
+    {
+      "source": "Macro_Plumbing",
+      "title": "Spyro: A Realm Beyond Release Window and Physical Release Leaked Before TGA Appearance - TechPowerUp",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxON081VEl1UUFqVkhHY25aOERrUmdxOHJLc1RXT0h2RnZMOF9kdlBSclRwUTNwdjhxZzcyOG12Nk9oM1phRU9ueEdWcVNrSEN4Xy1LNDBMQzJ5SVA5Zmo1U0hCT05PRTdIcnNlQndHalBsTWJsbmpMSEtUd2YwMy1WQUJxcnlVSDFPbFQ0MU5HOW92aVYyNEZuR1prbElJZXVXRElsUVJnQlBlSE5xS203MlZkZXVrSzRYeW90YtIBwgFBVV95cUxOX0dTUkhkRW5WQWVkNzFYYjg5NXBjc1ZrLU1jd1NyRmJoTUU4NU5lSjFwVVJLcEhoME41bGd0ZkF6dU5tVzJ2VGtNbkNBOGEtMjd3NWFFVWQyNUlNeFJaRXpma3FTenNUa3lMTHA1a2tHdHVua0dvbS1WR0txdm5lXy1fR2V2d1B3dWoyWklrVWNkUFhFUXR1bFluRmVKWVlZdmMzWENwUWNYNER3Y1JEQnBJMVNrUGtBNGNNOHpvWHItdw?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 18:20:40 GMT"
     },
     {
       "source": "Macro_Plumbing",
@@ -493,9 +496,9 @@
     },
     {
       "source": "AI_Credit_Banks",
-      "title": "Apollo: The Fed is fighting the wrong battle - TradingView",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQTWd0ckdZWGNGeG15czZ2SUI2WkFvaVJ2VlFqT1ZHUkJnOFRLbFpRM1pmVVIyZXl1REdicWxTWjJSa2g0emxSSVp3Y09SRW1ydVdoODVfN1ZFSG9vRjNZcU83b3B6bUJ2bzRDeUNxbWJ4N1RWVl9jS1V1QVlPOHpGUHpMZEpTNzN4Y1lkcHVESXZRbnJ0aUZQT0FoUVBHWFZfazMwUXp6S2Qwdw?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 14:21:55 GMT"
+      "title": "APLD Stock Drops Overnight: Applied Digital Prices $1.49B In Debt To Build Louisiana AI Data Center - TradingView",
+      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPRXpBU2hqZmtPNjZudmdYU2tEQUFTbk1kaEVpdmktc0hVS2ZvX1lWLXRaaWJTS09mSTVXQWRVVUhUVVN3UjlFMktoS1JDcUtmdW9pQUszOXFlUXVCamdRWGdkcUNERENIa2o2dUtTZ3VCR2NWMG9VNk44dmVxZVE2bG5JMXFORnA5LTVlSDNWeHpYdXdkM015Y0FxVzdEeGFjcWZoYXlnNV9KVzZINXQ0NURVbDREUWxBbUFHbElHYmhNdVNVWXhRRFFKU3lBenhyTEZaNkFDVlZLdmVvZXdrMWVXbDRsMTlCRjIzMFJFdw?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 08:33:41 GMT"
     },
     {
       "source": "AI_Credit_Banks",
@@ -505,27 +508,27 @@
     },
     {
       "source": "AI_Credit_Banks",
-      "title": "Bond investors brace for Fed hike, but some wonder if it’s warranted - Virginia Business",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNSi1wUjZab3NOYk81MDA1LU1lR0pSeHVSLVp4U2NlVm5zNHdkb1BwTzFTNk5oV1NWNFVrVlFPS0dRamZRSUh4bGM3dDB5cjdKd1JOSmJ0Yno5VHk1c3NTMnVhVEZOZm9vRDJCREtFRVZyQkJfNTBBcnpTSnNPTDNfaVh2TU9UV2JXemc?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 23:36:08 GMT"
-    },
-    {
-      "source": "AI_Credit_Banks",
       "title": "Data-center Developers Return to Junk-bond Market After Two-month Drought - Briefs Finance",
       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVkp1VUtVeDlPYldDaU05a2lic2k0WTRkMURmOF9FalQxWmdhdUs5cUlia0tVQzFJakREdFJMd3dqN3kxZkFITW1pSGdWUG9PdnlLN0pYZlB5bFQ2RzczRHRDQXZzMnU3Q3N3N0ZLR3ZDM2RsTXJKa0FWaVZ3ZlZ1MmtVUk9ZWFFwWC0zbDVCQzc?oc=5",
       "pubDate": "Tue, 08 Dec 2026 15:20:00 GMT"
     },
     {
       "source": "AI_Credit_Banks",
-      "title": "APLD Stock Drops Overnight: Applied Digital Prices $1.49B In Debt To Build Louisiana AI Data Center - TradingView",
-      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPRXpBU2hqZmtPNjZudmdYU2tEQUFTbk1kaEVpdmktc0hVS2ZvX1lWLXRaaWJTS09mSTVXQWRVVUhUVVN3UjlFMktoS1JDcUtmdW9pQUszOXFlUXVCamdRWGdkcUNERENIa2o2dUtTZ3VCR2NWMG9VNk44dmVxZVE2bG5JMXFORnA5LTVlSDNWeHpYdXdkM015Y0FxVzdEeGFjcWZoYXlnNV9KVzZINXQ0NURVbDREUWxBbUFHbElHYmhNdVNVWXhRRFFKU3lBenhyTEZaNkFDVlZLdmVvZXdrMWVXbDRsMTlCRjIzMFJFdw?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 08:33:41 GMT"
+      "title": "Watch Apollo Says Power a Bottleneck for Data Center Projects - Bloomberg",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNTWcwekJNRm92cEZyRXJ0eUhISUktZ1VaeUEwT1FsYmlpZk8wMXZXRzVyZVlnazlwdUNSb2dfemZoZUNOaTJBeXpvMy01UUlpSHd6ODRFUkpXb2E4T0dOWHZ4c2ZPdGk5NzBqcGt2WTJ0YzNoWk5hX1l2cUY4QVVNWFNuRlpvWDY3WFRzblV4SlFDTmJMYTR4eHBvV0tyZ0lidXBhTTJrcFM1YkNVcXZhNGVBZTVXTnY5ZEZtYmVQOUZ4UmtVLXFxNThn?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 08:02:08 GMT"
+    },
+    {
+      "source": "AI_Credit_Banks",
+      "title": "US Bond Yields Return Above 5%: Stocks, Bitcoin & Gold Await Fed Decision - Coinpaper",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOTGpvVWxxcXo2ZVRyQWV1SHI4d1FWYlVHZWRlRFE5a2pOUE1ybVkzTi1BbXFiNGJ3V0dpVjkxS08zYkg0YXczekF1SExRaUQ1d3hZRW5NS2lvX2RQaDRFQ2RrcXlFUVR2blNqRThrMVU5bEFPQl95M3FYNTdfaU45QXlNTmxOOEM4VUN5M2xKc2xlX1ZfWmpZQTlpUlo4V200QWc?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 16:42:58 GMT"
     },
     {
       "source": "Gold_BTC_Liquidity",
-      "title": "Gold turns negative as Fed hikes rates, signals more increases in 2027 - Reuters",
+      "title": "Gold hits three-week high as Fed Chairman Warsh's dovish remarks weigh on yields - Reuters",
       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdDZnZV9vOHJ6R3l6NXlzZXIwU0dXd2xxRlJWb3MtUDcxWXp6Z1RXck9mUS1kZmJFbXlxcTQ1WDBCR2g4MWVLTEhLajd6aTlOLWd2dk5kZnd6dVdtZ0pDNkhpNk1IcE9pN1NHZ3JzdXJIZFotTnU2Sjk4c0NweTBRa1RkQzFiLXZrbkRoWkowSGs?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 19:46:48 GMT"
+      "pubDate": "Wed, 09 Dec 2026 21:29:47 GMT"
     },
     {
       "source": "Gold_BTC_Liquidity",
@@ -535,9 +538,9 @@
     },
     {
       "source": "Gold_BTC_Liquidity",
-      "title": "Gold Gains Ahead Of Fed Rate Decision — Strategist Says It’s Making Him ‘A Little Nervous’ - Yahoo Finance",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPUTJUVThJZndjaFdBNS11b0xxZlVFNW43ZlFkZWZVTWUyWFhoMkNOWEl4NnB5Ulh5dWVPRzRQWXBQeHl2WkJ5d0lEcmNSc3hmbnlua1ZWbVlqUzEzaHh3ZFd4Y3FBNXI3YkNMeUZwN1JTMTNINWF0WnRlNDc1SjlVZUJzc1BUTkxGNTJNc05jdGZRbVVha0hHQXExdw?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 17:31:51 GMT"
+      "title": "Gold and silver can ‘rally quite quickly’ once the Fed turns, says BNP Paribas Fortis' Gijsels - Kitco",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNc01xVGVpMFlUR0VkeGVvWFQwcVJpSEE0eElwWXZzQ0J1Q3NWZ2xxTnB1eFhwNHE4OW1Ud1k2dDVsbGI0MGN0RUI0bGRKVFhteTBVTVhSQ1ZkZmloQlk2eGU2cnU2X3pzODVYVzd1RmpRNk5LTlhMOGgtOXY4R1lEb014Vm9vNU9GdkIyd05fZFhBUHMwV00tUjJEa0JtN2J2ekt4aG1nVmRnNHRGV3daTkRLU21qMlVh?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 21:27:48 GMT"
     },
     {
       "source": "Gold_BTC_Liquidity",
@@ -547,62 +550,42 @@
     },
     {
       "source": "Gold_BTC_Liquidity",
-      "title": "Bitcoin Pares Surge On Fed Decision, ETFs Rebound. GameStop Sells BTC Holdings. - Investor's Business Daily",
-      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNdDZKVHlvRldJNHFITElReGJDa1RDRUppM3Z6SHl0ZTVIQmlQc1N2b0lnbm1wS3I0Q2Q5UV9MS2RCWVRwM3BFS2VlYkZOUDJGZ2NVYmQwRzZBX0xLeU9pR0c0TG9HNTViQlRxRmd5UWxrY1VqTTlmazBWQmVjclhES082OUJweWh2M244UGpkMkx3SWlFajRuN2pXa3hPRXJ0OU1VeHNvQXQ2clRzNDlCWUQ0Q1pFa29kZFR3RGkyalVvbU83?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 20:18:00 GMT"
+      "title": "Gold Gains Ahead Of Fed Rate Decision — Strategist Says It’s Making Him ‘A Little Nervous’ - Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPUTJUVThJZndjaFdBNS11b0xxZlVFNW43ZlFkZWZVTWUyWFhoMkNOWEl4NnB5Ulh5dWVPRzRQWXBQeHl2WkJ5d0lEcmNSc3hmbnlua1ZWbVlqUzEzaHh3ZFd4Y3FBNXI3YkNMeUZwN1JTMTNINWF0WnRlNDc1SjlVZUJzc1BUTkxGNTJNc05jdGZRbVVha0hHQXExdw?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 17:31:51 GMT"
     },
     {
       "source": "Gold_BTC_Liquidity",
-      "title": "Gold prices hit with wave of selling as Fed raises rates signals two more hikes in 2027 - Kitco",
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQM25MNExRckVWNGdGVnBuRUNFM2R6Wmo4cmJFNXFJZndqVXVELWd0ZExjckNrRkMyc2p6THh1Y0U3MUlwZFM3bmV6WXdKNmdmLVRtd2MzV0dtQkpmcTZSc0dVV2pLemNUQlZwdGdXNmxXejF5dkc0c0k3dnR2TVpTUzJmSlFnZXp6WVVkTTdlLVQta0hhZlRGXzUwRTNfeVIzQXJXX3NGWC1SOGhTVy0yRlhoTmdQbWhOdXFv?oc=5",
-      "pubDate": "Wed, 09 Dec 2026 19:11:23 GMT"
+      "title": "Bitcoin Pares Surge On Fed Decision, ETFs Rebound. GameStop Sells BTC Holdings. - Investor's Business Daily",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNdDZKVHlvRldJNHFITElReGJDa1RDRUppM3Z6SHl0ZTVIQmlQc1N2b0lnbm1wS3I0Q2Q5UV9MS2RCWVRwM3BFS2VlYkZOUDJGZ2NVYmQwRzZBX0xLeU9pR0c0TG9HNTViQlRxRmd5UWxrY1VqTTlmazBWQmVjclhES082OUJweWh2M244UGpkMkx3SWlFajRuN2pXa3hPRXJ0OU1VeHNvQXQ2clRzNDlCWUQ0Q1pFa29kZFR3RGkyalVvbU83?oc=5",
+      "pubDate": "Wed, 09 Dec 2026 21:33:00 GMT"
     }
   ],
   "calendar": [
-    "距离美国季度企业缴税日(2026-12-15)仅剩 6 天，注意 TGA 阶段性抽水。"
+    "距离美国季度企业缴税日(2026-12-15)仅剩 5 天，注意 TGA 阶段性抽水。"
   ],
   "ai_sections": [
     {
       "id": 1,
-      "title": "一、【红绿灯总评级】",
-      "content": "🟡黄灯\n核心矛盾在于“短期财政泄洪与事件波动率回落”对冲了“底层零缓冲与央行鹰派加息”：12月以来TGA大幅回落超1710亿美元及FOMC会议落地后的VIX回落短期托举了风险资产，但ON RRP缓冲垫几近归零且银行准备金逼近警戒区，此时美联储主席沃什逆势加息并释放2027年继续加息信号，叠加大行资产负债表拥挤及6天后的企业缴税抽水，流动性已进入容错率极低的脆弱平衡。"
+      "title": "一、【突发红警与真伪定性】",
+      "content": "本次触发系统最高级别红警为：比特币 24 小时暴涨 +6.1%，现价突破五万美元整数关口至 $50180.46。\n定性结论：本次异动属于“宏观消息博弈叠加夜盘薄盘空头清算”，并非实质性的跨资产流动性宽松转向，更非宏观黑天鹅冲击。当前处于美东 19:15 非工作时段，底层 TGA 账户变动、商业银行准备金（最新已逼近 2.905T 警戒线）及美联储 SRF 常备回购工具管道均尚未开盘验证。在 ON RRP 流动性缓冲垫仅剩 0.281B 的极度脆弱格局下，夜盘清淡的盘口流动性放大了单边轧空幅度，真伪仍待常规盘资金面确认。"
     },
     {
       "id": 2,
-      "title": "二、【四维数据与跨资产速览】",
-      "content": "• 总量水池：TGA最新860.60B（较11/30高点1031.76B大降171.16B）；商业银行准备金2.905T（较前周降58.25B，逼近警戒区）；美联储总资产6.738T（周环比微增5.73B）；ON RRP仅剩0.281B（较前日0.481B再缩水，蓄水池近乎耗尽）。\n• 资金管道：SOFR 3.91% vs EFFR 3.89%（截至12/08，尚未计入今日加息，利差+2bps）；SRF用量仅0.009B（12/08为0.106B，暂无紧急拆借）；美债回购现拥堵迹象，12/02（10Y-20Y）回购申报高达75.78B（上限6B全额成交），12/08（20Y-30Y）申报15.97B但仅接受0.91B（成交率不足6%）。\n• 信用与利率：10Y美债5.01%（企稳5%上方，12/08数据）；2Y美债4.83%（单日+4bps，2s10s利差+18bps）；IG OAS 0.95%（维持紧致）；HY OAS 3.60%（虽较12/07微降3bps，但显著高于月初3.48%低点）。\n• 跨资产反馈：黄金期货3858.8（+1.62%，FOMC决议后盘中遭抛压大幅回吐）；比特币50263.19（+6.27%，冲高后同样回吐部分涨幅）；ES期货7275.0（+0.19%）、NQ期货26928.0（+0.80%）；标普500报7258.07（+0.01%）、纳指100报26852.44（+0.60%）；DXY 104.58（-0.16%）；VIX 20.73（-5.04%，脱离前两日21.8-23.3高位但仍在20上方）。"
+      "title": "二、【导火索排查与跨资产联动】",
+      "content": "直接导火索是刚结束的 12 月 FOMC 决议与明日 CPI 前的预期剧烈洗盘。美联储主席凯文·沃什（Kevin Warsh）顶住白宫降息施压宣布加息并暗示后续或继续加息，一度压制风险资产；但市场迅速捕捉发布会中的鸽派安抚措辞展开空头回补，叠加比特币 ETF 资金反弹对冲了企业清仓抛压，直接引爆 5 万美元关口的杠杆空头清算。\n跨资产联动呈现“短期风险偏好同步修复、但底层利率背离高悬”的特征：黄金期货涨 +1.26% 至 3844.8 美元，纳指期货 NQ 涨 +1.14% 至 27016.5，标普期货 ES 涨 +0.49% 至 7296.75，DXY 美元指数微跌 -0.15% 至 104.58，VIX 恐慌指数大降 -5.04% 至 20.73。目前其他资产未出现跟跌或避险踩踏，但存在显著基本面隐忧：10 年期美债收益率仍死守 5.01% 高位，华尔街投行资产负债表拥挤（国债回购需求高企），且市场正警示 AI 数据中心债务扩张放缓与信用恶化风险，本轮急涨的持续性存疑。"
     },
     {
       "id": 3,
-      "title": "三、【近 48 小时关键新闻提炼】",
-      "content": "1. 美联储12月FOMC加息并放鹰（12/09）：主席沃什顶住特朗普降息施压宣布加息，点阵图暗示2027年还有两次加息；货币紧缩重回主导，直接压制长久期资产估值与信用再融资空间。\n2. 华尔街资产负债表塞满与创纪录美债回购（12/09）：交易商在财政部流动性支持回购中抛出天量美债卖单（12/02申报757.8亿美元抢60亿额度），印证一级交易商国债承接能力饱和，底层做市流动性承压。\n3. AI数据中心发债潮与信用恶化警报（12/08-09）：APLD定价14.9亿美元债务致股价大跌，Apollo首席经济学家Slok警告AI基建放缓风险，Gundlach警示加息周期下信用恶化迹象显现；科技基建高收益债供给回归正推升信用溢价。\n4. 美国11月CPI将于周四（12/10）发布：在鹰派加息刚落地的敏感窗口，明日通胀读数将直接决定10Y美债是否突破前高5.08%。"
-    },
-    {
-      "id": 4,
-      "title": "四、【信号冲突检测（防单一视角与薄盘误判）】",
-      "content": "存在明显的“宏观总量/管道”与“跨资产价格快照”背离。一方面，TGA短期泄洪与12/08平稳的回购利差（+2bps）掩盖了ON RRP耗尽（0.281B）、准备金滑落至2.905T以及交易商天量抛售冷门美债的深层拥堵；另一方面，Yahoo行情快照显示BTC（+6.27%）、黄金（+1.62%）与NQ期货（+0.80%）表现强势，但新闻面明确指出黄金与比特币在今日19:00 GMT美联储宣布加息后均出现剧烈冲高回落与抛压。当前短期价格主要由“FOMC靴子落地后的波动率压缩（VIX -5%）+ TGA前期释放余温”主导，属于高波动博弈而非流动性全面反转，警惕单看涨跌幅造成的追高误判。"
-    },
-    {
-      "id": 5,
-      "title": "五、【未来 7 天日历雷区】",
-      "content": "• 12月10日（明日/周四）：美国11月CPI数据公布，同时为今日加息后货币市场利率（SOFR/EFFR）首日重定价窗口，谨防回购利率跳涨与美债收益率二次冲高。\n• 12月15日（6天后）：美国季度企业缴税日，届时TGA将结束回落并大幅吸纳现金；在ON RRP已无缓冲的背景下，缴税抽水将直接冲击2.905T的银行准备金底线。\n• 未来一周美债回购及AI基建公司债发行窗口：密切监控一级交易商的去库需求及HY市场对科技高收益债的消化能力。"
-    },
-    {
-      "id": 6,
-      "title": "六、【多空双视角推演】",
-      "content": "• 多头成立前提：明日11月CPI温和低于预期，弱化美联储2027年继续加息的定价；TGA在缴税日前维持850B附近低位缓冲；HY OAS稳守3.65%下方且VIX回落至18以下，允许风险资产借事件落地延续年末估值修复。\n• 反方杀跌风险（证伪条件）：11月CPI超预期黏性推动10Y美债有效突破5.10%；12/15缴税抽水与加息重定价形成共振，导致商业银行准备金跌破2.85T、SOFR-EFFR利差走阔至10-15bps以上且SRF用量跃升；AI数据中心发债供给潮推动HY OAS突破3.80%触发信用去杠杆。"
-    },
-    {
-      "id": 7,
-      "title": "七、【美股科技/AI、黄金与比特币交易映射】",
-      "content": "• 美股科技/AI（纳指100 / NQ期货）：未来3-5个交易日采取“借反弹降仓、规避高负债基建”的防守反击节奏。10Y美债企稳5%且AI数据中心依赖垃圾债融资的脆弱性已被机构预警，紧盯观察临界点：10Y美债5.10%与HY OAS 3.75%（若双双上破，坚决对冲或减持高估值AI算力与重资产基建股）。\n• 黄金：未来3-5个交易日以“区间防回撤、不追高”的防守节奏为主。美元虽小幅回落至104.58，但美联储实际加息与2027年鹰派指引正直接打压无息资产溢价，紧盯观察临界点：明日CPI后10Y美债5.00%关口与DXY 104.0支撑（若实际利率走强带动DXY重返105上方，防黄金回吐至3750-3800区间）。\n• 比特币：未来3-5个交易日采取“逢高分批止盈、严格控杠杆”的防守节奏。BTC虽借情绪冲上50000美元关口，但盘中已现加息回吐与机构持仓减持扰动，且在ON RRP归零后对准备金抽水极为敏感，紧盯观察临界点：48500美元支撑位及12/15缴税前后SOFR-EFFR利差+10bps警戒线（跌破支撑或回购趋紧时需防高弹性踩踏）。"
+      "title": "三、【即时风控与操作应对】",
+      "content": "1. 严禁夜盘市价止损或追高：未来 4 至 12 小时横跨亚盘与欧盘，流动性偏薄极易出现双向假插针扫损。无论是空头止损还是多头追涨，一律禁止市价成交，等待美东常规交易时段及周四 11 月 CPI 重磅数据落地后再行定夺。\n2. 防范流动性抽水反噬：距离 12 月 15 日美国季度企业缴税日仅剩 5 天，TGA（目前 860.6B）即将面临阶段性抽水，叠加准备金与 ON RRP 缓冲极低，一旦明日 CPI 偏热或华尔街融资管道现压力，夜盘涨幅极易快速回吐。\n3. 核心观察信号：紧盯比特币能否在常规盘前有效站稳 50000 美元整数关口上方；同时观察明晨美债 10 年期收益率（5.01%）能否向下跌破 5.00% 心理大关以验证利率压力缓解，若 DXY 反弹突破 104.8 或 NQ 期货跌破 26800 回吐夜盘涨幅，则判定本次暴涨为假突破诱多。"
     }
   ],
-  "report_text": "《每日全维宏观流动性总结报告》（2026-12-09 17:45 EST）\n\n一、【红绿灯总评级】\n🟡黄灯\n核心矛盾在于“短期财政泄洪与事件波动率回落”对冲了“底层零缓冲与央行鹰派加息”：12月以来TGA大幅回落超1710亿美元及FOMC会议落地后的VIX回落短期托举了风险资产，但ON RRP缓冲垫几近归零且银行准备金逼近警戒区，此时美联储主席沃什逆势加息并释放2027年继续加息信号，叠加大行资产负债表拥挤及6天后的企业缴税抽水，流动性已进入容错率极低的脆弱平衡。\n\n二、【四维数据与跨资产速览】\n• 总量水池：TGA最新860.60B（较11/30高点1031.76B大降171.16B）；商业银行准备金2.905T（较前周降58.25B，逼近警戒区）；美联储总资产6.738T（周环比微增5.73B）；ON RRP仅剩0.281B（较前日0.481B再缩水，蓄水池近乎耗尽）。\n• 资金管道：SOFR 3.91% vs EFFR 3.89%（截至12/08，尚未计入今日加息，利差+2bps）；SRF用量仅0.009B（12/08为0.106B，暂无紧急拆借）；美债回购现拥堵迹象，12/02（10Y-20Y）回购申报高达75.78B（上限6B全额成交），12/08（20Y-30Y）申报15.97B但仅接受0.91B（成交率不足6%）。\n• 信用与利率：10Y美债5.01%（企稳5%上方，12/08数据）；2Y美债4.83%（单日+4bps，2s10s利差+18bps）；IG OAS 0.95%（维持紧致）；HY OAS 3.60%（虽较12/07微降3bps，但显著高于月初3.48%低点）。\n• 跨资产反馈：黄金期货3858.8（+1.62%，FOMC决议后盘中遭抛压大幅回吐）；比特币50263.19（+6.27%，冲高后同样回吐部分涨幅）；ES期货7275.0（+0.19%）、NQ期货26928.0（+0.80%）；标普500报7258.07（+0.01%）、纳指100报26852.44（+0.60%）；DXY 104.58（-0.16%）；VIX 20.73（-5.04%，脱离前两日21.8-23.3高位但仍在20上方）。\n\n三、【近 48 小时关键新闻提炼】\n1. 美联储12月FOMC加息并放鹰（12/09）：主席沃什顶住特朗普降息施压宣布加息，点阵图暗示2027年还有两次加息；货币紧缩重回主导，直接压制长久期资产估值与信用再融资空间。\n2. 华尔街资产负债表塞满与创纪录美债回购（12/09）：交易商在财政部流动性支持回购中抛出天量美债卖单（12/02申报757.8亿美元抢60亿额度），印证一级交易商国债承接能力饱和，底层做市流动性承压。\n3. AI数据中心发债潮与信用恶化警报（12/08-09）：APLD定价14.9亿美元债务致股价大跌，Apollo首席经济学家Slok警告AI基建放缓风险，Gundlach警示加息周期下信用恶化迹象显现；科技基建高收益债供给回归正推升信用溢价。\n4. 美国11月CPI将于周四（12/10）发布：在鹰派加息刚落地的敏感窗口，明日通胀读数将直接决定10Y美债是否突破前高5.08%。\n\n四、【信号冲突检测（防单一视角与薄盘误判）】\n存在明显的“宏观总量/管道”与“跨资产价格快照”背离。一方面，TGA短期泄洪与12/08平稳的回购利差（+2bps）掩盖了ON RRP耗尽（0.281B）、准备金滑落至2.905T以及交易商天量抛售冷门美债的深层拥堵；另一方面，Yahoo行情快照显示BTC（+6.27%）、黄金（+1.62%）与NQ期货（+0.80%）表现强势，但新闻面明确指出黄金与比特币在今日19:00 GMT美联储宣布加息后均出现剧烈冲高回落与抛压。当前短期价格主要由“FOMC靴子落地后的波动率压缩（VIX -5%）+ TGA前期释放余温”主导，属于高波动博弈而非流动性全面反转，警惕单看涨跌幅造成的追高误判。\n\n五、【未来 7 天日历雷区】\n• 12月10日（明日/周四）：美国11月CPI数据公布，同时为今日加息后货币市场利率（SOFR/EFFR）首日重定价窗口，谨防回购利率跳涨与美债收益率二次冲高。\n• 12月15日（6天后）：美国季度企业缴税日，届时TGA将结束回落并大幅吸纳现金；在ON RRP已无缓冲的背景下，缴税抽水将直接冲击2.905T的银行准备金底线。\n• 未来一周美债回购及AI基建公司债发行窗口：密切监控一级交易商的去库需求及HY市场对科技高收益债的消化能力。\n\n六、【多空双视角推演】\n• 多头成立前提：明日11月CPI温和低于预期，弱化美联储2027年继续加息的定价；TGA在缴税日前维持850B附近低位缓冲；HY OAS稳守3.65%下方且VIX回落至18以下，允许风险资产借事件落地延续年末估值修复。\n• 反方杀跌风险（证伪条件）：11月CPI超预期黏性推动10Y美债有效突破5.10%；12/15缴税抽水与加息重定价形成共振，导致商业银行准备金跌破2.85T、SOFR-EFFR利差走阔至10-15bps以上且SRF用量跃升；AI数据中心发债供给潮推动HY OAS突破3.80%触发信用去杠杆。\n\n七、【美股科技/AI、黄金与比特币交易映射】\n• 美股科技/AI（纳指100 / NQ期货）：未来3-5个交易日采取“借反弹降仓、规避高负债基建”的防守反击节奏。10Y美债企稳5%且AI数据中心依赖垃圾债融资的脆弱性已被机构预警，紧盯观察临界点：10Y美债5.10%与HY OAS 3.75%（若双双上破，坚决对冲或减持高估值AI算力与重资产基建股）。\n• 黄金：未来3-5个交易日以“区间防回撤、不追高”的防守节奏为主。美元虽小幅回落至104.58，但美联储实际加息与2027年鹰派指引正直接打压无息资产溢价，紧盯观察临界点：明日CPI后10Y美债5.00%关口与DXY 104.0支撑（若实际利率走强带动DXY重返105上方，防黄金回吐至3750-3800区间）。\n• 比特币：未来3-5个交易日采取“逢高分批止盈、严格控杠杆”的防守节奏。BTC虽借情绪冲上50000美元关口，但盘中已现加息回吐与机构持仓减持扰动，且在ON RRP归零后对准备金抽水极为敏感，紧盯观察临界点：48500美元支撑位及12/15缴税前后SOFR-EFFR利差+10bps警戒线（跌破支撑或回购趋紧时需防高弹性踩踏）。",
+  "report_text": "24h 异动雷达急报（2026-12-09 19:15 EST / 2026-12-10 00:15 UTC）\n\n一、【突发红警与真伪定性】\n本次触发系统最高级别红警为：比特币 24 小时暴涨 +6.1%，现价突破五万美元整数关口至 $50180.46。\n定性结论：本次异动属于“宏观消息博弈叠加夜盘薄盘空头清算”，并非实质性的跨资产流动性宽松转向，更非宏观黑天鹅冲击。当前处于美东 19:15 非工作时段，底层 TGA 账户变动、商业银行准备金（最新已逼近 2.905T 警戒线）及美联储 SRF 常备回购工具管道均尚未开盘验证。在 ON RRP 流动性缓冲垫仅剩 0.281B 的极度脆弱格局下，夜盘清淡的盘口流动性放大了单边轧空幅度，真伪仍待常规盘资金面确认。\n\n二、【导火索排查与跨资产联动】\n直接导火索是刚结束的 12 月 FOMC 决议与明日 CPI 前的预期剧烈洗盘。美联储主席凯文·沃什（Kevin Warsh）顶住白宫降息施压宣布加息并暗示后续或继续加息，一度压制风险资产；但市场迅速捕捉发布会中的鸽派安抚措辞展开空头回补，叠加比特币 ETF 资金反弹对冲了企业清仓抛压，直接引爆 5 万美元关口的杠杆空头清算。\n跨资产联动呈现“短期风险偏好同步修复、但底层利率背离高悬”的特征：黄金期货涨 +1.26% 至 3844.8 美元，纳指期货 NQ 涨 +1.14% 至 27016.5，标普期货 ES 涨 +0.49% 至 7296.75，DXY 美元指数微跌 -0.15% 至 104.58，VIX 恐慌指数大降 -5.04% 至 20.73。目前其他资产未出现跟跌或避险踩踏，但存在显著基本面隐忧：10 年期美债收益率仍死守 5.01% 高位，华尔街投行资产负债表拥挤（国债回购需求高企），且市场正警示 AI 数据中心债务扩张放缓与信用恶化风险，本轮急涨的持续性存疑。\n\n三、【即时风控与操作应对】\n1. 严禁夜盘市价止损或追高：未来 4 至 12 小时横跨亚盘与欧盘，流动性偏薄极易出现双向假插针扫损。无论是空头止损还是多头追涨，一律禁止市价成交，等待美东常规交易时段及周四 11 月 CPI 重磅数据落地后再行定夺。\n2. 防范流动性抽水反噬：距离 12 月 15 日美国季度企业缴税日仅剩 5 天，TGA（目前 860.6B）即将面临阶段性抽水，叠加准备金与 ON RRP 缓冲极低，一旦明日 CPI 偏热或华尔街融资管道现压力，夜盘涨幅极易快速回吐。\n3. 核心观察信号：紧盯比特币能否在常规盘前有效站稳 50000 美元整数关口上方；同时观察明晨美债 10 年期收益率（5.01%）能否向下跌破 5.00% 心理大关以验证利率压力缓解，若 DXY 反弹突破 104.8 或 NQ 期货跌破 26800 回吐夜盘涨幅，则判定本次暴涨为假突破诱多。",
   "raw_snapshot": {
-    "generated_at_utc": "2026-12-09 22:45 UTC",
-    "us_eastern_time": "2026-12-09 17:45 EST",
-    "run_mode": "daily_brief",
+    "generated_at_utc": "2026-12-10 00:15 UTC",
+    "us_eastern_time": "2026-12-09 19:15 EST",
+    "run_mode": "radar_scan",
     "is_weekend": false,
     "1_liquidity_pool": {
       "tga_daily": [
@@ -1161,14 +1144,14 @@
     "4_market_check": {
       "yahoo_quotes": {
         "gold_futures": {
-          "last": 3858.8,
+          "last": 3844.8,
           "prev": 3797.1,
-          "chg_pct": 1.62
+          "chg_pct": 1.26
         },
         "btc_usd": {
-          "last": 50263.19,
+          "last": 50180.46,
           "prev": 47297.52,
-          "chg_pct": 6.27
+          "chg_pct": 6.1
         },
         "sp500": {
           "last": 7258.07,
@@ -1181,19 +1164,19 @@
           "chg_pct": 0.6
         },
         "es_futures": {
-          "last": 7275.0,
+          "last": 7296.75,
           "prev": 7261.5,
-          "chg_pct": 0.19
+          "chg_pct": 0.49
         },
         "nq_futures": {
-          "last": 26928.0,
+          "last": 27016.5,
           "prev": 26713.0,
-          "chg_pct": 0.8
+          "chg_pct": 1.14
         },
         "dxy": {
           "last": 104.58,
           "prev": 104.74,
-          "chg_pct": -0.16
+          "chg_pct": -0.15
         },
         "vix": {
           "last": 20.73,
@@ -1288,6 +1271,12 @@
         },
         {
           "source": "CNBC_Economy",
+          "title": "Peterson: Kevin Warsh isn't riding to Wall Street's rescue — or doing Trump any favors",
+          "link": "https://www.cnbc.com/2026/12/09/kevin-warsh-isnt-riding-to-wall-streets-rescue-or-doing-trump-any-favors.html",
+          "pubDate": "Wed, 09 Dec 2026 22:59:12 GMT"
+        },
+        {
+          "source": "CNBC_Economy",
           "title": "The closely watched CPI inflation report will be released Thursday. Here's what to expect",
           "link": "https://www.cnbc.com/2026/12/09/cpi-inflation-november-2026.html",
           "pubDate": "Wed, 09 Dec 2026 21:38:45 GMT"
@@ -1315,12 +1304,6 @@
           "title": "Jensen Huang spotlight hides bigger shift in U.S.-China tech race",
           "link": "https://www.cnbc.com/2026/12/09/us-china-tech-industrial-policy.html",
           "pubDate": "Wed, 09 Dec 2026 02:19:47 GMT"
-        },
-        {
-          "source": "CNBC_Economy",
-          "title": "Fed survey: After a December hike, inflation worries point to another one by spring",
-          "link": "https://www.cnbc.com/2026/12/08/fed-survey-rate-hikes-inflation.html",
-          "pubDate": "Tue, 08 Dec 2026 14:32:57 GMT"
         },
         {
           "source": "CNBC_Finance",
@@ -1354,15 +1337,15 @@
         },
         {
           "source": "Macro_Plumbing",
-          "title": "Federal Reserve rate hike talk and Treasury buyback concerns spark debate over gold and debt - WDAY Radio",
-          "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOSy1hcXNQRmJkT3p2VnF2aHFfNldqNENWOEpuZHEtaW5jcm1PR0xLRHdGVzBZUXpSem5tWWROZGdQQmhRMTA0dFlFY0I2TjgxQVNESXBndXN2TTREMlRIVzlJYXQxWUFhZm40VC0wdEU2eEdaZ0d3WjFrMVJ4MVhza1l4NEp1SnN2eHR0aHlRUl9NcW5hT25EajdCbl9idkRuQmhCbWRhNWFvdldPZjFOSkxQc2ZRN0Y1eTEzdWo3TjBRbXpxUmV1RW8tOFRDdzlqVEMyZkRfVUc?oc=5",
-          "pubDate": "Wed, 09 Dec 2026 17:38:06 GMT"
-        },
-        {
-          "source": "Macro_Plumbing",
           "title": "How The Fed's Rate Decisions Move Mortgage Rates - Bankrate",
           "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE91SnpCc3JDQ2J1ek5kNlZqSDNyYWczbWY0ZVJoX2hyNFZDcHREbEZwNjM5REVfdzRoa3pYNXJ1cEhFQjN3d19HRVBzQjgydTR6NzA2YU43WGJSdGgtbFZnb3JEUzRSeG9mXzZybmt0QzcxZW9sVHpwZkJR?oc=5",
           "pubDate": "Wed, 09 Dec 2026 20:01:45 GMT"
+        },
+        {
+          "source": "Macro_Plumbing",
+          "title": "Federal Reserve rate hike talk and Treasury buyback concerns spark debate over gold and debt - The Flag - AM 1100 and FM 92.3 WZFG",
+          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPaWpidTZlM05KS3p4bjVwek0zb1I3Z1dNR3VwM01qMThqMTRqSWRDbjYwMHJzWW0takVLcGE2Qnl1eERPNG5WX0w4U25XbzJBckdEclJwb3ZaVE1hVk8yTktFME5tNE1wN1VhbXRlSDFTMWtsWUJodG01elZ6Nnc4a29MZWJ5M19WOWhFaFdCSmEyMi1ZaEJObi15ZjduMmtmS2lKMW50bjZtZy1wLUtJdkNhbHZUVEx2VEhUX192YWhPb25jNnZV?oc=5",
+          "pubDate": "Wed, 09 Dec 2026 17:39:38 GMT"
         },
         {
           "source": "Macro_Plumbing",
@@ -1372,15 +1355,15 @@
         },
         {
           "source": "Macro_Plumbing",
-          "title": "Spyro: A Realm Beyond Release Window and Physical Release Leaked Before TGA Appearance - TechPowerUp",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxON081VEl1UUFqVkhHY25aOERrUmdxOHJLc1RXT0h2RnZMOF9kdlBSclRwUTNwdjhxZzcyOG12Nk9oM1phRU9ueEdWcVNrSEN4Xy1LNDBMQzJ5SVA5Zmo1U0hCT05PRTdIcnNlQndHalBsTWJsbmpMSEtUd2YwMy1WQUJxcnlVSDFPbFQ0MU5HOW92aVYyNEZuR1prbElJZXVXRElsUVJnQlBlSE5xS203MlZkZXVrSzRYeW90YtIBwgFBVV95cUxOX0dTUkhkRW5WQWVkNzFYYjg5NXBjc1ZrLU1jd1NyRmJoTUU4NU5lSjFwVVJLcEhoME41bGd0ZkF6dU5tVzJ2VGtNbkNBOGEtMjd3NWFFVWQyNUlNeFJaRXpma3FTenNUa3lMTHA1a2tHdHVua0dvbS1WR0txdm5lXy1fR2V2d1B3dWoyWklrVWNkUFhFUXR1bFluRmVKWVlZdmMzWENwUWNYNER3Y1JEQnBJMVNrUGtBNGNNOHpvWHItdw?oc=5",
-          "pubDate": "Wed, 09 Dec 2026 18:20:40 GMT"
-        },
-        {
-          "source": "Macro_Plumbing",
           "title": "All Day of the Devs TGA 2026 Game Announcements - Siliconera",
           "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZ1lna2Fzb2g1WVlnLUZkRzBiY01oSkZiQWs4NHNoUFUydVRodnprby1XOVg3NTk1NkNyZUdzWG1hM3ktVmczSGFvQXE0a0prMHZkQWtPSzRfbUN4ZWVSQmhja0N2TEJud0FVXy1xRGd0SnVkYnJtSC00ajV2X2hxUw?oc=5",
           "pubDate": "Wed, 09 Dec 2026 19:01:00 GMT"
+        },
+        {
+          "source": "Macro_Plumbing",
+          "title": "Spyro: A Realm Beyond Release Window and Physical Release Leaked Before TGA Appearance - TechPowerUp",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxON081VEl1UUFqVkhHY25aOERrUmdxOHJLc1RXT0h2RnZMOF9kdlBSclRwUTNwdjhxZzcyOG12Nk9oM1phRU9ueEdWcVNrSEN4Xy1LNDBMQzJ5SVA5Zmo1U0hCT05PRTdIcnNlQndHalBsTWJsbmpMSEtUd2YwMy1WQUJxcnlVSDFPbFQ0MU5HOW92aVYyNEZuR1prbElJZXVXRElsUVJnQlBlSE5xS203MlZkZXVrSzRYeW90YtIBwgFBVV95cUxOX0dTUkhkRW5WQWVkNzFYYjg5NXBjc1ZrLU1jd1NyRmJoTUU4NU5lSjFwVVJLcEhoME41bGd0ZkF6dU5tVzJ2VGtNbkNBOGEtMjd3NWFFVWQyNUlNeFJaRXpma3FTenNUa3lMTHA1a2tHdHVua0dvbS1WR0txdm5lXy1fR2V2d1B3dWoyWklrVWNkUFhFUXR1bFluRmVKWVlZdmMzWENwUWNYNER3Y1JEQnBJMVNrUGtBNGNNOHpvWHItdw?oc=5",
+          "pubDate": "Wed, 09 Dec 2026 18:20:40 GMT"
         },
         {
           "source": "Macro_Plumbing",
@@ -1396,9 +1379,9 @@
         },
         {
           "source": "AI_Credit_Banks",
-          "title": "Apollo: The Fed is fighting the wrong battle - TradingView",
-          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQTWd0ckdZWGNGeG15czZ2SUI2WkFvaVJ2VlFqT1ZHUkJnOFRLbFpRM1pmVVIyZXl1REdicWxTWjJSa2g0emxSSVp3Y09SRW1ydVdoODVfN1ZFSG9vRjNZcU83b3B6bUJ2bzRDeUNxbWJ4N1RWVl9jS1V1QVlPOHpGUHpMZEpTNzN4Y1lkcHVESXZRbnJ0aUZQT0FoUVBHWFZfazMwUXp6S2Qwdw?oc=5",
-          "pubDate": "Wed, 09 Dec 2026 14:21:55 GMT"
+          "title": "APLD Stock Drops Overnight: Applied Digital Prices $1.49B In Debt To Build Louisiana AI Data Center - TradingView",
+          "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPRXpBU2hqZmtPNjZudmdYU2tEQUFTbk1kaEVpdmktc0hVS2ZvX1lWLXRaaWJTS09mSTVXQWRVVUhUVVN3UjlFMktoS1JDcUtmdW9pQUszOXFlUXVCamdRWGdkcUNERENIa2o2dUtTZ3VCR2NWMG9VNk44dmVxZVE2bG5JMXFORnA5LTVlSDNWeHpYdXdkM015Y0FxVzdEeGFjcWZoYXlnNV9KVzZINXQ0NURVbDREUWxBbUFHbElHYmhNdVNVWXhRRFFKU3lBenhyTEZaNkFDVlZLdmVvZXdrMWVXbDRsMTlCRjIzMFJFdw?oc=5",
+          "pubDate": "Wed, 09 Dec 2026 08:33:41 GMT"
         },
         {
           "source": "AI_Credit_Banks",
@@ -1408,27 +1391,27 @@
         },
         {
           "source": "AI_Credit_Banks",
-          "title": "Bond investors brace for Fed hike, but some wonder if it’s warranted - Virginia Business",
-          "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNSi1wUjZab3NOYk81MDA1LU1lR0pSeHVSLVp4U2NlVm5zNHdkb1BwTzFTNk5oV1NWNFVrVlFPS0dRamZRSUh4bGM3dDB5cjdKd1JOSmJ0Yno5VHk1c3NTMnVhVEZOZm9vRDJCREtFRVZyQkJfNTBBcnpTSnNPTDNfaVh2TU9UV2JXemc?oc=5",
-          "pubDate": "Mon, 07 Dec 2026 23:36:08 GMT"
-        },
-        {
-          "source": "AI_Credit_Banks",
           "title": "Data-center Developers Return to Junk-bond Market After Two-month Drought - Briefs Finance",
           "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVkp1VUtVeDlPYldDaU05a2lic2k0WTRkMURmOF9FalQxWmdhdUs5cUlia0tVQzFJakREdFJMd3dqN3kxZkFITW1pSGdWUG9PdnlLN0pYZlB5bFQ2RzczRHRDQXZzMnU3Q3N3N0ZLR3ZDM2RsTXJKa0FWaVZ3ZlZ1MmtVUk9ZWFFwWC0zbDVCQzc?oc=5",
           "pubDate": "Tue, 08 Dec 2026 15:20:00 GMT"
         },
         {
           "source": "AI_Credit_Banks",
-          "title": "APLD Stock Drops Overnight: Applied Digital Prices $1.49B In Debt To Build Louisiana AI Data Center - TradingView",
-          "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPRXpBU2hqZmtPNjZudmdYU2tEQUFTbk1kaEVpdmktc0hVS2ZvX1lWLXRaaWJTS09mSTVXQWRVVUhUVVN3UjlFMktoS1JDcUtmdW9pQUszOXFlUXVCamdRWGdkcUNERENIa2o2dUtTZ3VCR2NWMG9VNk44dmVxZVE2bG5JMXFORnA5LTVlSDNWeHpYdXdkM015Y0FxVzdEeGFjcWZoYXlnNV9KVzZINXQ0NURVbDREUWxBbUFHbElHYmhNdVNVWXhRRFFKU3lBenhyTEZaNkFDVlZLdmVvZXdrMWVXbDRsMTlCRjIzMFJFdw?oc=5",
-          "pubDate": "Wed, 09 Dec 2026 08:33:41 GMT"
+          "title": "Watch Apollo Says Power a Bottleneck for Data Center Projects - Bloomberg",
+          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNTWcwekJNRm92cEZyRXJ0eUhISUktZ1VaeUEwT1FsYmlpZk8wMXZXRzVyZVlnazlwdUNSb2dfemZoZUNOaTJBeXpvMy01UUlpSHd6ODRFUkpXb2E4T0dOWHZ4c2ZPdGk5NzBqcGt2WTJ0YzNoWk5hX1l2cUY4QVVNWFNuRlpvWDY3WFRzblV4SlFDTmJMYTR4eHBvV0tyZ0lidXBhTTJrcFM1YkNVcXZhNGVBZTVXTnY5ZEZtYmVQOUZ4UmtVLXFxNThn?oc=5",
+          "pubDate": "Wed, 09 Dec 2026 08:02:08 GMT"
+        },
+        {
+          "source": "AI_Credit_Banks",
+          "title": "US Bond Yields Return Above 5%: Stocks, Bitcoin & Gold Await Fed Decision - Coinpaper",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOTGpvVWxxcXo2ZVRyQWV1SHI4d1FWYlVHZWRlRFE5a2pOUE1ybVkzTi1BbXFiNGJ3V0dpVjkxS08zYkg0YXczekF1SExRaUQ1d3hZRW5NS2lvX2RQaDRFQ2RrcXlFUVR2blNqRThrMVU5bEFPQl95M3FYNTdfaU45QXlNTmxOOEM4VUN5M2xKc2xlX1ZfWmpZQTlpUlo4V200QWc?oc=5",
+          "pubDate": "Tue, 08 Dec 2026 16:42:58 GMT"
         },
         {
           "source": "Gold_BTC_Liquidity",
-          "title": "Gold turns negative as Fed hikes rates, signals more increases in 2027 - Reuters",
+          "title": "Gold hits three-week high as Fed Chairman Warsh's dovish remarks weigh on yields - Reuters",
           "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdDZnZV9vOHJ6R3l6NXlzZXIwU0dXd2xxRlJWb3MtUDcxWXp6Z1RXck9mUS1kZmJFbXlxcTQ1WDBCR2g4MWVLTEhLajd6aTlOLWd2dk5kZnd6dVdtZ0pDNkhpNk1IcE9pN1NHZ3JzdXJIZFotTnU2Sjk4c0NweTBRa1RkQzFiLXZrbkRoWkowSGs?oc=5",
-          "pubDate": "Wed, 09 Dec 2026 19:46:48 GMT"
+          "pubDate": "Wed, 09 Dec 2026 21:29:47 GMT"
         },
         {
           "source": "Gold_BTC_Liquidity",
@@ -1438,9 +1421,9 @@
         },
         {
           "source": "Gold_BTC_Liquidity",
-          "title": "Gold Gains Ahead Of Fed Rate Decision — Strategist Says It’s Making Him ‘A Little Nervous’ - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPUTJUVThJZndjaFdBNS11b0xxZlVFNW43ZlFkZWZVTWUyWFhoMkNOWEl4NnB5Ulh5dWVPRzRQWXBQeHl2WkJ5d0lEcmNSc3hmbnlua1ZWbVlqUzEzaHh3ZFd4Y3FBNXI3YkNMeUZwN1JTMTNINWF0WnRlNDc1SjlVZUJzc1BUTkxGNTJNc05jdGZRbVVha0hHQXExdw?oc=5",
-          "pubDate": "Wed, 09 Dec 2026 17:31:51 GMT"
+          "title": "Gold and silver can ‘rally quite quickly’ once the Fed turns, says BNP Paribas Fortis' Gijsels - Kitco",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNc01xVGVpMFlUR0VkeGVvWFQwcVJpSEE0eElwWXZzQ0J1Q3NWZ2xxTnB1eFhwNHE4OW1Ud1k2dDVsbGI0MGN0RUI0bGRKVFhteTBVTVhSQ1ZkZmloQlk2eGU2cnU2X3pzODVYVzd1RmpRNk5LTlhMOGgtOXY4R1lEb014Vm9vNU9GdkIyd05fZFhBUHMwV00tUjJEa0JtN2J2ekt4aG1nVmRnNHRGV3daTkRLU21qMlVh?oc=5",
+          "pubDate": "Wed, 09 Dec 2026 21:27:48 GMT"
         },
         {
           "source": "Gold_BTC_Liquidity",
@@ -1450,31 +1433,34 @@
         },
         {
           "source": "Gold_BTC_Liquidity",
-          "title": "Bitcoin Pares Surge On Fed Decision, ETFs Rebound. GameStop Sells BTC Holdings. - Investor's Business Daily",
-          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNdDZKVHlvRldJNHFITElReGJDa1RDRUppM3Z6SHl0ZTVIQmlQc1N2b0lnbm1wS3I0Q2Q5UV9MS2RCWVRwM3BFS2VlYkZOUDJGZ2NVYmQwRzZBX0xLeU9pR0c0TG9HNTViQlRxRmd5UWxrY1VqTTlmazBWQmVjclhES082OUJweWh2M244UGpkMkx3SWlFajRuN2pXa3hPRXJ0OU1VeHNvQXQ2clRzNDlCWUQ0Q1pFa29kZFR3RGkyalVvbU83?oc=5",
-          "pubDate": "Wed, 09 Dec 2026 20:18:00 GMT"
+          "title": "Gold Gains Ahead Of Fed Rate Decision — Strategist Says It’s Making Him ‘A Little Nervous’ - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPUTJUVThJZndjaFdBNS11b0xxZlVFNW43ZlFkZWZVTWUyWFhoMkNOWEl4NnB5Ulh5dWVPRzRQWXBQeHl2WkJ5d0lEcmNSc3hmbnlua1ZWbVlqUzEzaHh3ZFd4Y3FBNXI3YkNMeUZwN1JTMTNINWF0WnRlNDc1SjlVZUJzc1BUTkxGNTJNc05jdGZRbVVha0hHQXExdw?oc=5",
+          "pubDate": "Wed, 09 Dec 2026 17:31:51 GMT"
         },
         {
           "source": "Gold_BTC_Liquidity",
-          "title": "Gold prices hit with wave of selling as Fed raises rates signals two more hikes in 2027 - Kitco",
-          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQM25MNExRckVWNGdGVnBuRUNFM2R6Wmo4cmJFNXFJZndqVXVELWd0ZExjckNrRkMyc2p6THh1Y0U3MUlwZFM3bmV6WXdKNmdmLVRtd2MzV0dtQkpmcTZSc0dVV2pLemNUQlZwdGdXNmxXejF5dkc0c0k3dnR2TVpTUzJmSlFnZXp6WVVkTTdlLVQta0hhZlRGXzUwRTNfeVIzQXJXX3NGWC1SOGhTVy0yRlhoTmdQbWhOdXFv?oc=5",
-          "pubDate": "Wed, 09 Dec 2026 19:11:23 GMT"
+          "title": "Bitcoin Pares Surge On Fed Decision, ETFs Rebound. GameStop Sells BTC Holdings. - Investor's Business Daily",
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNdDZKVHlvRldJNHFITElReGJDa1RDRUppM3Z6SHl0ZTVIQmlQc1N2b0lnbm1wS3I0Q2Q5UV9MS2RCWVRwM3BFS2VlYkZOUDJGZ2NVYmQwRzZBX0xLeU9pR0c0TG9HNTViQlRxRmd5UWxrY1VqTTlmazBWQmVjclhES082OUJweWh2M244UGpkMkx3SWlFajRuN2pXa3hPRXJ0OU1VeHNvQXQ2clRzNDlCWUQ0Q1pFa29kZFR3RGkyalVvbU83?oc=5",
+          "pubDate": "Wed, 09 Dec 2026 21:33:00 GMT"
         }
       ],
       "calendar_reminders": [
-        "距离美国季度企业缴税日(2026-12-15)仅剩 6 天，注意 TGA 阶段性抽水。"
+        "距离美国季度企业缴税日(2026-12-15)仅剩 5 天，注意 TGA 阶段性抽水。"
       ]
     },
     "0_hard_rule_alerts": {
-      "system_alert_level": "YELLOW",
-      "red_alerts": [],
+      "system_alert_level": "RED",
+      "red_alerts": [
+        "比特币暴涨触发雷达：24h 大涨 +6.1%（现价 $50180.46）"
+      ],
       "yellow_alerts": [
         "商业银行准备金逼近警戒区（最新 2.905T）",
         "ON RRP 流动性缓冲垫近乎耗尽（仅剩 0.281B）",
-        "比特币强势异动：单日大涨 +6.27%（现价 $50263.19）",
-        "黄金剧烈波动：单日变化 +1.62%（现价 3858.8）"
+        "比特币强势异动：单日大涨 +6.1%（现价 $50180.46）"
       ],
-      "radar_triggers": []
+      "radar_triggers": [
+        "比特币暴涨触发雷达：24h 大涨 +6.1%（现价 $50180.46）"
+      ]
     }
   }
 }
