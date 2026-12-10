@@ -1,0 +1,168 @@
+{
+  "generated_at_utc": "2026-12-10 02:46 UTC",
+  "generated_at_bjt": "2026-12-10 10:46 北京时间",
+  "us_eastern_time": "2026-12-09 21:46 EST",
+  "etf": {
+    "source": "SoSoValue官方API",
+    "latest_date": "2026-12-08",
+    "is_complete": false,
+    "reported_count": 0,
+    "total_tracked": 11,
+    "missing_issuers": [
+      "IBIT",
+      "FBTC",
+      "BITB",
+      "ARKB",
+      "BTCO",
+      "EZBC",
+      "BRRR",
+      "HODL",
+      "BTCW",
+      "GBTC",
+      "BTC"
+    ],
+    "latest_summary": {
+      "date": "2026-12-08",
+      "total_net_flow_m": 418.13,
+      "total_value_traded_b": 3.79,
+      "total_net_assets_b": 55.86,
+      "cum_net_inflow_b": 50.03
+    },
+    "issuers": {},
+    "recent_history": [
+      {
+        "date": "2026-12-08",
+        "total_net_flow_m": 418.13,
+        "total_value_traded_b": 3.79,
+        "total_net_assets_b": 55.86,
+        "cum_net_inflow_b": 50.03
+      },
+      {
+        "date": "2026-12-07",
+        "total_net_flow_m": 213.88,
+        "total_value_traded_b": 5.38,
+        "total_net_assets_b": 55.45,
+        "cum_net_inflow_b": 49.61
+      },
+      {
+        "date": "2026-12-04",
+        "total_net_flow_m": -535.6,
+        "total_value_traded_b": 6.17,
+        "total_net_assets_b": 56.04,
+        "cum_net_inflow_b": 49.4
+      },
+      {
+        "date": "2026-12-03",
+        "total_net_flow_m": -715.61,
+        "total_value_traded_b": 10.85,
+        "total_net_assets_b": 61.18,
+        "cum_net_inflow_b": 49.94
+      },
+      {
+        "date": "2026-12-02",
+        "total_net_flow_m": 190.24,
+        "total_value_traded_b": 1.3,
+        "total_net_assets_b": 70.68,
+        "cum_net_inflow_b": 50.65
+      },
+      {
+        "date": "2026-12-01",
+        "total_net_flow_m": -314.4,
+        "total_value_traded_b": 2.29,
+        "total_net_assets_b": 71.46,
+        "cum_net_inflow_b": 50.46
+      },
+      {
+        "date": "2026-11-30",
+        "total_net_flow_m": -423.45,
+        "total_value_traded_b": 2.99,
+        "total_net_assets_b": 68.95,
+        "cum_net_inflow_b": 50.78
+      },
+      {
+        "date": "2026-11-27",
+        "total_net_flow_m": -389.03,
+        "total_value_traded_b": 2.04,
+        "total_net_assets_b": 71.34,
+        "cum_net_inflow_b": 51.2
+      },
+      {
+        "date": "2026-11-25",
+        "total_net_flow_m": -453.12,
+        "total_value_traded_b": 3.09,
+        "total_net_assets_b": 72.03,
+        "cum_net_inflow_b": 51.59
+      },
+      {
+        "date": "2026-11-24",
+        "total_net_flow_m": -231.56,
+        "total_value_traded_b": 2.5,
+        "total_net_assets_b": 72.01,
+        "cum_net_inflow_b": 52.04
+      }
+    ],
+    "freshness_tag": "T+1",
+    "trend": {
+      "latest_net_flow_m": 418.13,
+      "sum_5d_m": -428.96,
+      "sum_10d_m": -2240.52,
+      "streak_direction": "净流入",
+      "streak_days": 2
+    }
+  },
+  "coinbase_premium": {
+    "freshness_tag": "实时 T+0 (2026-12-10 10:46 BJT)",
+    "coinbase_btc_usd": 48895.31,
+    "offshore_venue": "Binance(data-api.binance.vision)",
+    "offshore_btc_usdt": 48920.77,
+    "usdt_usd_rate": 0.99962,
+    "raw_premium_usd": -25.46,
+    "raw_premium_pct": -0.052,
+    "usd_adjusted_premium_usd": -6.87,
+    "usd_adjusted_premium_pct": -0.014,
+    "stats_24h": {
+      "hours_count": 24,
+      "avg_24h_pct": -0.0298,
+      "max_24h_pct": 0.0823,
+      "min_24h_pct": -0.0972,
+      "positive_hours": 4,
+      "recent_6h_avg_pct": 0.0068,
+      "earlier_avg_pct": -0.042,
+      "momentum_6h": "显著走强"
+    },
+    "series_24h_recent6": [
+      {
+        "time_bjt": "12-10 05:00",
+        "premium_pct": -0.0292,
+        "gap_usd": -14.62
+      },
+      {
+        "time_bjt": "12-10 06:00",
+        "premium_pct": 0.0041,
+        "gap_usd": 2.09
+      },
+      {
+        "time_bjt": "12-10 07:00",
+        "premium_pct": 0.0118,
+        "gap_usd": 5.94
+      },
+      {
+        "time_bjt": "12-10 08:00",
+        "premium_pct": -0.0123,
+        "gap_usd": -6.14
+      },
+      {
+        "time_bjt": "12-10 09:00",
+        "premium_pct": -0.0158,
+        "gap_usd": -7.73
+      },
+      {
+        "time_bjt": "12-10 10:00",
+        "premium_pct": 0.0823,
+        "gap_usd": 40.28
+      }
+    ]
+  },
+  "model": "gemini-4-hydrogen(fallback)",
+  "report_text": "一、【资金面总评级（主力模型持续拥堵保底版）】\n🟡多空分歧（已锁定 gemini-4-hydrogen 不降级，连续等待重试 5 次仍拥堵，原始错误：HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeo）\n\n二、【美国现货 BTC ETF 资金流拆解（2026-12-08, T+1）】\n• 数据源：SoSoValue官方API（已披露 0/11 只）\n• 单日总净流：+418.13M ｜ 连续 2 日净流入\n• 近 5 日累计：-428.96M ｜ 近 10 日累计：-2240.52M\n• 头部发行商：明细暂缺\n\n三、【Coinbase 溢价实时透视（实时 T+0 (2026-12-10 10:46 BJT)）】\n• Coinbase BTC/USD：$48895.31 ｜ Binance(data-api.binance.vision)：$48920.77\n• 原始溢价：-25.46 USD（-0.0520%）\n• USDT/USD 汇率：0.99962 ｜ 真实美元净溢价：-6.87 USD（-0.0140%）\n• 近 24h 结构：均值 -0.0298% ｜ 区间 [-0.0972%, +0.0823%] ｜ 正溢价 4/24 小时 ｜ 近 6h 动量：显著走强"
+}
