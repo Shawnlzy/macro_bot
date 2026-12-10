@@ -1,5 +1,6 @@
 import os
 import re
+import html
 import json
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -26,11 +27,25 @@ FORCE_PUSH = os.getenv("FORCE_PUSH", "false").lower() == "true"
 STATE_PATH = "btc_etf_state.json"
 LATEST_SNAPSHOT_PATH = "latest_btc_etf.json"
 
-US_BTC_ETF_TICKERS = [
-    "IBIT", "FBTC", "BITB", "ARKB", "BTCO",
-    "EZBC", "BRRR", "HODL", "BTCW", "GBTC", "BTC",
-]
+# 全美 12 只现货比特币 ETF 及发行商中文简称
+ISSUER_CN_MAP = {
+    "IBIT": "贝莱德",
+    "FBTC": "富达",
+    "GBTC": "灰度",
+    "BTC": "灰度迷你信托",
+    "BITB": "Bitwise",
+    "ARKB": "ARK",
+    "MSBT": "摩根士丹利",
+    "BTCO": "景顺",
+    "EZBC": "富兰克林",
+    "BRRR": "Valkyrie",
+    "HODL": "VanEck",
+    "BTCW": "智慧树",
+}
+US_BTC_ETF_TICKERS = list(ISSUER_CN_MAP.keys())
 CORE_ISSUERS = ("IBIT", "FBTC", "GBTC")
+
+WEEKDAY_CN = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
@@ -49,8 +64,47 @@ def to_beijing(dt_obj: datetime) -> datetime:
     return dt_obj.astimezone(timezone(timedelta(hours=8)))
 
 
+def format_et_date_cn(date_str: str) -> str:
+    """将 2026-12-08 格式化为 12月8日（周二）"""
+    try:
+        d = datetime.strptime(date_str[:10], "%Y-%m-%d").date()
+        return f"{d.month}月{d.day}日（{WEEKDAY_CN[d.weekday()]}）"
+    except Exception:
+        return date_str
+
+
+def format_usd_cn(amount_m: float, signed: bool = True) -> str:
+    """将百万美元转为机构研报口径：+$2.9819 亿 / -$1,097 万 / $0"""
+    if amount_m is None:
+        return "暂缺"
+    if abs(amount_m) < 0.005:
+        return "$0"
+    sign = ("+" if amount_m > 0 else "-") if signed else ("-" if amount_m < 0 else "")
+    abs_m = abs(amount_m)
+    if abs_m >= 100.0:
+        yi = abs_m / 100.0
+        txt = f"{yi:.4f}".rstrip("0").rstrip(".")
+        if "." in txt and len(txt.split(".")[1]) < 2:
+            txt = f"{yi:.2f}"
+        return f"{sign}${txt} 亿"
+    wan = abs_m * 100.0
+    if wan >= 1000:
+        return f"{sign}${wan:,.0f} 万"
+    if wan >= 100:
+        return f"{sign}${wan:,.0f} 万"
+    return f"{sign}${wan:.1f} 万"
+
+
+def format_billions_cn(amount_b: float, signed: bool = False) -> str:
+    """将十亿美元转为亿口径：50.033B -> $500.33 亿"""
+    if amount_b is None:
+        return "暂缺"
+    yi = amount_b * 10.0
+    sign = ("+" if yi > 0 else "-") if signed else ("-" if yi < 0 else "")
+    return f"{sign}${abs(yi):.2f} 亿"
+
+
 def calc_trading_day_lag(date_str: str, us_now: datetime) -> int:
-    """计算 ETF 交易日距离当前美东基准交易日相差几个交易日（T+N）"""
     if not date_str:
         return -1
     ref_date = us_now.date()
@@ -72,7 +126,6 @@ def calc_trading_day_lag(date_str: str, us_now: datetime) -> int:
 
 
 def normalize_date_str(val) -> str:
-    """兼容 YYYY-MM-DD、'10 Dec 2026'、秒/毫秒时间戳，统一输出 YYYY-MM-DD"""
     if val is None or val == "":
         return ""
     if isinstance(val, (int, float)):
@@ -144,7 +197,7 @@ def save_state(etf_date: str, source: str, total_flow_m: float):
     print(f"[INFO] 已更新去重状态 {STATE_PATH}（last_pushed_etf_date={etf_date}）", flush=True)
 
 
-# ================= 2. 比特币现货 ETF 双源融合抓取（SoSoValue + Farside 补齐） =================
+# ================= 2. 现货 ETF 双源融合抓取（SoSoValue + Farside + 跨品种 ETF） =================
 def _unwrap_soso_data(resp_json: dict):
     if not isinstance(resp_json, dict):
         return None
@@ -173,17 +226,17 @@ def _parse_soso_issuer_row(ticker: str, row: dict):
 
     return {
         "ticker": ticker,
+        "issuer_cn": ISSUER_CN_MAP.get(ticker, ticker),
         "date": dt,
-        "net_flow_m": round(raw_inflow / 1e6, 2) if abs(raw_inflow) > 1e4 else round(raw_inflow, 2),
-        "cum_inflow_m": round(raw_cum / 1e6, 2) if raw_cum is not None else None,
-        "net_assets_b": round(raw_assets / 1e9, 2) if raw_assets is not None else None,
+        "net_flow_m": round(raw_inflow / 1e6, 4) if abs(raw_inflow) > 1e4 else round(raw_inflow, 4),
+        "cum_inflow_b": round(raw_cum / 1e9, 4) if raw_cum is not None else None,
+        "net_assets_b": round(raw_assets / 1e9, 4) if raw_assets is not None else None,
         "value_traded_m": round(raw_traded / 1e6, 2) if raw_traded is not None else None,
         "prem_dsc_pct": round(raw_prem * 100, 3) if raw_prem is not None else None,
     }
 
 
 def _fetch_soso_single_issuer(ticker: str, target_date: str, headers: dict, verbose: bool = False):
-    """按 target_date 精确拉取单只 ETF 明细（优先 history，再试 market-snapshot）"""
     endpoints = [
         (f"https://openapi.sosovalue.com/openapi/v1/etfs/{ticker}/history", {"limit": 5}),
         (f"https://openapi.sosovalue.com/openapi/v1/etfs/{ticker}/market-snapshot", None),
@@ -201,8 +254,12 @@ def _fetch_soso_single_issuer(ticker: str, target_date: str, headers: dict, verb
             if not parsed_rows:
                 last_diag = f"{url.split('/')[-1]} 返回无有效字段"
                 continue
-            for item in parsed_rows:
+            parsed_rows.sort(key=lambda x: x["date"], reverse=True)
+            for idx, item in enumerate(parsed_rows):
                 if item["date"] == target_date:
+                    if idx + 1 < len(parsed_rows) and parsed_rows[idx + 1].get("net_flow_m") is not None:
+                        item["prev_day_flow_m"] = parsed_rows[idx + 1]["net_flow_m"]
+                        item["sum_2d_m"] = round(item["net_flow_m"] + item["prev_day_flow_m"], 4)
                     return ticker, item, ""
             last_diag = f"{url.split('/')[-1]} 最新日期为 {parsed_rows[0]['date']}（与汇总 {target_date} 不一致）"
         except Exception as exc:
@@ -214,10 +271,10 @@ def _fetch_soso_single_issuer(ticker: str, target_date: str, headers: dict, verb
 
 
 def fetch_etf_from_sosovalue(bjt_now: datetime) -> dict:
-    """SoSoValue 官方开放 API：汇总历史 + 探针式拉取单只 ETF 明细"""
+    """SoSoValue 官方开放 API：近 60 日汇总历史 + 探针式单基金明细"""
     soso_headers = {**HEADERS, "x-soso-api-key": SOSO_API_KEY}
     url = "https://openapi.sosovalue.com/openapi/v1/etfs/summary-history"
-    params = {"symbol": "BTC", "country_code": "US", "limit": 15}
+    params = {"symbol": "BTC", "country_code": "US", "limit": 60}
     resp = requests.get(url, headers=soso_headers, params=params, timeout=15)
     resp.raise_for_status()
     rows = _unwrap_soso_data(resp.json())
@@ -232,12 +289,14 @@ def fetch_etf_from_sosovalue(bjt_now: datetime) -> dict:
             traded = safe_float(_pick_field(r, ("total_value_traded", "totalValueTraded")))
             assets = safe_float(_pick_field(r, ("total_net_assets", "totalNetAssets")))
             cum = safe_float(_pick_field(r, ("cum_net_inflow", "cumNetInflow")))
+            mkt_ratio = safe_float(_pick_field(r, ("total_net_assets_percentage", "netAssetsPercentage", "btc_ratio")))
             history.append({
                 "date": dt,
-                "total_net_flow_m": round(flow_usd / 1e6, 2),
-                "total_value_traded_b": round(traded / 1e9, 2) if traded is not None else None,
-                "total_net_assets_b": round(assets / 1e9, 2) if assets is not None else None,
-                "cum_net_inflow_b": round(cum / 1e9, 2) if cum is not None else None,
+                "total_net_flow_m": round(flow_usd / 1e6, 4),
+                "total_value_traded_b": round(traded / 1e9, 4) if traded is not None else None,
+                "total_net_assets_b": round(assets / 1e9, 4) if assets is not None else None,
+                "cum_net_inflow_b": round(cum / 1e9, 4) if cum is not None else None,
+                "aum_btc_mcap_pct": round(mkt_ratio * 100 if mkt_ratio and mkt_ratio < 1 else mkt_ratio, 2) if mkt_ratio is not None else None,
             })
 
     if not history:
@@ -247,7 +306,6 @@ def fetch_etf_from_sosovalue(bjt_now: datetime) -> dict:
     latest_summary = history[0]
     latest_date = latest_summary["date"]
 
-    # 先探针试跑 IBIT，若接口支持再低并发拉剩余 10 只，避免无意义触发 429 限流
     matched_issuers = {}
     _, ibit_info, _ = _fetch_soso_single_issuer("IBIT", latest_date, soso_headers, verbose=True)
     if ibit_info:
@@ -266,7 +324,7 @@ def fetch_etf_from_sosovalue(bjt_now: datetime) -> dict:
     is_complete = core_ready and (len(matched_issuers) >= min_needed)
 
     return {
-        "source": "SoSoValue官方API",
+        "source": "SoSoValue 口径",
         "latest_date": latest_date,
         "is_complete": is_complete,
         "reported_count": len(matched_issuers),
@@ -274,12 +332,55 @@ def fetch_etf_from_sosovalue(bjt_now: datetime) -> dict:
         "missing_issuers": missing_issuers,
         "latest_summary": latest_summary,
         "issuers": matched_issuers,
-        "recent_history": history[:10],
+        "recent_history": history[:60],
     }
 
 
+def fetch_cross_crypto_etfs(target_date: str) -> dict:
+    """并发核查同日美国 ETH / SOL / XRP 现货 ETF 净流，识别机构是否仅抱团 BTC"""
+    if not SOSO_API_KEY:
+        return {}
+    soso_headers = {**HEADERS, "x-soso-api-key": SOSO_API_KEY}
+    url = "https://openapi.sosovalue.com/openapi/v1/etfs/summary-history"
+
+    def _pull(sym: str):
+        try:
+            resp = requests.get(
+                url,
+                headers=soso_headers,
+                params={"symbol": sym, "country_code": "US", "limit": 5},
+                timeout=10,
+            )
+            if resp.status_code != 200:
+                return sym, None
+            rows = _unwrap_soso_data(resp.json())
+            if not isinstance(rows, list):
+                return sym, None
+            for r in rows:
+                dt = normalize_date_str(_pick_field(r, ("date", "dataDate", "tradeDate")))
+                flow_usd = safe_float(_pick_field(r, ("total_net_inflow", "totalNetInflow")))
+                if dt == target_date and flow_usd is not None:
+                    flow_m = round(flow_usd / 1e6, 2)
+                    return sym, {
+                        "date": dt,
+                        "net_flow_m": flow_m,
+                        "net_flow_cn": format_usd_cn(flow_m),
+                    }
+            return sym, None
+        except Exception:
+            return sym, None
+
+    out = {}
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        futs = [pool.submit(_pull, s) for s in ("ETH", "SOL", "XRP")]
+        for f in futs:
+            sym, info = f.result()
+            if info:
+                out[sym] = info
+    return out
+
+
 class _FarsideTableParser(HTMLParser):
-    """零第三方依赖解析 Farside HTML 表格"""
     def __init__(self):
         super().__init__()
         self.tables = []
@@ -322,7 +423,7 @@ class _FarsideTableParser(HTMLParser):
 
 
 def fetch_etf_from_farside(bjt_now: datetime) -> dict:
-    """抓取 Farside Investors 官方 BTC ETF 表格，保留最近 10 个交易日明细供融合补齐"""
+    """抓取 Farside Investors 官方 BTC ETF 表格（自动带出当日及两日合计/累计参考）"""
     url = "https://farside.co.uk/btc/"
     html_text = ""
 
@@ -356,21 +457,33 @@ def fetch_etf_from_farside(bjt_now: datetime) -> dict:
         raise RuntimeError("Farside 页面未找到 BTC ETF 表格（可能触发 Cloudflare 校验）")
 
     col_names = [c.strip().upper() for c in target_table[header_idx]]
+    tracked_cols = [c for c in col_names if c in US_BTC_ETF_TICKERS]
     parsed_days = []
+    cum_row_map = {}
 
     for row in target_table[header_idx + 1:]:
         if len(row) < 5:
             continue
+        first_cell = row[0].strip().upper()
+        if first_cell == "TOTAL":
+            for idx in range(1, min(len(col_names), len(row))):
+                col = col_names[idx]
+                v = safe_float(row[idx])
+                if v is not None:
+                    cum_row_map[col] = round(v / 1000.0, 4)  # Farside 总计行单位为 $M -> 转 $B
+            continue
+
         dt = normalize_date_str(row[0])
         if not dt:
             continue
+
         row_map = {}
         pending_tickers = []
         for idx in range(1, min(len(col_names), len(row))):
             col = col_names[idx]
             raw = row[idx].strip()
             if raw in ("", "TBA", "N/A"):
-                if col in US_BTC_ETF_TICKERS:
+                if col in tracked_cols:
                     pending_tickers.append(col)
                 row_map[col] = None
             elif raw in ("-", "--"):
@@ -382,23 +495,29 @@ def fetch_etf_from_farside(bjt_now: datetime) -> dict:
         if total_val is not None:
             issuers = {}
             missing_issuers = []
-            for tk in US_BTC_ETF_TICKERS:
+            for tk in tracked_cols:
                 v = row_map.get(tk)
                 if v is not None:
-                    issuers[tk] = {"ticker": tk, "date": dt, "net_flow_m": round(v, 2)}
+                    issuers[tk] = {
+                        "ticker": tk,
+                        "issuer_cn": ISSUER_CN_MAP.get(tk, tk),
+                        "date": dt,
+                        "net_flow_m": round(v, 4),
+                    }
                 else:
                     missing_issuers.append(tk)
 
             core_ready = all(k in issuers for k in CORE_ISSUERS)
-            min_needed = 7 if bjt_now.hour >= 14 else 9
+            min_needed = min(len(tracked_cols), 7 if bjt_now.hour >= 14 else 9)
             is_day_complete = core_ready and (len(issuers) >= min_needed) and (len(pending_tickers) == 0)
 
             parsed_days.append({
                 "date": dt,
-                "total_net_flow_m": round(total_val, 2),
+                "total_net_flow_m": round(total_val, 4),
                 "issuers": issuers,
                 "missing_issuers": missing_issuers,
                 "reported_count": len(issuers),
+                "total_cols": len(tracked_cols),
                 "is_complete": is_day_complete,
             })
 
@@ -406,16 +525,34 @@ def fetch_etf_from_farside(bjt_now: datetime) -> dict:
         raise RuntimeError("Farside 表格未解析出有效日期行")
 
     parsed_days.sort(key=lambda x: x["date"], reverse=True)
+
+    # 给最新一天附带两日合计与 Farside 历史累计水位
+    for i, day in enumerate(parsed_days[:3]):
+        prev_issuers = parsed_days[i + 1]["issuers"] if i + 1 < len(parsed_days) else {}
+        for tk, info in day["issuers"].items():
+            if tk in prev_issuers and prev_issuers[tk].get("net_flow_m") is not None:
+                info["prev_day_flow_m"] = prev_issuers[tk]["net_flow_m"]
+                info["sum_2d_m"] = round(info["net_flow_m"] + info["prev_day_flow_m"], 4)
+            if i == 0 and tk in cum_row_map:
+                info["cum_inflow_b"] = cum_row_map[tk]
+
     latest = parsed_days[0]
-    history = [{"date": d["date"], "total_net_flow_m": d["total_net_flow_m"]} for d in parsed_days[:10]]
-    by_date = {d["date"]: d for d in parsed_days[:10]}
+    history = [
+        {
+            "date": d["date"],
+            "total_net_flow_m": d["total_net_flow_m"],
+            "cum_net_inflow_b": cum_row_map.get("TOTAL") if idx == 0 else None,
+        }
+        for idx, d in enumerate(parsed_days[:60])
+    ]
+    by_date = {d["date"]: d for d in parsed_days[:15]}
 
     return {
-        "source": "Farside Investors官网",
+        "source": "Farside Investors 口径",
         "latest_date": latest["date"],
         "is_complete": latest["is_complete"],
         "reported_count": latest["reported_count"],
-        "total_tracked": len(US_BTC_ETF_TICKERS),
+        "total_tracked": latest["total_cols"],
         "missing_issuers": latest["missing_issuers"],
         "latest_summary": history[0],
         "issuers": latest["issuers"],
@@ -425,7 +562,7 @@ def fetch_etf_from_farside(bjt_now: datetime) -> dict:
 
 
 def fetch_btc_etf_data(bjt_now: datetime) -> dict:
-    """双源融合：SoSoValue 主汇总 + Farside 自动补齐 11 只发行商明细，杜绝 0/11 卡死"""
+    """双源融合：SoSoValue 60 日汇总与 AUM + Farside 自动补齐单基金明细"""
     soso_data = None
     farside_data = None
 
@@ -442,7 +579,6 @@ def fetch_btc_etf_data(bjt_now: datetime) -> dict:
     else:
         print("[INFO] 未配置 SOSO_API_KEY，直接使用 Farside 官网解析", flush=True)
 
-    # 若未配置 SoSoValue、SoSoValue 失败、或单基金明细不完整，自动拉 Farside 补齐并比对更新日期
     need_farside = (soso_data is None) or (soso_data["reported_count"] < 9)
     if need_farside:
         try:
@@ -462,10 +598,8 @@ def fetch_btc_etf_data(bjt_now: datetime) -> dict:
         farside_data.pop("_by_date", None)
         return farside_data
 
-    # 融合策略：
     if farside_data is not None:
         by_date = farside_data.pop("_by_date", {})
-        # 1) 如果 Farside 率先出齐了比 SoSoValue 更新的交易日，直接用 Farside 的新交易日
         if farside_data["latest_date"] > soso_data["latest_date"] and farside_data["is_complete"]:
             print(
                 f"[INFO] Farside 已率先完整披露新交易日 {farside_data['latest_date']}，优先采用 Farside 数据",
@@ -473,28 +607,27 @@ def fetch_btc_etf_data(bjt_now: datetime) -> dict:
             )
             return farside_data
 
-        # 2) 同一交易日：用 Farside 补齐 SoSoValue 缺失的 11 只单基金明细
         same_day = by_date.get(soso_data["latest_date"])
         if same_day and same_day["reported_count"] > soso_data["reported_count"]:
             merged_issuers = dict(same_day["issuers"])
             merged_issuers.update(soso_data["issuers"])
             soso_data["issuers"] = merged_issuers
             soso_data["reported_count"] = len(merged_issuers)
+            soso_data["total_tracked"] = max(same_day["total_cols"], len(merged_issuers))
             soso_data["missing_issuers"] = [tk for tk in US_BTC_ETF_TICKERS if tk not in merged_issuers]
             soso_data["is_complete"] = same_day["is_complete"] or (
                 all(k in merged_issuers for k in CORE_ISSUERS) and len(merged_issuers) >= 9
             )
-            soso_data["source"] = "SoSoValue官方汇总 + Farside发行商明细"
+            soso_data["source"] = "SoSoValue 汇总 + Farside 明细"
             print(
-                f"[INFO] 双源融合成功：{soso_data['latest_date']} 已补齐至 {soso_data['reported_count']}/11 只，完备={soso_data['is_complete']}",
+                f"[INFO] 双源融合成功：{soso_data['latest_date']} 已补齐至 {soso_data['reported_count']}/{soso_data['total_tracked']} 只，完备={soso_data['is_complete']}",
                 flush=True,
             )
             return soso_data
 
-    # 3) 防卡死保底：若美股盘后披露窗口已过（北京时间 >= 13:00）且 SoSoValue 汇总已结算，即使缺单基金明细也放行推送
     if not soso_data["is_complete"] and bjt_now.hour >= 13 and soso_data["latest_summary"].get("total_net_flow_m") is not None:
         soso_data["is_complete"] = True
-        soso_data["breakdown_note"] = "单基金明细接口暂未返回，本次基于 SoSoValue 已结算总净流推送"
+        soso_data["breakdown_note"] = "单基金明细暂未返回，本次基于 SoSoValue 已结算总净流推送"
         print(
             f"[WARN] 已过北京时间 13:00 且 SoSoValue 总净流已结算，启用防卡死放行（{soso_data['latest_date']}）",
             flush=True,
@@ -503,29 +636,106 @@ def fetch_btc_etf_data(bjt_now: datetime) -> dict:
     return soso_data
 
 
-def compute_etf_trend_stats(recent_history: list) -> dict:
-    """计算近 5 日/10 日累计净流与连续流入/流出天数"""
-    if not recent_history:
-        return {}
-    flows = [x["total_net_flow_m"] for x in recent_history if x.get("total_net_flow_m") is not None]
-    if not flows:
-        return {}
+def enrich_etf_metrics(etf_data: dict, btc_price: float) -> dict:
+    """预计算所有研报级统计值：折合 BTC 枚数、连流天数、两日/五日/MTD 累计、创 X 月 X 日以来极值"""
+    history = etf_data.get("recent_history", [])
+    latest_date = etf_data["latest_date"]
+    latest_summary = etf_data["latest_summary"]
+    flows = [(x["date"], x["total_net_flow_m"]) for x in history if x.get("total_net_flow_m") is not None]
 
-    streak_dir = "净流入" if flows[0] >= 0 else "净流出"
-    streak_days = 0
-    for f in flows:
-        if (flows[0] >= 0 and f >= 0) or (flows[0] < 0 and f < 0):
-            streak_days += 1
+    trend = {}
+    if flows:
+        latest_flow = flows[0][1]
+        is_inflow = latest_flow >= 0
+        streak_dir = "净流入" if is_inflow else "净流出"
+        streak_days = 0
+        for _, f in flows:
+            if (is_inflow and f >= 0) or ((not is_inflow) and f < 0):
+                streak_days += 1
+            else:
+                break
+
+        # 扫描过去 60 个交易日，检测是否创阶段性极值（例如：创 10 月 21 日以来最大单日净流入）
+        record_note = None
+        if len(flows) >= 5:
+            prev_bigger_date = None
+            days_beaten = 0
+            for dt, f in flows[1:]:
+                if (is_inflow and f >= latest_flow) or ((not is_inflow) and f <= latest_flow):
+                    prev_bigger_date = dt
+                    break
+                days_beaten += 1
+            if days_beaten >= 5:
+                if prev_bigger_date:
+                    d_obj = datetime.strptime(prev_bigger_date, "%Y-%m-%d")
+                    record_note = f"创 {d_obj.month} 月 {d_obj.day} 日以来最大单日{streak_dir}纪录"
+                else:
+                    record_note = f"创近 {len(flows)} 个交易日最大单日{streak_dir}纪录"
+
+        ym_prefix = latest_date[:7]
+        mtd_flows = [f for dt, f in flows if dt.startswith(ym_prefix)]
+        mtd_sum_m = round(sum(mtd_flows), 4) if mtd_flows else None
+        sum_2d_m = round(sum(f for _, f in flows[:2]), 4) if len(flows) >= 2 else latest_flow
+        sum_5d_m = round(sum(f for _, f in flows[:5]), 4)
+        sum_10d_m = round(sum(f for _, f in flows[:10]), 4)
+
+        trend = {
+            "latest_net_flow_m": latest_flow,
+            "latest_net_flow_cn": format_usd_cn(latest_flow),
+            "latest_btc_equiv": round((latest_flow * 1e6) / btc_price) if btc_price else None,
+            "streak_direction": streak_dir,
+            "streak_days": streak_days,
+            "record_note": record_note,
+            "sum_2d_m": sum_2d_m,
+            "sum_2d_cn": format_usd_cn(sum_2d_m),
+            "sum_5d_m": sum_5d_m,
+            "sum_5d_cn": format_usd_cn(sum_5d_m),
+            "sum_10d_m": sum_10d_m,
+            "sum_10d_cn": format_usd_cn(sum_10d_m),
+            "month_label": f"{int(latest_date[5:7])}月初至今",
+            "mtd_sum_m": mtd_sum_m,
+            "mtd_sum_cn": format_usd_cn(mtd_sum_m) if mtd_sum_m is not None else None,
+            "cum_net_inflow_cn": format_billions_cn(latest_summary.get("cum_net_inflow_b")) if latest_summary.get("cum_net_inflow_b") is not None else None,
+            "total_net_assets_cn": format_billions_cn(latest_summary.get("total_net_assets_b")) if latest_summary.get("total_net_assets_b") is not None else None,
+            "aum_btc_mcap_pct": latest_summary.get("aum_btc_mcap_pct"),
+            "total_value_traded_cn": format_billions_cn(latest_summary.get("total_value_traded_b")) if latest_summary.get("total_value_traded_b") is not None else None,
+        }
+
+    # 为每只 ETF 预计算中文金额、折合 BTC 枚数、历史累计中文水位，并按净流绝对值降序排列
+    active_issuers = []
+    zero_issuers = []
+    for tk, info in etf_data.get("issuers", {}).items():
+        flow_m = info.get("net_flow_m")
+        if flow_m is None:
+            continue
+        item = dict(info)
+        item["issuer_cn"] = ISSUER_CN_MAP.get(tk, tk)
+        item["net_flow_cn"] = format_usd_cn(flow_m)
+        if btc_price and abs(flow_m) >= 0.05:
+            btc_est = round((flow_m * 1e6) / btc_price)
+            item["btc_equiv"] = btc_est
+            item["btc_equiv_cn"] = f"约 {'+' if btc_est > 0 else ''}{btc_est:,} 枚 BTC"
+        if item.get("cum_inflow_b") is not None:
+            item["cum_inflow_cn"] = format_billions_cn(item["cum_inflow_b"], signed=(item["cum_inflow_b"] < 0))
+        if item.get("sum_2d_m") is not None:
+            item["sum_2d_cn"] = format_usd_cn(item["sum_2d_m"])
+
+        if abs(flow_m) < 0.005:
+            zero_issuers.append(item)
         else:
-            break
+            active_issuers.append(item)
 
-    return {
-        "latest_net_flow_m": flows[0],
-        "sum_5d_m": round(sum(flows[:5]), 2),
-        "sum_10d_m": round(sum(flows[:10]), 2),
-        "streak_direction": streak_dir,
-        "streak_days": streak_days,
-    }
+    active_issuers.sort(key=lambda x: x["net_flow_m"], reverse=True)
+    # 按先正流入（大到小）、再负流出（绝对值大到小）排序，与截图阅读顺序一致
+    pos_list = sorted([x for x in active_issuers if x["net_flow_m"] > 0], key=lambda x: x["net_flow_m"], reverse=True)
+    neg_list = sorted([x for x in active_issuers if x["net_flow_m"] < 0], key=lambda x: x["net_flow_m"])
+    ordered_active = pos_list + neg_list
+
+    etf_data["et_date_cn"] = format_et_date_cn(latest_date)
+    etf_data["trend"] = trend
+    etf_data["ordered_active_issuers"] = ordered_active
+    etf_data["zero_flow_tickers"] = [x["ticker"] for x in zero_issuers]
+    return etf_data
 
 
 # ================= 3. 比特币 Coinbase 溢价实时计算（T+0，规避美国 IP 451） =================
@@ -554,16 +764,10 @@ def fetch_coinbase_btc_and_usdt():
                 ts_hour = (int(row[0]) // 3600) * 3600
                 hourly[ts_hour] = float(row[4])
 
-    return {
-        "price": cb_price,
-        "time": t_j.get("time"),
-        "usdt_usd": usdt_usd,
-        "hourly": hourly,
-    }
+    return {"price": cb_price, "time": t_j.get("time"), "usdt_usd": usdt_usd, "hourly": hourly}
 
 
 def fetch_offshore_btc_usdt():
-    """优先使用 Binance 公开行情镜像 data-api.binance.vision（美国机房免 451），失败切 OKX"""
     try:
         with ThreadPoolExecutor(max_workers=2) as pool:
             f_p = pool.submit(
@@ -593,7 +797,7 @@ def fetch_offshore_btc_usdt():
                 hourly[ts_hour] = float(k[4])
 
         if bn_price is not None:
-            return {"venue": "Binance(data-api.binance.vision)", "price": bn_price, "hourly": hourly}
+            return {"venue": "Binance", "price": bn_price, "hourly": hourly}
     except Exception as exc:
         print(f"[WARN] Binance Vision 获取失败({exc})，自动切换 OKX BTC-USDT...", flush=True)
 
@@ -625,11 +829,10 @@ def fetch_offshore_btc_usdt():
             ts_hour = (int(row[0]) // 1000 // 3600) * 3600
             hourly[ts_hour] = float(row[4])
 
-    return {"venue": "OKX(备用离岸基准)", "price": okx_price, "hourly": hourly}
+    return {"venue": "OKX", "price": okx_price, "hourly": hourly}
 
 
 def fetch_coinbase_premium_snapshot() -> dict:
-    """并发计算实时 T+0 Coinbase 溢价（原始溢价 + USDT 汇率校正真实美元溢价 + 24h 曲线）"""
     now_utc = datetime.now(timezone.utc)
     now_bjt = to_beijing(now_utc)
 
@@ -685,7 +888,7 @@ def fetch_coinbase_premium_snapshot() -> dict:
         }
 
     return {
-        "freshness_tag": f"实时 T+0 ({now_bjt.strftime('%Y-%m-%d %H:%M')} BJT)",
+        "freshness_tag": f"实时 T+0, {now_bjt.strftime('%m-%d %H:%M')} BJT",
         "coinbase_btc_usd": round(cb_p, 2),
         "offshore_venue": off["venue"],
         "offshore_btc_usdt": round(off_p, 2),
@@ -699,78 +902,144 @@ def fetch_coinbase_premium_snapshot() -> dict:
     }
 
 
-# ================= 4. AI 深度解读（方案 C：锁定主力模型 + 20 分钟耐心重试） =================
+# ================= 4. 机构研报级结构化输出（AI 深度版 + 保底数据版） =================
+def build_issuer_lines_text(etf: dict) -> str:
+    """生成清晰紧凑、适配手机 Telegram 的机构级明细行"""
+    active = etf.get("ordered_active_issuers", [])
+    zeros = etf.get("zero_flow_tickers", [])
+    trend = etf.get("trend", {})
+    total_tracked = etf.get("total_tracked", len(US_BTC_ETF_TICKERS))
+
+    lines = []
+    for item in active:
+        notes = []
+        if item.get("btc_equiv_cn"):
+            notes.append(item["btc_equiv_cn"])
+        if item.get("sum_2d_cn") and abs(item["net_flow_m"]) >= 10:
+            notes.append(f"两日合计 {item['sum_2d_cn']}")
+        if item.get("cum_inflow_cn"):
+            notes.append(f"历史累计 {item['cum_inflow_cn']}")
+        note_str = f"（{'；'.join(notes)}）" if notes else ""
+        lines.append(f"• **{item['ticker']}（{item['issuer_cn']}）：{item['net_flow_cn']}**{note_str}")
+
+    if zeros:
+        sample = " / ".join(zeros[:2])
+        lines.append(f"• **{sample} 等其余 {len(zeros)} 只：$0**（无显著净申赎）")
+
+    if not lines:
+        lines.append("• 单基金明细暂未返回，本次仅结算总计到位")
+
+    summary_notes = []
+    if trend.get("record_note"):
+        summary_notes.append(trend["record_note"])
+    if trend.get("sum_2d_cn"):
+        summary_notes.append(f"两日合计 {trend['sum_2d_cn']}")
+    if trend.get("latest_btc_equiv"):
+        b = trend["latest_btc_equiv"]
+        summary_notes.append(f"折合约 {'+' if b > 0 else ''}{b:,} 枚 BTC")
+    sum_note_str = f"（{'，'.join(summary_notes)}）" if summary_notes else ""
+    lines.append(f"• **{total_tracked} 只总计：{trend.get('latest_net_flow_cn', '暂缺')}**{sum_note_str}")
+    return "\n".join(lines)
+
+
 def build_prompt(payload: dict) -> str:
-    data_str = json.dumps(payload, ensure_ascii=False, indent=2)
+    etf = payload["etf"]
+    cb = payload["coinbase_premium"]
+    issuer_block = build_issuer_lines_text(etf)
+    data_str = json.dumps(
+        {
+            "generated_at_bjt": payload["generated_at_bjt"],
+            "us_eastern_time": payload["us_eastern_time"],
+            "etf_date": etf["latest_date"],
+            "etf_date_cn": etf["et_date_cn"],
+            "etf_freshness": etf["freshness_tag"],
+            "etf_source": etf["source"],
+            "etf_trend": etf.get("trend", {}),
+            "etf_active_issuers": etf.get("ordered_active_issuers", []),
+            "etf_zero_flow_tickers": etf.get("zero_flow_tickers", []),
+            "cross_crypto_etfs": payload.get("cross_crypto_etfs", {}),
+            "coinbase_premium": cb,
+        },
+        ensure_ascii=False,
+        indent=2,
+    )
+
     return f"""
-你是一名华尔街加密机构资金流与微结构策略总监。当前北京时间 {payload['generated_at_bjt']}（美东 {payload['us_eastern_time']}）。
-以下是最新结算的美国现货比特币 ETF 每日资金流数据，以及实时抓取的比特币 Coinbase 溢价数据（JSON）：
+你是一名华尔街顶级加密宏观与 ETF 资金流分析师。请严格模仿下面指定的“机构研报简报”文风与结构，基于真实 JSON 数据输出一份高密度、可直接推送到 Telegram 的中文专报。
+
+【真实数据（严禁编造任何未给出的数字）】：
 {data_str}
 
-【数据时效铁律（必须严格执行）】：
-1. 美国现货比特币 ETF 资金流为美股收盘后结算数据，引用时必须明确标明交易日日期与滞后标签（例如：`{payload['etf']['latest_date']} 交易日, {payload['etf']['freshness_tag']}`），绝不可误写成“今日盘中实时流入”。
-2. Coinbase 溢价（含实时价差、USDT 校正后真实美元溢价与 24h 小时结构）为 `{payload['coinbase_premium']['freshness_tag']}`，代表此时此刻美国本土机构/现货资金的真实强弱。
+【已为你核对好的准确明细行（第一部分直接采用，不要算错或漏项）】：
+{issuer_block}
 
-【输出要求】：
-请用简洁、高密度的纯文本中文（不要 Markdown 表格，不要在标题前加 # 或 * 符号），严格按以下 4 个标题输出《每日比特币 ETF 资金流 & Coinbase 溢价专报》：
+【严格格式与内容要求】：
+1. 适配 Telegram 阅读：**禁止使用 Markdown 表格（不要出现 `|---|`）和 `#` 标题符号**；允许用 `**...**` 精准加粗核心数字、基金代码和结论词（程序会自动转为 Telegram 原生粗体）。
+2. 严守数据时效：ETF 数据必须标明美东交易日与 `{etf['freshness_tag']}`；Coinbase 溢价必须标明 `{cb['freshness_tag']}`。
+3. 严格按以下 4 段式结构输出（直接出正文，不要寒暄）：
 
-一、【资金面总评级与共振信号】
-给出 🟢美资强买盘 / 🟡多空分歧 / 🔴机构派发承压，并用两句话核心定性：最新结算的 ETF 资金流与当下实时 Coinbase 溢价是否同向共振，还是出现了“ETF滞后流入但实时溢价转负（或相反）”的背离预警？
+【顶部两段核心定调（不加序号标题）】
+- 第一段（1–2 句）：**美东时间 {etf['et_date_cn']}（{etf['freshness_tag']}）美国比特币现货 ETF 完整结算数据已出炉**：点出单日净流入/流出（用中文 `$亿` / `$万` 口径）、连续第几日净流入/流出，以及若 `record_note` 非空则点出阶段纪录。
+- 第二段（1–2 句）：点破最关键的机构结构转折（重点剖析 **贝莱德 IBIT**、**富达 FBTC** 与 **灰度 GBTC** 谁在主导吸筹或拖后腿，是否形成双巨头合力或单核硬扛）。
 
-二、【美国现货 BTC ETF 资金流拆解】
-标明数据来源、交易日与 T+N，精炼列出：
-• 单日总净流、近 5 日/10 日累计趋势与连续流入/流出天数（若有成交额或总资产 AUM 一并带出）
-• 头部发行商明细：重点列出贝莱德 IBIT、富达 FBTC、ARKB、BITB、灰度 GBTC 与迷你信托 BTC 的净流入/流出（单位用 $M，清晰标出 + / - 号；若 JSON 中 `issuers` 为空则如实说明“本次仅汇总到位、单基金明细暂缺”，严禁编造数字）
+一、美东 {etf['et_date_cn']} 完整明细（{etf['source']}）
+直接完整呈现上述【准确明细行】（可在重要基金括号内用 6–10 字点睛其转折意义，如“连续两日领买”“终结连日赎回并翻正”“当日最大流出方”，切勿篡改任何数字）。
 
-三、【Coinbase 溢价实时透视（T+0）】
-列出 Coinbase BTC/USD 与离岸 BTC/USDT 的实时报价、原始溢价（美元与百分比）、USDT/USD 汇率及剔除 USDT 波动后的真实美元净溢价；结合近 24 小时均值、极值、正溢价小时占比和近 6 小时动量，判断当前美国买盘是在加速吸筹还是逢高派发。
+二、关键水位变化与交叉核实提醒
+用 `• ` 开头写 3–4 条精炼高价值要点（每条先用 `**小标题：**` 引领）：
+• **历史累计水位与月度账本：** 汇报最新历史累计净流入、总资产净值 AUM（及占比，如有）、近 2 日/5 日累计与 `{etf.get('trend', {}).get('month_label', '月初至今')}` 累计净流，看清单日反弹/回调在月度格局中的真实分量。
+• **核心主力结构验证：** 点评 `IBIT` 与 `FBTC` 等主力买盘质量，并结合当前日期客观提示结构性噪音（例如季末/年末税务亏损收割换仓、套利资金或单日脉冲持续性验证）。
+• **Coinbase 溢价实时交叉核实（{cb['freshness_tag']}）：** 精确列出 Coinbase BTC/USD（`${cb['coinbase_btc_usd']}`）与 {cb['offshore_venue']} BTC/USDT（`${cb['offshore_btc_usdt']}`）的实时价差：原始溢价 `{cb['raw_premium_usd']:+.2f}` 美元（`{cb['raw_premium_pct']:+.4f}%`）、USDT/USD `{cb['usdt_usd_rate']}` 校正后真实美元净溢价 `{cb['usd_adjusted_premium_usd']:+.2f}` 美元（`{cb['usd_adjusted_premium_pct']:+.4f}%`），结合近 24h 均值/区间/正溢价小时占比与近 6h 动量，直接定性：**当下实时美资现货买盘是与昨夜 ETF 结算同向共振，还是出现背离预警？**
+• **跨品种资金动向（仅当 `cross_crypto_etfs` 有数据时输出）：** 列出同日美国 ETH / SOL / XRP 现货 ETF 流向，判断机构资金是集中抱团 BTC 还是外溢至山寨板块。
 
-四、【未来 24 小时交易映射与临界点】
-结合 ETF 申购/赎回结算滞后特性与实时 Coinbase 溢价动量，用 2–3 句话给出清晰的操作节奏（顺势承接 / 警惕假突破 / 防守观望）及最需紧盯的 1–2 个验证信号（如溢价能否重回 +0.03% 上方或守住零轴）。
+【结尾收束段（1 段，不加标题）】
+用 2 句话说明当前美东时间（`{payload['us_eastern_time']}`）所处的交易窗口、下一交易日结算预计出炉时间，以及接下来 24 小时最值得紧盯的 1–2 个验证信号（如双巨头买盘连续性、Coinbase 溢价能否站稳零轴上方）。
 """
 
 
 def build_fallback_report(payload: dict, err_reason: str, attempts: int) -> str:
-    """主力模型连续等待 20 分钟重试仍拥堵时的纯数据保底输出"""
+    """主力模型连续等待 20 分钟仍拥堵时的同风格高密度保底简报"""
     etf = payload["etf"]
     trend = etf.get("trend", {})
     cb = payload["coinbase_premium"]
     s24 = cb.get("stats_24h", {})
+    cross = payload.get("cross_crypto_etfs", {})
 
-    total_m = etf["latest_summary"].get("total_net_flow_m")
-    total_str = f"{total_m:+.2f}M" if isinstance(total_m, (int, float)) else "暂缺"
+    record_part = f"，并{trend['record_note']}" if trend.get("record_note") else ""
+    issuer_block = build_issuer_lines_text(etf)
 
-    issuer_items = sorted(
-        etf.get("issuers", {}).values(),
-        key=lambda x: abs(x.get("net_flow_m") or 0),
-        reverse=True,
-    )
-    issuer_lines = []
-    for item in issuer_items[:8]:
-        v = item.get("net_flow_m")
-        if v is not None:
-            issuer_lines.append(f"{item['ticker']} {v:+.2f}M")
-    issuer_str = " ｜ ".join(issuer_lines) if issuer_lines else "明细暂缺（仅汇总到位）"
+    aum_parts = []
+    if trend.get("cum_net_inflow_cn"):
+        aum_parts.append(f"历史累计净流入 **{trend['cum_net_inflow_cn']}**")
+    if trend.get("total_net_assets_cn"):
+        ratio_s = f"（占比 {trend['aum_btc_mcap_pct']}%）" if trend.get("aum_btc_mcap_pct") else ""
+        aum_parts.append(f"总资产净值 AUM **{trend['total_net_assets_cn']}**{ratio_s}")
+    if trend.get("mtd_sum_cn"):
+        aum_parts.append(f"{trend.get('month_label', '本月')}累计 **{trend['mtd_sum_cn']}**")
+    if trend.get("sum_5d_cn"):
+        aum_parts.append(f"近 5 日累计 **{trend['sum_5d_cn']}**")
+    level_line = "；".join(aum_parts) if aum_parts else "累计水位暂缺"
 
-    prem_pct = cb.get("raw_premium_pct")
-    adj_pct = cb.get("usd_adjusted_premium_pct")
-    signal = "🟢美资买盘占优" if (isinstance(total_m, (int, float)) and total_m > 0 and isinstance(adj_pct, (int, float)) and adj_pct > 0) else (
-        "🔴资金面承压" if (isinstance(total_m, (int, float)) and total_m < 0 and isinstance(adj_pct, (int, float)) and adj_pct < 0) else "🟡多空分歧"
-    )
+    cross_line = ""
+    if cross:
+        items = [f"{k} {v['net_flow_cn']}" for k, v in cross.items()]
+        cross_line = f"\n• **跨品种 ETF 同日流向：** {' ｜ '.join(items)}"
 
     return (
-        f"一、【资金面总评级（主力模型等待 20 分钟仍拥堵保底版）】\n"
-        f"{signal}（已锁定 {GEMINI_MODEL} 不降级，每 5 分钟重试共 {attempts} 次仍拥堵，原始错误：{err_reason[:100]}）\n\n"
-        f"二、【美国现货 BTC ETF 资金流拆解（{etf['latest_date']}, {etf['freshness_tag']}）】\n"
-        f"• 数据源：{etf['source']}（已披露 {etf['reported_count']}/{etf['total_tracked']} 只）\n"
-        f"• 单日总净流：{total_str} ｜ 连续 {trend.get('streak_days', '?')} 日{trend.get('streak_direction', '')}\n"
-        f"• 近 5 日累计：{trend.get('sum_5d_m', 0):+.2f}M ｜ 近 10 日累计：{trend.get('sum_10d_m', 0):+.2f}M\n"
-        f"• 头部发行商：{issuer_str}\n\n"
-        f"三、【Coinbase 溢价实时透视（{cb['freshness_tag']}）】\n"
-        f"• Coinbase BTC/USD：${cb['coinbase_btc_usd']} ｜ {cb['offshore_venue']}：${cb['offshore_btc_usdt']}\n"
-        f"• 原始溢价：{cb['raw_premium_usd']:+.2f} USD（{prem_pct:+.4f}%）\n"
-        f"• USDT/USD 汇率：{cb['usdt_usd_rate']} ｜ 真实美元净溢价：{cb['usd_adjusted_premium_usd']:+.2f} USD（{adj_pct:+.4f}%）\n"
-        f"• 近 24h 结构：均值 {s24.get('avg_24h_pct', 0):+.4f}% ｜ 区间 [{s24.get('min_24h_pct', 0):+.4f}%, {s24.get('max_24h_pct', 0):+.4f}%] ｜ 正溢价 {s24.get('positive_hours', 0)}/{s24.get('hours_count', 0)} 小时 ｜ 近 6h 动量：{s24.get('momentum_6h', '未知')}"
+        f"**美东时间 {etf['et_date_cn']}（{etf['freshness_tag']}）美国比特币现货 ETF 完整结算数据已出炉**："
+        f"单日{trend.get('streak_direction', '净流')} **{trend.get('latest_net_flow_cn', '暂缺')}**，"
+        f"录得连续第 {trend.get('streak_days', 1)} 个交易日{trend.get('streak_direction', '')}{record_part}。\n"
+        f"（注：已锁定 {GEMINI_MODEL} 不降级，连续等待重试 {attempts} 次仍拥堵，当前为同口径数据直出版：{err_reason[:80]}）\n\n"
+        f"**一、美东 {etf['et_date_cn']} 完整明细（{etf['source']}）**\n"
+        f"{issuer_block}\n\n"
+        f"**二、关键水位变化与交叉核实提醒**\n"
+        f"• **历史水位与月度累计：** {level_line}。\n"
+        f"• **Coinbase 溢价实时交叉核实（{cb['freshness_tag']}）：** "
+        f"Coinbase **${cb['coinbase_btc_usd']}** vs {cb['offshore_venue']} **${cb['offshore_btc_usdt']}**；"
+        f"原始溢价 **{cb['raw_premium_usd']:+.2f} 美元（{cb['raw_premium_pct']:+.4f}%）**，"
+        f"经 USDT/USD（{cb['usdt_usd_rate']}）校正后真实美元净溢价 **{cb['usd_adjusted_premium_usd']:+.2f} 美元（{cb['usd_adjusted_premium_pct']:+.4f}%）**；"
+        f"近 24h 均值 {s24.get('avg_24h_pct', 0):+.4f}%（正溢价 {s24.get('positive_hours', 0)}/{s24.get('hours_count', 0)} 小时），近 6h 动量：**{s24.get('momentum_6h', '未知')}**。"
+        f"{cross_line}"
     )
 
 
@@ -815,22 +1084,59 @@ def analyze_with_gemini(payload: dict):
             print(f"[WARN] {GEMINI_MODEL} 遇拥堵（{last_err}），将在 {wait_s // 60} 分 {wait_s % 60} 秒后重试...", flush=True)
             time.sleep(wait_s)
 
-    print(f"[ERROR] 主力模型连续等待重试 {max_attempts} 次仍拥堵，启用纯数据保底报告：{last_err}", flush=True)
+    print(f"[ERROR] 主力模型连续等待重试 {max_attempts} 次仍拥堵，启用机构数据直出版：{last_err}", flush=True)
     return build_fallback_report(payload, last_err, attempts=max_attempts), f"{GEMINI_MODEL}(fallback)"
 
 
-# ================= 5. Telegram 推送 =================
+# ================= 5. Telegram HTML 原生加粗推送（自动按行切片 + 纯文本容错） =================
+def _split_lines_safe(text: str, max_len: int = 3600) -> list:
+    chunks = []
+    cur = []
+    cur_len = 0
+    for line in text.splitlines():
+        add_len = len(line) + 1
+        if cur and cur_len + add_len > max_len:
+            chunks.append("\n".join(cur))
+            cur = [line]
+            cur_len = add_len
+        else:
+            cur.append(line)
+            cur_len += add_len
+    if cur:
+        chunks.append("\n".join(cur))
+    return chunks
+
+
+def _md_bold_to_tg_html(text: str) -> str:
+    escaped = html.escape(text, quote=False)
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", escaped)
+
+
 def send_telegram(text: str):
     if not TG_BOT_TOKEN or not TG_CHAT_ID:
         print("[WARN] 未配置 Telegram 密钥，跳过推送。", flush=True)
         return
     url = f"https://api.telegram.org/bot{TG_BOT_TOKEN}/sendMessage"
-    for i in range(0, len(text), 3900):
+    for chunk in _split_lines_safe(text, max_len=3600):
+        html_chunk = _md_bold_to_tg_html(chunk)
         resp = requests.post(
             url,
-            json={"chat_id": TG_CHAT_ID, "text": text[i : i + 3900], "disable_web_page_preview": True},
+            json={
+                "chat_id": TG_CHAT_ID,
+                "text": html_chunk,
+                "parse_mode": "HTML",
+                "disable_web_page_preview": True,
+            },
             timeout=20,
         )
+        if resp.status_code == 400:
+            # 极端情况 HTML 解析失败时自动回退纯文本，确保绝不漏推
+            plain_chunk = chunk.replace("**", "")
+            resp = requests.post(
+                url,
+                json={"chat_id": TG_CHAT_ID, "text": plain_chunk, "disable_web_page_preview": True},
+                timeout=20,
+            )
         resp.raise_for_status()
 
 
@@ -839,7 +1145,7 @@ def main():
     now_bjt = to_beijing(now_utc)
     us_now = get_us_eastern_now()
     print(
-        f"[INFO] 启动比特币 ETF & Coinbase 溢价监控 | 北京时间={now_bjt.strftime('%Y-%m-%d %H:%M')} | FORCE_PUSH={FORCE_PUSH}",
+        f"[INFO] 启动比特币 ETF & Coinbase 溢价专报 | 北京时间={now_bjt.strftime('%Y-%m-%d %H:%M')} | FORCE_PUSH={FORCE_PUSH}",
         flush=True,
     )
 
@@ -866,13 +1172,20 @@ def main():
 
     lag_days = calc_trading_day_lag(latest_date, us_now)
     etf_data["freshness_tag"] = f"T+{lag_days}" if lag_days >= 0 else "日期未知"
-    etf_data["trend"] = compute_etf_trend_stats(etf_data.get("recent_history", []))
 
-    cb_premium = fetch_coinbase_premium_snapshot()
+    # 并发拉取实时 T+0 Coinbase 溢价 + 同日 ETH/SOL/XRP 现货 ETF 跨品种数据
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        f_cb = pool.submit(fetch_coinbase_premium_snapshot)
+        f_cross = pool.submit(fetch_cross_crypto_etfs, latest_date)
+        cb_premium = f_cb.result()
+        cross_etfs = f_cross.result()
+
+    etf_data = enrich_etf_metrics(etf_data, btc_price=cb_premium["coinbase_btc_usd"])
+
     print(
-        f"[INFO] 实时 Coinbase 溢价获取成功：CB=${cb_premium['coinbase_btc_usd']} vs "
-        f"{cb_premium['offshore_venue']}=${cb_premium['offshore_btc_usdt']} | "
-        f"原始={cb_premium['raw_premium_pct']:+.4f}% | 真实USD={cb_premium['usd_adjusted_premium_pct']:+.4f}%",
+        f"[INFO] 实时 Coinbase 溢价：CB=${cb_premium['coinbase_btc_usd']} vs {cb_premium['offshore_venue']}=${cb_premium['offshore_btc_usdt']} | "
+        f"原始={cb_premium['raw_premium_pct']:+.4f}% | 真实USD={cb_premium['usd_adjusted_premium_pct']:+.4f}% | "
+        f"跨品种ETF={list(cross_etfs.keys())}",
         flush=True,
     )
 
@@ -881,6 +1194,7 @@ def main():
         "generated_at_bjt": now_bjt.strftime("%Y-%m-%d %H:%M 北京时间"),
         "us_eastern_time": us_now.strftime("%Y-%m-%d %H:%M %Z"),
         "etf": etf_data,
+        "cross_crypto_etfs": cross_etfs,
         "coinbase_premium": cb_premium,
     }
 
@@ -898,10 +1212,8 @@ def main():
             total_flow_m=etf_data["latest_summary"].get("total_net_flow_m"),
         )
 
-    header = f"₿【每日比特币 ETF 资金流 & Coinbase 溢价专报】({latest_date} 交易日)\n\n"
-    final_msg = header + report
-    print(final_msg, flush=True)
-    send_telegram(final_msg)
+    print(report, flush=True)
+    send_telegram(report)
 
 
 if __name__ == "__main__":
