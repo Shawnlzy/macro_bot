@@ -1,12 +1,7 @@
 name: Daily Macro Liquidity Monitor
 
 on:
-  # 已停用 GitHub 易延迟的内置 schedule，改由 cron-job.org 调用 workflow_dispatch 精确准点触发
-  # 如暂不使用外部定时，去掉下方 4 行行首的 # 即可恢复
-  # schedule:
-  #   - cron: '43 22 * * *'
-  #   - cron: '43 13 * * 1-5'
-  #   - cron: '17 0,2,4,6,8,10,12,16,18,20 * * *'
+  # 已停用 GitHub 易延迟的内置 schedule，由 cron-job.org 调用 workflow_dispatch 精确准点触发
   workflow_dispatch:
     inputs:
       mode:
@@ -48,8 +43,6 @@ jobs:
           RUN_MODE: >-
             ${{
               github.event_name == 'workflow_dispatch' && (inputs.mode || 'daily_brief') ||
-              (github.event.schedule == '43 13 * * 1-5' && 'premarket_brief') ||
-              (github.event.schedule == '17 0,2,4,6,8,10,12,16,18,20 * * *' && 'radar_scan') ||
               'daily_brief'
             }}
         run: python macro_bot.py
