@@ -15,12 +15,12 @@ TG_BOT_TOKEN = os.getenv("TG_BOT_TOKEN", "").strip()
 TG_CHAT_ID = os.getenv("TG_CHAT_ID", "").strip()
 FRED_API_KEY = os.getenv("FRED_API_KEY", "").strip()
 
-# 画质优先模型链：主力模型优先，仅在遇 503/429/404 拥堵时逐级平滑降级
+# 锁定主力模型（绝不降级至弱模型），遇 503/429 拥堵按 2m -> 3m -> 4m -> 5m 耐心重试
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen").strip()
-GEMINI_FALLBACK_MODELS = os.getenv(
-    "GEMINI_FALLBACK_MODELS",
-    "gemini-3.6-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite",
-).strip()
+_raw_retry = os.getenv("GEMINI_RETRY_WAIT_SECONDS", "120,180,240,300")
+GEMINI_RETRY_WAIT_SECONDS = [
+    int(x.strip()) for x in _raw_retry.split(",") if x.strip().isdigit()
+] or [120, 180, 240, 300]
 ENABLE_GOOGLE_SEARCH = os.getenv("ENABLE_GOOGLE_SEARCH", "false").lower() == "true"
 
 # 运行模式：daily_brief（早间全量） / premarket_brief（晚间盘前） / radar_scan（24h静默雷达）
@@ -120,7 +120,6 @@ def format_market_freshness(quote_dt_utc: datetime, us_now: datetime, is_24h: bo
     date_str = et_dt.strftime("%Y-%m-%d")
     lag = calc_trading_day_lag(date_str, us_now)
 
-    # 30 分钟内有成交报价视为实时 T+0；否则标明最新收盘/更新时刻与 T+N
     if age_minutes <= 30:
         tag = f"实时 T+0 ({bjt_dt.strftime('%m-%d %H:%M')} BJT)"
         is_rt = True
@@ -146,7 +145,7 @@ def safe_call(name: str, func):
     try:
         return func()
     except Exception as exc:
-        print(f"[WARN] {name} 获取失败: {exc}")
+        print(f"[WARN] {name} 获取失败: {exc}", flush=True)
         return {"error": str(exc)}
 
 
@@ -160,7 +159,7 @@ def load_alert_state() -> dict:
             if isinstance(data, dict) and isinstance(data.get("sent_alerts"), dict):
                 return data
     except Exception as exc:
-        print(f"[WARN] 读取 {STATE_JSON_PATH} 失败，重置状态: {exc}")
+        print(f"[WARN] 读取 {STATE_JSON_PATH} 失败，重置状态: {exc}", flush=True)
     return {"sent_alerts": {}}
 
 
@@ -176,7 +175,7 @@ def filter_cooled_alerts(candidates: list, state: dict) -> list:
             try:
                 last_dt = datetime.fromisoformat(last_ts)
                 if (now_utc - last_dt) < timedelta(hours=RADAR_COOLDOWN_HOURS):
-                    print(f"[INFO] 警报 {key} 仍在 {RADAR_COOLDOWN_HOURS}h 冷却期内，跳过重复推送")
+                    print(f"[INFO] 警报 {key} 仍在 {RADAR_COOLDOWN_HOURS}h 冷却期内，跳过重复推送", flush=True)
                     continue
             except Exception:
                 pass
@@ -205,7 +204,7 @@ def save_alert_state(triggered_keys: list, state: dict):
             ensure_ascii=False,
             indent=2,
         )
-    print(f"[INFO] 已更新 {STATE_JSON_PATH}（写入冷却键: {triggered_keys}）")
+    print(f"[INFO] 已更新 {STATE_JSON_PATH}（写入冷却键: {triggered_keys}）", flush=True)
 
 
 # ================= 2. 实时国债收益率（CNBC 24h 主源 + Yahoo 实时备用） =================
@@ -215,7 +214,6 @@ def _parse_iso_to_utc(ts_str: str):
     s = str(ts_str).strip()
     if s.endswith("Z"):
         s = s[:-1] + "+00:00"
-    # 兼容 -0500 / +0800 格式转换为 -05:00
     s = re.sub(r"([+-]\d{2})(\d{2})$", r"\1:\2", s)
     try:
         dt = datetime.fromisoformat(s)
@@ -333,7 +331,6 @@ def fetch_live_treasury_bundle(us_now: datetime) -> dict:
     tnx_quote, tnx_series = tnx_res if isinstance(tnx_res, tuple) else (None, [])
     y2_quote, y2_series = y2_res if isinstance(y2_res, tuple) else (None, [])
 
-    # 优先选时间戳更新的实时源（通常盘外 CNBC 24h 更新，美盘两者同步）
     def _pick_fresher(q1, q2):
         if q1 and not q2:
             return q1
@@ -587,7 +584,7 @@ def fetch_macro_news_bundle(run_mode: str, is_weekend: bool):
         try:
             return parse_rss_items(url, tag, limit)
         except Exception as exc:
-            print(f"[WARN] RSS({tag}) 获取失败: {exc}")
+            print(f"[WARN] RSS({tag}) 获取失败: {exc}", flush=True)
             return []
 
     all_news = []
@@ -973,7 +970,7 @@ def collect_all_macro_data(run_mode: str, prefetched_quotes=None, prefetched_nyf
     us_now = get_us_eastern_now()
     is_weekend = us_now.weekday() in (5, 6)
     fred_mode = "官方JSON API" if FRED_API_KEY else "公开CSV(无Key)"
-    print(f"[INFO] 开始并发采集数据（美债主源=CNBC 24h/Yahoo实时，宏观账本FRED通道={fred_mode}）")
+    print(f"[INFO] 开始并发采集数据（美债主源=CNBC 24h/Yahoo实时，宏观账本FRED通道={fred_mode}）", flush=True)
 
     tasks = {
         "live_yields": lambda: fetch_live_treasury_bundle(us_now),
@@ -1007,16 +1004,15 @@ def collect_all_macro_data(run_mode: str, prefetched_quotes=None, prefetched_nyf
     us10y_live = live_yields.get("us10y_live")
     us2y_live = live_yields.get("us2y_live")
 
-    # 10Y / 2Y 趋势序列：优先用 FRED 历史 + 实时最新点合并；若 FRED 失败则用 Yahoo 历史序列
     base_10y = res["us10y_fred"] if isinstance(res["us10y_fred"], list) and res["us10y_fred"] else live_yields.get("tnx_series", [])
     base_2y = res["us2y_fred"] if isinstance(res["us2y_fred"], list) and res["us2y_fred"] else live_yields.get("y2_series", [])
     us10y_series = merge_live_point_into_series(base_10y, us10y_live)
     us2y_series = merge_live_point_into_series(base_2y, us2y_live)
 
     if us10y_live:
-        print(f"[INFO] US10Y 已接入实时源：{us10y_live['last']}% | {us10y_live['source']} | {us10y_live['freshness_tag']}")
+        print(f"[INFO] US10Y 已接入实时源：{us10y_live['last']}% | {us10y_live['source']} | {us10y_live['freshness_tag']}", flush=True)
     if us2y_live:
-        print(f"[INFO] US2Y 已接入实时源：{us2y_live['last']}% | {us2y_live['source']} | {us2y_live['freshness_tag']}")
+        print(f"[INFO] US2Y 已接入实时源：{us2y_live['last']}% | {us2y_live['source']} | {us2y_live['freshness_tag']}", flush=True)
 
     snapshot = {
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
@@ -1054,7 +1050,7 @@ def collect_all_macro_data(run_mode: str, prefetched_quotes=None, prefetched_nyf
     return snapshot
 
 
-# ================= 8. AI 多模型自动切换分析引擎（强约束数据时效标注） =================
+# ================= 8. AI 主力锁定分析引擎（不降级 + 分钟级等待重试 + 时效铁律） =================
 FRESHNESS_PROMPT_RULE = """
 【数据时效铁律（必须严格执行，不得违背）】：
 1. 必须优先核对 JSON 中的 `0_data_freshness_manifest`（已精确标注每个指标的来源、实时状态、数据日期与 T+N）。
@@ -1157,8 +1153,8 @@ def build_prompt(macro_snapshot: dict) -> str:
 """
 
 
-def build_fallback_report(macro_snapshot: dict, err_reason: str) -> str:
-    """所有候选模型均不可用时的最后兜底：带完整日期与 T+N 标注的硬数据简报"""
+def build_fallback_report(macro_snapshot: dict, err_reason: str, attempts: int = 5) -> str:
+    """主力模型连续等待重试仍不可用时的保底输出：带完整日期与 T+N 标注的硬数据简报"""
     alerts = macro_snapshot.get("0_hard_rule_alerts", {})
     manifest = macro_snapshot.get("0_data_freshness_manifest", {})
     level = alerts.get("system_alert_level", "YELLOW")
@@ -1191,8 +1187,8 @@ def build_fallback_report(macro_snapshot: dict, err_reason: str) -> str:
     cal_block = "\n".join(f"• {c}" for c in cal_list) if cal_list else "• 近期无固定缴税/季末硬日历节点"
 
     return (
-        f"一、【红绿灯总评级（AI全线拥堵降级兜底版）】\n"
-        f"{badge}（注：主备 Gemini 模型全线拥堵，系统已自动输出带时效标注的硬数据兜底简报，原始错误：{err_reason[:120]}）\n"
+        f"一、【红绿灯总评级（主力模型持续拥堵保底版）】\n"
+        f"{badge}（注：已锁定 {GEMINI_MODEL} 不降级，连续等待重试 {attempts} 次后仍拥堵，系统已输出带时效标注的硬数据保底简报，原始错误：{err_reason[:120]}）\n"
         f"{alert_block}\n\n"
         f"二、【四维数据与跨资产速览】\n"
         f"• 总量水池：{_m('TGA')} ｜ {_m('商业银行准备金', '准备金')} ｜ {_m('ON_RRP', 'ON RRP')}\n"
@@ -1207,67 +1203,62 @@ def build_fallback_report(macro_snapshot: dict, err_reason: str) -> str:
 
 
 def analyze_with_gemini(macro_snapshot: dict):
-    """返回 (report_text, used_model_name)；主力优先，遇 503/429/404 自动平滑切换"""
+    """锁定单一主力模型绝不降级；遇 503/429 拥堵按 2m -> 3m -> 4m -> 5m 耐心等待重试"""
     if not GEMINI_API_KEY:
         raise ValueError("缺少 GEMINI_API_KEY，请检查 GitHub Repository Secrets 配置。")
 
     prompt = build_prompt(macro_snapshot)
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
     headers = {"x-goog-api-key": GEMINI_API_KEY, "Content-Type": "application/json"}
 
-    model_chain = []
-    for m in [GEMINI_MODEL] + [x.strip() for x in GEMINI_FALLBACK_MODELS.split(",") if x.strip()]:
-        if m and m not in model_chain:
-            model_chain.append(m)
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.2},
+    }
+    if ENABLE_GOOGLE_SEARCH:
+        payload["tools"] = [{"google_search": {}}]
 
+    retry_delays = GEMINI_RETRY_WAIT_SECONDS
+    max_attempts = len(retry_delays) + 1
     last_err = "unknown error"
 
-    for model_name in model_chain:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
-        payload = {
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.2},
-        }
-        if ENABLE_GOOGLE_SEARCH:
-            payload["tools"] = [{"google_search": {}}]
+    for attempt in range(1, max_attempts + 1):
+        try:
+            print(f"[INFO] 正在调用主力模型 {GEMINI_MODEL}（第 {attempt}/{max_attempts} 次尝试）...", flush=True)
+            resp = requests.post(url, headers=headers, json=payload, timeout=90)
 
-        for attempt in range(1, 3):
-            try:
+            if resp.status_code in (400, 403) and "tools" in payload:
+                print(f"[WARN] {GEMINI_MODEL} 不支持联网搜索({resp.status_code})，去掉 tools 立即重试", flush=True)
+                payload.pop("tools", None)
                 resp = requests.post(url, headers=headers, json=payload, timeout=90)
 
-                if resp.status_code in (400, 403) and "tools" in payload:
-                    print(f"[WARN] {model_name} 不支持联网搜索({resp.status_code})，去掉 tools 重试")
-                    payload.pop("tools", None)
-                    resp = requests.post(url, headers=headers, json=payload, timeout=90)
+            if resp.status_code == 200:
+                result = resp.json()
+                candidates = result.get("candidates") or []
+                if candidates:
+                    parts = candidates[0].get("content", {}).get("parts", [])
+                    text = "".join(p.get("text", "") for p in parts).strip()
+                    if text:
+                        print(f"[INFO] 主力模型 {GEMINI_MODEL} 第 {attempt} 次调用成功", flush=True)
+                        return text, GEMINI_MODEL
+                last_err = f"{GEMINI_MODEL} 返回空内容"
+            elif resp.status_code in (429, 500, 502, 503, 504):
+                last_err = f"HTTP {resp.status_code}: {resp.text[:140]}"
+            else:
+                resp.raise_for_status()
+        except requests.RequestException as exc:
+            last_err = str(exc)
 
-                if resp.status_code == 200:
-                    result = resp.json()
-                    candidates = result.get("candidates") or []
-                    if candidates:
-                        parts = candidates[0].get("content", {}).get("parts", [])
-                        text = "".join(p.get("text", "") for p in parts).strip()
-                        if text:
-                            print(f"[INFO] 已成功通过模型 {model_name} 生成 AI 简报")
-                            return text, model_name
-                    last_err = f"{model_name} 返回空内容"
-                elif resp.status_code in (400, 404):
-                    print(f"[WARN] 模型 {model_name} 不可用({resp.status_code})，立刻切换下一个备用模型")
-                    last_err = f"{model_name} HTTP {resp.status_code}: {resp.text[:140]}"
-                    break
-                elif resp.status_code in (429, 500, 502, 503, 504):
-                    last_err = f"{model_name} HTTP {resp.status_code}: {resp.text[:140]}"
-                else:
-                    resp.raise_for_status()
-            except requests.RequestException as exc:
-                last_err = f"{model_name}: {exc}"
+        if attempt < max_attempts:
+            wait_s = retry_delays[attempt - 1]
+            print(
+                f"[WARN] {GEMINI_MODEL} 遇拥堵/失败（{last_err}），将在 {wait_s // 60} 分 {wait_s % 60} 秒后重试...",
+                flush=True,
+            )
+            time.sleep(wait_s)
 
-            if attempt < 2:
-                print(f"[WARN] {model_name} 第 {attempt}/2 次失败（{last_err}），10 秒后重试...")
-                time.sleep(10)
-
-        print(f"[WARN] 模型 {model_name} 暂不可用，切换下一个备用模型...")
-
-    print(f"[ERROR] 所有候选模型均不可用，启用硬数据兜底简报：{last_err}")
-    return build_fallback_report(macro_snapshot, last_err), f"{GEMINI_MODEL}(fallback)"
+    print(f"[ERROR] 主力模型 {GEMINI_MODEL} 连续等待重试 {max_attempts} 次仍拥堵，输出硬数据保底简报：{last_err}", flush=True)
+    return build_fallback_report(macro_snapshot, last_err, attempts=max_attempts), f"{GEMINI_MODEL}(fallback)"
 
 
 # ================= 9. 构造网页数据 & 自动归档近 30 天历史 =================
@@ -1425,7 +1416,7 @@ def save_latest_and_archive(payload: dict):
     """写入 latest_report.json，同时按北京时间归档至 history/ 并自动清理 30 天前旧档"""
     with open(OUTPUT_JSON_PATH, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    print(f"[INFO] 已更新 {OUTPUT_JSON_PATH}")
+    print(f"[INFO] 已更新 {OUTPUT_JSON_PATH}", flush=True)
 
     os.makedirs(HISTORY_DIR, exist_ok=True)
     now_utc = datetime.now(timezone.utc)
@@ -1440,7 +1431,7 @@ def save_latest_and_archive(payload: dict):
 
     with open(rel_file_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    print(f"[INFO] 已归档历史快照：{rel_file_path}")
+    print(f"[INFO] 已归档历史快照：{rel_file_path}", flush=True)
 
     existing_items = []
     if os.path.exists(HISTORY_INDEX_PATH):
@@ -1452,7 +1443,7 @@ def save_latest_and_archive(payload: dict):
                 elif isinstance(raw_idx, dict) and isinstance(raw_idx.get("items"), list):
                     existing_items = raw_idx["items"]
         except Exception as exc:
-            print(f"[WARN] 读取 {HISTORY_INDEX_PATH} 失败，将重建索引: {exc}")
+            print(f"[WARN] 读取 {HISTORY_INDEX_PATH} 失败，将重建索引: {exc}", flush=True)
 
     new_entry = {
         "id": archive_id,
@@ -1493,7 +1484,7 @@ def save_latest_and_archive(payload: dict):
                 os.remove(os.path.join(HISTORY_DIR, fname))
                 removed_count += 1
             except OSError as exc:
-                print(f"[WARN] 清理旧归档 {fname} 失败: {exc}")
+                print(f"[WARN] 清理旧归档 {fname} 失败: {exc}", flush=True)
 
     index_payload = {
         "updated_at_utc": now_utc.strftime("%Y-%m-%d %H:%M UTC"),
@@ -1505,13 +1496,16 @@ def save_latest_and_archive(payload: dict):
     with open(HISTORY_INDEX_PATH, "w", encoding="utf-8") as f:
         json.dump(index_payload, f, ensure_ascii=False, indent=2)
 
-    print(f"[INFO] 已更新 {HISTORY_INDEX_PATH}（当前保留 {len(retained)} 条近 {HISTORY_RETENTION_DAYS} 天记录，清理过期文件 {removed_count} 个）")
+    print(
+        f"[INFO] 已更新 {HISTORY_INDEX_PATH}（当前保留 {len(retained)} 条近 {HISTORY_RETENTION_DAYS} 天记录，清理过期文件 {removed_count} 个）",
+        flush=True,
+    )
 
 
 # ================= 10. Telegram 推送 =================
 def send_telegram(text: str):
     if not TG_BOT_TOKEN or not TG_CHAT_ID:
-        print("[WARN] 未配置 Telegram 密钥，跳过推送。")
+        print("[WARN] 未配置 Telegram 密钥，跳过推送。", flush=True)
         return
     url = f"https://api.telegram.org/bot{TG_BOT_TOKEN}/sendMessage"
     for i in range(0, len(text), 3900):
@@ -1525,7 +1519,7 @@ def send_telegram(text: str):
 
 def main():
     us_now = get_us_eastern_now()
-    print(f"[INFO] 启动监控，模式={RUN_MODE}，定时触发={IS_SCHEDULED}，美东时间={us_now.strftime('%Y-%m-%d %H:%M %Z')}")
+    print(f"[INFO] 启动监控，模式={RUN_MODE}，定时触发={IS_SCHEDULED}，美东时间={us_now.strftime('%Y-%m-%d %H:%M %Z')}", flush=True)
 
     # 模式 A：24h 极速静默雷达（先扫盘，无新警报直接退出，0 AI 消耗）
     if RUN_MODE == "radar_scan":
@@ -1541,16 +1535,16 @@ def main():
 
         candidates = evaluate_radar_candidates(quotes, nyfed, us_now)
         if not candidates:
-            print("[INFO] 24h 雷达巡检平静，未触及任何异动阈值，静默结束。")
+            print("[INFO] 24h 雷达巡检平静，未触及任何异动阈值，静默结束。", flush=True)
             return
 
         state = load_alert_state()
         fresh_alerts = filter_cooled_alerts(candidates, state)
         if not fresh_alerts:
-            print("[INFO] 触发项均在 4 小时冷却期内，防刷屏静默结束。")
+            print("[INFO] 触发项均在 4 小时冷却期内，防刷屏静默结束。", flush=True)
             return
 
-        print(f"[ALERT] 触发新异动警报 {len(fresh_alerts)} 条，唤醒 AI 深度分析...")
+        print(f"[ALERT] 触发新异动警报 {len(fresh_alerts)} 条，唤醒主力模型深度分析...", flush=True)
         snapshot = collect_all_macro_data(
             run_mode="radar_scan",
             prefetched_quotes=quotes,
@@ -1562,20 +1556,20 @@ def main():
         save_alert_state([x["key"] for x in fresh_alerts], state)
 
         final_msg = "⚡【24h 异动雷达急报】⚡\n\n" + report
-        print(final_msg)
+        print(final_msg, flush=True)
         send_telegram(final_msg)
         return
 
     # 模式 B & C：早间全量复盘（daily_brief）或 晚间盘前突击（premarket_brief）
     effective_mode = RUN_MODE
     if IS_SCHEDULED and RUN_MODE == "premarket_brief" and (us_now.hour >= 16 or us_now.hour < 4):
-        print(f"[WARN] premarket_brief 被定时队列延迟至美东 {us_now.strftime('%H:%M')}，自动转为 daily_brief")
+        print(f"[WARN] premarket_brief 被定时队列延迟至美东 {us_now.strftime('%H:%M')}，自动转为 daily_brief", flush=True)
         effective_mode = "daily_brief"
 
     snapshot = collect_all_macro_data(run_mode=effective_mode)
     level = snapshot["0_hard_rule_alerts"]["system_alert_level"]
     is_weekend = snapshot.get("is_weekend", False)
-    print(f"[INFO] 采集完成，模式={effective_mode}，周末={is_weekend}，硬规则评级={level}")
+    print(f"[INFO] 采集完成，模式={effective_mode}，周末={is_weekend}，硬规则评级={level}", flush=True)
 
     report, used_model = analyze_with_gemini(snapshot)
     save_latest_and_archive(build_web_payload(snapshot, report, used_model=used_model))
@@ -1588,7 +1582,7 @@ def main():
         prefix = ""
 
     final_msg = prefix + report
-    print(final_msg)
+    print(final_msg, flush=True)
     send_telegram(final_msg)
 
 
