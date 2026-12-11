@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-11 13:51 UTC",
-  "updated_at_bjt": "2026-12-11 21:51 北京时间",
+  "updated_at_utc": "2026-12-11 22:46 UTC",
+  "updated_at_bjt": "2026-12-12 06:46 北京时间",
   "retention_days": 30,
-  "count": 19,
+  "count": 20,
   "items": [
+    {
+      "id": "2026-12-12_0646_daily_brief",
+      "date": "2026-12-12",
+      "generated_at_bjt": "2026-12-12 06:46 北京时间",
+      "generated_at_utc": "2026-12-11 22:46 UTC",
+      "mode": "daily_brief",
+      "level": "YELLOW",
+      "headline": "🟡 黄灯（结构性紧缩警戒）",
+      "file": "history/2026-12-12_0646_daily_brief.json"
+    },
     {
       "id": "2026-12-11_2151_premarket_brief",
       "date": "2026-12-11",
