@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-11 06:16 UTC",
-  "updated_at_bjt": "2026-12-11 14:16 北京时间",
+  "updated_at_utc": "2026-12-11 13:51 UTC",
+  "updated_at_bjt": "2026-12-11 21:51 北京时间",
   "retention_days": 30,
-  "count": 18,
+  "count": 19,
   "items": [
+    {
+      "id": "2026-12-11_2151_premarket_brief",
+      "date": "2026-12-11",
+      "generated_at_bjt": "2026-12-11 21:51 北京时间",
+      "generated_at_utc": "2026-12-11 13:51 UTC",
+      "mode": "premarket_brief",
+      "level": "RED",
+      "headline": "【盘前突击】信号评级：🔴红灯。今晚开盘最大矛盾在于“盘前美债收益率与美元微幅回落诱导的弱修复，与美联储鹰派加息、AI债务裂痕及12月15日企业缴税抽水前夜的流动性枯竭”之间的剧烈对",
+      "file": "history/2026-12-11_2151_premarket_brief.json"
+    },
     {
       "id": "2026-12-11_1416_radar_scan",
       "date": "2026-12-11",
