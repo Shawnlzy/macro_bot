@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-10 22:46 UTC",
-  "updated_at_bjt": "2026-12-11 06:46 北京时间",
+  "updated_at_utc": "2026-12-11 00:16 UTC",
+  "updated_at_bjt": "2026-12-11 08:16 北京时间",
   "retention_days": 30,
-  "count": 16,
+  "count": 17,
   "items": [
+    {
+      "id": "2026-12-11_0816_radar_scan",
+      "date": "2026-12-11",
+      "generated_at_bjt": "2026-12-11 08:16 北京时间",
+      "generated_at_utc": "2026-12-11 00:16 UTC",
+      "mode": "radar_scan",
+      "level": "RED",
+      "headline": "【24h雷达急报】静默雷达触发“比特币急跌（-6.78%，现价 $47003.63）”、“黄金杀跌（-2.99%，现价 3688.0）”以及“23/5 期货跨资产共振杀跌（NQ -",
+      "file": "history/2026-12-11_0816_radar_scan.json"
+    },
     {
       "id": "2026-12-11_0646_daily_brief",
       "date": "2026-12-11",
