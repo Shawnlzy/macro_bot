@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-11 00:16 UTC",
-  "updated_at_bjt": "2026-12-11 08:16 北京时间",
+  "updated_at_utc": "2026-12-11 06:16 UTC",
+  "updated_at_bjt": "2026-12-11 14:16 北京时间",
   "retention_days": 30,
-  "count": 17,
+  "count": 18,
   "items": [
+    {
+      "id": "2026-12-11_1416_radar_scan",
+      "date": "2026-12-11",
+      "generated_at_bjt": "2026-12-11 14:16 北京时间",
+      "generated_at_utc": "2026-12-11 06:16 UTC",
+      "mode": "radar_scan",
+      "level": "RED",
+      "headline": "【24h雷达急报】静默雷达触发红色警报：黄金期货单日杀跌 -1.85%，现价 3676.4。",
+      "file": "history/2026-12-11_1416_radar_scan.json"
+    },
     {
       "id": "2026-12-11_0816_radar_scan",
       "date": "2026-12-11",
