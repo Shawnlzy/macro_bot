@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-11 22:46 UTC",
-  "updated_at_bjt": "2026-12-12 06:46 北京时间",
+  "updated_at_utc": "2026-12-12 22:45 UTC",
+  "updated_at_bjt": "2026-12-13 06:45 北京时间",
   "retention_days": 30,
-  "count": 20,
+  "count": 21,
   "items": [
+    {
+      "id": "2026-12-13_0645_weekend_watch",
+      "date": "2026-12-13",
+      "generated_at_bjt": "2026-12-13 06:45 北京时间",
+      "generated_at_utc": "2026-12-12 22:45 UTC",
+      "mode": "weekend_watch",
+      "level": "YELLOW",
+      "headline": "【周末值守】🟡 黄灯（紧缩惯性与信用裂痕共振，警惕下周缴税抽水）",
+      "file": "history/2026-12-13_0645_weekend_watch.json"
+    },
     {
       "id": "2026-12-12_0646_daily_brief",
       "date": "2026-12-12",
