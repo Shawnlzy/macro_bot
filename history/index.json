@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-12 22:45 UTC",
-  "updated_at_bjt": "2026-12-13 06:45 北京时间",
+  "updated_at_utc": "2026-12-13 22:46 UTC",
+  "updated_at_bjt": "2026-12-14 06:46 北京时间",
   "retention_days": 30,
-  "count": 21,
+  "count": 22,
   "items": [
+    {
+      "id": "2026-12-14_0646_weekend_watch",
+      "date": "2026-12-14",
+      "generated_at_bjt": "2026-12-14 06:46 北京时间",
+      "generated_at_utc": "2026-12-13 22:46 UTC",
+      "mode": "weekend_watch",
+      "level": "YELLOW",
+      "headline": "【周末值守】🟡黄灯（偏紧预警，警惕周初AI信用冲击与缴税抽水共振）",
+      "file": "history/2026-12-14_0646_weekend_watch.json"
+    },
     {
       "id": "2026-12-13_0645_weekend_watch",
       "date": "2026-12-13",
