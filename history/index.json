@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-13 22:46 UTC",
-  "updated_at_bjt": "2026-12-14 06:46 北京时间",
+  "updated_at_utc": "2026-12-14 13:46 UTC",
+  "updated_at_bjt": "2026-12-14 21:46 北京时间",
   "retention_days": 30,
-  "count": 22,
+  "count": 23,
   "items": [
+    {
+      "id": "2026-12-14_2146_premarket_brief",
+      "date": "2026-12-14",
+      "generated_at_bjt": "2026-12-14 21:46 北京时间",
+      "generated_at_utc": "2026-12-14 13:46 UTC",
+      "mode": "premarket_brief",
+      "level": "YELLOW",
+      "headline": "【盘前突击】状态：🟡黄灯。今晚开盘最大矛盾在于：美联储加息落地后信用收紧与明日（12-15）季度企业缴税日抽水迫近、流动性缓冲垫近乎耗尽，正在对撞盘前标普期货的孤立反弹与科技股的滞",
+      "file": "history/2026-12-14_2146_premarket_brief.json"
+    },
     {
       "id": "2026-12-14_0646_weekend_watch",
       "date": "2026-12-14",
