@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-14 13:46 UTC",
-  "updated_at_bjt": "2026-12-14 21:46 北京时间",
+  "updated_at_utc": "2026-12-14 20:15 UTC",
+  "updated_at_bjt": "2026-12-15 04:15 北京时间",
   "retention_days": 30,
-  "count": 23,
+  "count": 24,
   "items": [
+    {
+      "id": "2026-12-15_0415_radar_scan",
+      "date": "2026-12-15",
+      "generated_at_bjt": "2026-12-15 04:15 北京时间",
+      "generated_at_utc": "2026-12-14 20:15 UTC",
+      "mode": "radar_scan",
+      "level": "RED",
+      "headline": "【24h雷达急报】触发红警：黄金期货单日杀跌 -1.5%，现报 3687.6（实时 T+0）。",
+      "file": "history/2026-12-15_0415_radar_scan.json"
+    },
     {
       "id": "2026-12-14_2146_premarket_brief",
       "date": "2026-12-14",
