@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-14 22:45 UTC",
-  "updated_at_bjt": "2026-12-15 06:45 北京时间",
+  "updated_at_utc": "2026-12-15 00:21 UTC",
+  "updated_at_bjt": "2026-12-15 08:21 北京时间",
   "retention_days": 30,
-  "count": 25,
+  "count": 26,
   "items": [
+    {
+      "id": "2026-12-15_0821_radar_scan",
+      "date": "2026-12-15",
+      "generated_at_bjt": "2026-12-15 08:21 北京时间",
+      "generated_at_utc": "2026-12-15 00:21 UTC",
+      "mode": "radar_scan",
+      "level": "RED",
+      "headline": "【24h雷达急报】系统触发四重红警：比特币 24h 急跌 -4.02%（现价 $45670.57），叠加隔夜美股与实时黄金下挫、美元走强构成“股金币三杀”警报。",
+      "file": "history/2026-12-15_0821_radar_scan.json"
+    },
     {
       "id": "2026-12-15_0645_daily_brief",
       "date": "2026-12-15",
