@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-15 00:21 UTC",
-  "updated_at_bjt": "2026-12-15 08:21 北京时间",
+  "updated_at_utc": "2026-12-15 14:11 UTC",
+  "updated_at_bjt": "2026-12-15 22:11 北京时间",
   "retention_days": 30,
-  "count": 26,
+  "count": 27,
   "items": [
+    {
+      "id": "2026-12-15_2211_premarket_brief",
+      "date": "2026-12-15",
+      "generated_at_bjt": "2026-12-15 22:11 北京时间",
+      "generated_at_utc": "2026-12-15 14:11 UTC",
+      "mode": "premarket_brief",
+      "level": "YELLOW",
+      "headline": "【盘前突击】系统信号：🟡黄灯。今晚开盘最大矛盾在于：核心通胀粘性与季度缴税日流动性抽水警报未除，但纳指与标普期货却在盘前逆势大涨，呈现“紧缩基本面与薄盘技术面强弹”的剧烈背离。",
+      "file": "history/2026-12-15_2211_premarket_brief.json"
+    },
     {
       "id": "2026-12-15_0821_radar_scan",
       "date": "2026-12-15",

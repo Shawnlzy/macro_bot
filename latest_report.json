@@ -1,141 +1,134 @@
 {
   "schema_version": "2.0",
-  "generated_at_utc": "2026-12-15 00:21 UTC",
-  "generated_at_bjt": "2026-12-15 08:21 北京时间",
+  "generated_at_utc": "2026-12-15 14:11 UTC",
+  "generated_at_bjt": "2026-12-15 22:11 北京时间",
   "date_bjt": "2026-12-15",
-  "mode": "radar_scan",
+  "mode": "premarket_brief",
   "is_weekend": false,
   "model": "gemini-4-hydrogen",
-  "level": "RED",
-  "headline": "【24h雷达急报】系统触发四重红警：比特币 24h 急跌 -4.02%（现价 $45670.57），叠加隔夜美股与实时黄金下挫、美元走强构成“股金币三杀”警报。",
+  "level": "YELLOW",
+  "headline": "【盘前突击】系统信号：🟡黄灯。今晚开盘最大矛盾在于：核心通胀粘性与季度缴税日流动性抽水警报未除，但纳指与标普期货却在盘前逆势大涨，呈现“紧缩基本面与薄盘技术面强弹”的剧烈背离。",
   "freshness": {
     "TGA": {
       "value": "811.44B",
       "source": "美国财政部DTS官方",
-      "freshness": "2026-12-11, T+1"
+      "freshness": "2026-12-11, T+2"
     },
     "商业银行准备金": {
       "value": "2.992T",
       "source": "美联储H.4.1/FRED",
-      "freshness": "周频 2026-12-09, T+3"
+      "freshness": "周频 2026-12-09, T+4"
     },
     "美联储总资产": {
       "value": "6.743T",
       "source": "美联储H.4.1/FRED",
-      "freshness": "周频 2026-12-09, T+3"
+      "freshness": "周频 2026-12-09, T+4"
     },
     "SOFR": {
-      "value": "4.13%",
+      "value": "4.14%",
       "source": "纽约联储官方",
-      "freshness": "2026-12-11, T+1"
+      "freshness": "2026-12-14, T+1"
     },
     "EFFR": {
       "value": "4.14%",
       "source": "纽约联储官方",
-      "freshness": "2026-12-11, T+1"
+      "freshness": "2026-12-11, T+2"
     },
     "SRF": {
-      "value": "0.001B",
+      "value": "0.0B",
       "source": "纽约联储官方",
-      "freshness": "2026-12-14, T+0"
+      "freshness": "2026-12-15, T+0"
     },
     "ON_RRP": {
       "value": "0.329B",
       "source": "纽约联储官方",
-      "freshness": "2026-12-14, T+0"
+      "freshness": "2026-12-14, T+1"
     },
     "美债回购": {
       "value": "Liquidity Support",
       "source": "美国财政部官方",
-      "freshness": "操作日 2026-12-08, T+4"
+      "freshness": "操作日 2026-12-08, T+5"
     },
     "US10Y": {
-      "value": "4.853% (-0.6 bps)",
+      "value": "4.867% (+0.8 bps)",
       "source": "CNBC 24h实时现金债(US10Y)",
-      "freshness": "实时 T+0 (12-15 08:15 BJT)"
+      "freshness": "实时 T+0 (12-15 21:45 BJT)"
     },
     "US2Y": {
-      "value": "4.727% (-0.9 bps)",
+      "value": "4.736% (+0.0 bps)",
       "source": "CNBC 24h实时现金债(US2Y)",
-      "freshness": "实时 T+0 (12-15 08:14 BJT)"
+      "freshness": "实时 T+0 (12-15 21:45 BJT)"
     },
     "IG信用利差": {
       "value": "0.99%",
       "source": "ICE BofA/FRED",
-      "freshness": "2026-12-11, T+1"
+      "freshness": "2026-12-11, T+2"
     },
     "HY信用利差": {
       "value": "3.8%",
       "source": "ICE BofA/FRED",
-      "freshness": "2026-12-11, T+1"
+      "freshness": "2026-12-11, T+2"
     },
     "黄金期货": {
-      "value": "3677.9 (-1.76%)",
+      "value": "3721.4 (+0.86%)",
       "source": "Yahoo实时(GC=F)",
-      "freshness": "实时 T+0 (12-15 08:05 BJT)"
+      "freshness": "实时 T+0 (12-15 21:35 BJT)"
     },
     "比特币": {
-      "value": "45670.57 (-4.02%)",
+      "value": "45821.76 (-0.0%)",
       "source": "Yahoo实时(BTC-USD)",
-      "freshness": "实时 T+0 (12-15 08:15 BJT)"
+      "freshness": "实时 T+0 (12-15 21:45 BJT)"
     },
     "NQ期货": {
-      "value": "26346.5 (+0.09%)",
+      "value": "26475.75 (+1.88%)",
       "source": "Yahoo实时(NQ=F)",
-      "freshness": "实时 T+0 (12-15 08:05 BJT)"
+      "freshness": "实时 T+0 (12-15 21:35 BJT)"
     },
     "ES期货": {
-      "value": "7077.0 (+0.12%)",
+      "value": "7096.25 (+1.49%)",
       "source": "Yahoo实时(ES=F)",
-      "freshness": "实时 T+0 (12-15 08:05 BJT)"
+      "freshness": "实时 T+0 (12-15 21:35 BJT)"
     },
     "标普现指": {
       "value": "6984.58 (-1.15%)",
       "source": "Yahoo实时(^GSPC)",
-      "freshness": "最新收盘/延时 (2026-12-14 16:53 ET, T+0)"
+      "freshness": "最新收盘/延时 (2026-12-14 16:53 ET, T+1)"
     },
     "纳指100现指": {
       "value": "25951.63 (-1.37%)",
       "source": "Yahoo实时(^NDX)",
-      "freshness": "最新收盘/延时 (2026-12-14 17:15 ET, T+0)"
+      "freshness": "最新收盘/延时 (2026-12-14 17:15 ET, T+1)"
     },
     "美元指数DXY": {
-      "value": "105.93 (+0.4%)",
+      "value": "106.01 (+0.08%)",
       "source": "Yahoo实时(DX-Y.NYB)",
-      "freshness": "近实时 T+0 (12-15 07:04 BJT)"
+      "freshness": "实时 T+0 (12-15 21:35 BJT)"
     },
     "VIX恐慌指数": {
-      "value": "24.61 (+5.85%)",
+      "value": "23.28 (-5.4%)",
       "source": "Yahoo实时(^VIX)",
-      "freshness": "最新收盘/延时 (2026-12-14 16:15 ET, T+0)"
+      "freshness": "实时 T+0 (12-15 21:30 BJT)"
     }
   },
   "alerts": {
-    "system_alert_level": "RED",
-    "red_alerts": [
-      "比特币急跌触发雷达：24h 下挫 -4.02%（现价 $45670.57）",
-      "比特币流动性急杀红警：单日大跌 -4.02%（现价 $45670.57）",
-      "股金币三杀：BTC(-4.02%)、黄金(-1.76%)、标普(-1.15%) 同步下挫",
-      "股金同杀 + 美元走强：黄金(-1.76%)、标普(-1.15%) 同跌，DXY +0.4%"
-    ],
+    "system_alert_level": "YELLOW",
+    "red_alerts": [],
     "yellow_alerts": [
-      "商业银行准备金逼近警戒区（2.992T，周频 2026-12-09, T+3）",
-      "ON RRP 流动性缓冲垫近乎耗尽（仅剩 0.329B，2026-12-14, T+0）",
-      "黄金剧烈波动：单日变化 -1.76%（现价 3677.9）"
+      "商业银行准备金逼近警戒区（2.992T，周频 2026-12-09, T+4）",
+      "ON RRP 流动性缓冲垫近乎耗尽（仅剩 0.329B，2026-12-14, T+1）",
+      "美股期货显著波动（注意薄盘回补风险）：NQ(+1.88%)、ES(+1.49%)"
     ],
-    "radar_triggers": [
-      "比特币急跌触发雷达：24h 下挫 -4.02%（现价 $45670.57）"
-    ]
+    "radar_triggers": []
   },
   "kpis": {
     "tga_billions": 811.44,
     "tga_daily_chg_b": 5.9,
     "bank_reserves_trillions": 2.992,
     "on_rrp_billions": 0.329,
-    "sofr_pct": 4.13,
+    "sofr_pct": 4.14,
     "effr_pct": 4.14,
-    "sofr_effr_spread_bps": -1.0,
-    "srf_billions": 0.001,
+    "sofr_effr_spread_bps": 0.0,
+    "srf_billions": 0.0,
     "buyback_latest": {
       "operation_date": "2026-12-08",
       "operation_type": "Liquidity Support",
@@ -143,34 +136,34 @@
       "accepted_b": 0.91,
       "offer_to_cover": null
     },
-    "us10y_pct": 4.853,
-    "us2y_pct": 4.727,
+    "us10y_pct": 4.867,
+    "us2y_pct": 4.736,
     "ig_oas_pct": 0.99,
     "hy_oas_pct": 3.8,
     "markets": {
       "gold_futures": {
-        "last": 3677.9,
-        "prev": 3743.7,
-        "chg_pct": -1.76,
+        "last": 3721.4,
+        "prev": 3689.6,
+        "chg_pct": 0.86,
         "source": "Yahoo实时(GC=F)",
         "is_realtime": true,
-        "date": "2026-12-14",
-        "quote_time_et": "2026-12-14 19:05 EST",
-        "quote_time_bjt": "2026-12-15 08:05 BJT",
+        "date": "2026-12-15",
+        "quote_time_et": "2026-12-15 08:35 EST",
+        "quote_time_bjt": "2026-12-15 21:35 BJT",
         "age_minutes": 10,
-        "freshness_tag": "实时 T+0 (12-15 08:05 BJT)"
+        "freshness_tag": "实时 T+0 (12-15 21:35 BJT)"
       },
       "btc_usd": {
-        "last": 45670.57,
-        "prev": 47585.77,
-        "chg_pct": -4.02,
+        "last": 45821.76,
+        "prev": 45821.76,
+        "chg_pct": -0.0,
         "source": "Yahoo实时(BTC-USD)",
         "is_realtime": true,
-        "date": "2026-12-14",
-        "quote_time_et": "2026-12-14 19:15 EST",
-        "quote_time_bjt": "2026-12-15 08:15 BJT",
+        "date": "2026-12-15",
+        "quote_time_et": "2026-12-15 08:45 EST",
+        "quote_time_bjt": "2026-12-15 21:45 BJT",
         "age_minutes": 0,
-        "freshness_tag": "实时 T+0 (12-15 08:15 BJT)"
+        "freshness_tag": "实时 T+0 (12-15 21:45 BJT)"
       },
       "sp500": {
         "last": 6984.58,
@@ -181,8 +174,8 @@
         "date": "2026-12-14",
         "quote_time_et": "2026-12-14 16:53 EST",
         "quote_time_bjt": "2026-12-15 05:53 BJT",
-        "age_minutes": 142,
-        "freshness_tag": "最新收盘/延时 (2026-12-14 16:53 ET, T+0)"
+        "age_minutes": 952,
+        "freshness_tag": "最新收盘/延时 (2026-12-14 16:53 ET, T+1)"
       },
       "nasdaq100": {
         "last": 25951.63,
@@ -193,56 +186,56 @@
         "date": "2026-12-14",
         "quote_time_et": "2026-12-14 17:15 EST",
         "quote_time_bjt": "2026-12-15 06:15 BJT",
-        "age_minutes": 119,
-        "freshness_tag": "最新收盘/延时 (2026-12-14 17:15 ET, T+0)"
+        "age_minutes": 929,
+        "freshness_tag": "最新收盘/延时 (2026-12-14 17:15 ET, T+1)"
       },
       "es_futures": {
-        "last": 7077.0,
-        "prev": 7068.75,
-        "chg_pct": 0.12,
+        "last": 7096.25,
+        "prev": 6991.75,
+        "chg_pct": 1.49,
         "source": "Yahoo实时(ES=F)",
         "is_realtime": true,
-        "date": "2026-12-14",
-        "quote_time_et": "2026-12-14 19:05 EST",
-        "quote_time_bjt": "2026-12-15 08:05 BJT",
+        "date": "2026-12-15",
+        "quote_time_et": "2026-12-15 08:35 EST",
+        "quote_time_bjt": "2026-12-15 21:35 BJT",
         "age_minutes": 10,
-        "freshness_tag": "实时 T+0 (12-15 08:05 BJT)"
+        "freshness_tag": "实时 T+0 (12-15 21:35 BJT)"
       },
       "nq_futures": {
-        "last": 26346.5,
-        "prev": 26322.5,
-        "chg_pct": 0.09,
+        "last": 26475.75,
+        "prev": 25987.25,
+        "chg_pct": 1.88,
         "source": "Yahoo实时(NQ=F)",
         "is_realtime": true,
-        "date": "2026-12-14",
-        "quote_time_et": "2026-12-14 19:05 EST",
-        "quote_time_bjt": "2026-12-15 08:05 BJT",
+        "date": "2026-12-15",
+        "quote_time_et": "2026-12-15 08:35 EST",
+        "quote_time_bjt": "2026-12-15 21:35 BJT",
         "age_minutes": 10,
-        "freshness_tag": "实时 T+0 (12-15 08:05 BJT)"
+        "freshness_tag": "实时 T+0 (12-15 21:35 BJT)"
       },
       "dxy": {
-        "last": 105.93,
-        "prev": 105.51,
-        "chg_pct": 0.4,
+        "last": 106.01,
+        "prev": 105.92,
+        "chg_pct": 0.08,
         "source": "Yahoo实时(DX-Y.NYB)",
         "is_realtime": true,
-        "date": "2026-12-14",
-        "quote_time_et": "2026-12-14 18:04 EST",
-        "quote_time_bjt": "2026-12-15 07:04 BJT",
-        "age_minutes": 70,
-        "freshness_tag": "近实时 T+0 (12-15 07:04 BJT)"
+        "date": "2026-12-15",
+        "quote_time_et": "2026-12-15 08:35 EST",
+        "quote_time_bjt": "2026-12-15 21:35 BJT",
+        "age_minutes": 10,
+        "freshness_tag": "实时 T+0 (12-15 21:35 BJT)"
       },
       "vix": {
-        "last": 24.61,
-        "prev": 23.25,
-        "chg_pct": 5.85,
+        "last": 23.28,
+        "prev": 24.61,
+        "chg_pct": -5.4,
         "source": "Yahoo实时(^VIX)",
-        "is_realtime": false,
-        "date": "2026-12-14",
-        "quote_time_et": "2026-12-14 16:15 EST",
-        "quote_time_bjt": "2026-12-15 05:15 BJT",
-        "age_minutes": 180,
-        "freshness_tag": "最新收盘/延时 (2026-12-14 16:15 ET, T+0)"
+        "is_realtime": true,
+        "date": "2026-12-15",
+        "quote_time_et": "2026-12-15 08:30 EST",
+        "quote_time_bjt": "2026-12-15 21:30 BJT",
+        "age_minutes": 15,
+        "freshness_tag": "实时 T+0 (12-15 21:30 BJT)"
       }
     }
   },
@@ -369,8 +362,8 @@
         "value": 4.88
       },
       {
-        "date": "2026-12-14",
-        "value": 4.853
+        "date": "2026-12-15",
+        "value": 4.867
       }
     ],
     "ig_oas_series": [
@@ -417,10 +410,6 @@
     ],
     "sofr_series": [
       {
-        "date": "2026-11-30",
-        "rate": 4.03
-      },
-      {
         "date": "2026-12-01",
         "rate": 4.02
       },
@@ -455,16 +444,13 @@
       {
         "date": "2026-12-11",
         "rate": 4.13
+      },
+      {
+        "date": "2026-12-14",
+        "rate": 4.14
       }
     ],
     "srf_series": [
-      {
-        "date": "2026-12-09",
-        "type": "Repo",
-        "term": "Overnight",
-        "submitted_b": 0.001,
-        "accepted_b": 0.001
-      },
       {
         "date": "2026-12-09",
         "type": "Repo",
@@ -513,6 +499,13 @@
         "term": "Overnight",
         "submitted_b": 0.001,
         "accepted_b": 0.001
+      },
+      {
+        "date": "2026-12-15",
+        "type": "Repo",
+        "term": "Overnight",
+        "submitted_b": 0.0,
+        "accepted_b": 0.0
       }
     ]
   },
@@ -549,6 +542,18 @@
     },
     {
       "source": "CNBC_Economy",
+      "title": "Wholesale prices fell 0.1% in November, but core excluding food and energy rose 0.4%",
+      "link": "https://www.cnbc.com/2026/12/15/wholesale-prices-fell-0point1percent-in-november-but-core-excluding-food-and-energy-rose-0point4percent.html",
+      "pubDate": "Tue, 15 Dec 2026 13:44:09 GMT"
+    },
+    {
+      "source": "CNBC_Economy",
+      "title": "China's economy shows continued weakness in November as key economic indicators disappoint",
+      "link": "https://www.cnbc.com/2026/12/15/china-economy-retail-sales-november.html",
+      "pubDate": "Tue, 15 Dec 2026 03:30:00 GMT"
+    },
+    {
+      "source": "CNBC_Economy",
       "title": "India’s retail inflation jumps to 6.17% in November, undershooting forecasts",
       "link": "https://www.cnbc.com/2026/12/14/india-inflation-november-food-oil.html",
       "pubDate": "Mon, 14 Dec 2026 11:07:32 GMT"
@@ -572,16 +577,10 @@
       "pubDate": "Fri, 11 Dec 2026 20:37:45 GMT"
     },
     {
-      "source": "CNBC_Economy",
-      "title": "U.S. budget deficit jumped in November, now up 28% from a year ago on debt financing burden",
-      "link": "https://www.cnbc.com/2026/12/10/us-budget-deficit-jumped-in-november-now-up-28percent-from-a-year-ago-on-debt-financing-burden.html",
-      "pubDate": "Thu, 10 Dec 2026 19:51:51 GMT"
-    },
-    {
-      "source": "CNBC_Economy",
-      "title": "U.S. consumer prices dip in November, but annual rate still 3.7%",
-      "link": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html",
-      "pubDate": "Thu, 10 Dec 2026 22:57:36 GMT"
+      "source": "CNBC_Finance",
+      "title": "Coalition of 24 states seek to halt federal regulator’s prediction market rule",
+      "link": "https://www.cnbc.com/2026/12/14/24-states-challenge-cftcs-prediction-market-rule.html",
+      "pubDate": "Tue, 15 Dec 2026 00:06:26 GMT"
     },
     {
       "source": "CNBC_Finance",
@@ -608,18 +607,6 @@
       "pubDate": "Sat, 12 Dec 2026 16:00:01 GMT"
     },
     {
-      "source": "CNBC_Finance",
-      "title": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
-      "link": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
-      "pubDate": "Fri, 11 Dec 2026 19:52:02 GMT"
-    },
-    {
-      "source": "CNBC_Finance",
-      "title": "Prediction markets whiff on Time ‘Person of the Year’ after Dario Amodei revealed as winner",
-      "link": "https://www.cnbc.com/2026/12/10/time-person-year-dario-amodei-prediction-markets.html",
-      "pubDate": "Thu, 10 Dec 2026 21:12:47 GMT"
-    },
-    {
       "source": "Macro_Plumbing",
       "title": "Asia-Pacific Roundup: Australia’s TGA seeks feedback on MDSAP-supported medical device pathways - RAPS",
       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPelFiaUFtVDg3MmROcWRPcmZxaUVfRWhaSnVHYWx6YVhSS3RMY3VxTXoycFZQQ1ItZ3Q2bTFuSnpSb3A2R2gzTS1Cd0NyYkdUdXN3VE1USEpOTVY1VkVMTzA2VjVYNFlBMkZpWlBhd0dIb3g1Zk9ReWIxU1Z5YTNVc3BPVkIyU1ViR2xraDdvQ3E3Mi1Sa0ZUeXh4b1FuRTZ6OEZBVnNOVkI3d1E0RjVnZjdBTG9qM1plTXhDVmNWeWp5UFdIZkE2aw?oc=5",
@@ -627,39 +614,63 @@
     },
     {
       "source": "Macro_Plumbing",
-      "title": "Current ARM mortgage rates report for Dec. 14, 2026 - Fortune",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9ZVjl3QzFmRGppeDhJd2FoMERpckFRVTdhMkg4aTkwY1p5VEFGMzl6eVlZTGlXU3p1SnY0T3hyZ1ZGTElhS1hqeXR5WS1kNFRVTk9CMVlhaDI2SFZqVE5RMll2R1pibGMyMHJfMVdwQ0dWdm8?oc=5",
-      "pubDate": "Mon, 14 Dec 2026 08:01:00 GMT"
+      "title": "CME Group registers record OI and single-day volume in Eris SOFR Swap futures - FX News Group",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPQlJGVVZlcFg0czFwM0NxTS1Vc29NM0REWHBveXJHTDIydWRFREdxNEtxVHFoQjJDV0h6NzQzam03TmRDX2lybnU1ZWdjUWhCai03WEFTRWJwOHFUSFMtQ19PX0tIajNjTm80cHJ3OGMwRDBWdllNR3V6Sjd3OVN0N3BNMW5XQ2RkNnFDTTYyMDJObXVINklqSHB1eTFBUkVMQklDSVpTUXREeXdPVEZkR1RWcHg5VWcwNnk1YUNXbGc?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 13:39:17 GMT"
     },
     {
       "source": "Macro_Plumbing",
-      "title": "Exodus TGA Trailer Shows Off More Interstellar Action, Demo And Preorders Available Now - GameSpot",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOSmpTaG4yUzZwR05zTXo4TEdDb1pqRk1MYjJ0VEhMOXZhc3BQQk8yeV9YYVBYcDlyMV9vRXI2aV9la25nQmRGci1jM19VTnBPLUVmZU9ubkc1RDc5ZjA2VnVwUFc0QmU3TWNrVUVSNmhGdFNHZ0Z6QjN3NDFUbHNOUW1GZ2RmQnRjN1dOWjY5eXVFMHFkSG45cUlFUGtYcHVkaUlUSWxXS3p4X3ZNZTNhRDZPWWR3dEsxRkV5ekln?oc=5",
-      "pubDate": "Mon, 14 Dec 2026 11:44:47 GMT"
+      "title": "Current ARM mortgage rates report for Dec. 15, 2026 - Fortune",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5MWV9ybFgyZ2N2R0NmVEZKWG9FVDhuYk5GVVR0eHVTWkVaWlgyMDRPb0hMNVpKczNiVnpES3dmRk5xWWhtcWZYYW44TWRtOFNtanRDbUpaejM0TG51cHYzSEVFYUpsVGdEdGFjU1A1ZVBiVzI5?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 08:01:00 GMT"
     },
     {
       "source": "Macro_Plumbing",
-      "title": "The Most Pre-Ordered Game From TGA Is Neither Spyro Nor Injustice 3 - OpenCritic",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPYXpZcWFaMVhscXRjTUJVME9wX0RVX2hSaGZYeG9ROVVKbGRpX3dUelRVeGtLUDd4OWF6OUZ6XzViZ2xGRHlQalJVYUNiT0lrZWFqUUJxZmdWTTBsSXd5MTJTLVBaVnVEbTF1YU5YRDkzbzVnRDRRckNZN1l5MVM3MHRZX09OZnNNeDBBVGpxXzlmYkwyREd0cUg1aDZiTS00WkFV?oc=5",
-      "pubDate": "Mon, 14 Dec 2026 11:39:07 GMT"
+      "title": "Two Of The Biggest Games At TGA Proudly Denounce Use Of Generative AI - OpenCritic",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPRDh5SklUdnBGRHBrUkFyazZZMlFGQnFrc3hjaURkWVdJLVdUZHB2eU5JaGE0c2ZYSEFpMVFKUlRPQ183R2ZVMUJCaVUyN3BESUxVSVozNjhnRnEzYlVjSkVvaU12RHZQLTR4YlloZGEyWTlMendpZ1RqTFRSckFQZlRBRl8tTVhSZ3ZqUzJFTVFyZ1hKZE9aSjlNZ3lCQjd5LTUzUF9R?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 11:13:35 GMT"
     },
     {
       "source": "Macro_Plumbing",
-      "title": "The Simpsons Hit and Run Remastered Officially Revealed at Tga 2026 - IMDb",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE10cU02MTJ3dnAzdzNZZ1ZaWk9VQ0Z5aENuenZ3ZHhnMFJSOHpGaF9vLUZPT2Z6ZktCYVlhYmozdFdCSFhnV3lHclZpYThrSjk1b0ZJQmJ4M1ZKd1d3ZEVJb1lxT3VHSWc?oc=5",
-      "pubDate": "Mon, 14 Dec 2026 04:39:07 GMT"
+      "title": "ARRC Formally Recommends Term SOFR - Legal 500",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOWHdIclZjdlN1blN3ZjU5SXBjanJ3RzdKaHNleXpsRjE1MTh0UE1uYV95YUE2X2RaZkZ1TUp1WjBubFBwcmVFNktCaGRMMWZNUjBOZmhDcXhnYmU5SnU3U1hSaXBZRTYzWHV4QXg2aGFudFFYYXpndU12ZzJ1VHZRSmI0TmFlc1FoR3BncXBoeF96eVpJZGtKek1wczRmMTlXX2dOdkFUQ0VCdw?oc=5",
+      "pubDate": "Mon, 14 Dec 2026 20:10:59 GMT"
     },
     {
       "source": "Macro_Plumbing",
-      "title": "CoreWeave Closes $4.3B Loan Rated A- | 7.4% Yield On Facility Debt - Howl.Link",
-      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBQbVJzZjd5Sklob2lEUjdkNVF3aVhtVXQ1eXlteEhoMTZGcmFkLWJhLUZ3c2JramNtMGU4?oc=5",
-      "pubDate": "Mon, 14 Dec 2026 19:07:53 GMT"
+      "title": "Epsilon Healthcare Says TGA Approves Epsilon Pharma Soft Gel Capsule Manufacturing - TradingView",
+      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNYy1mVE1hcm1PZkRQaENwTmk1SHpLQVBWNjdrLWJuemd0ejFnQkpCZ3g4djUtang0Q3FYLXI0V0FSb0ZqNF9xNDlJQlhSOUV0NUFEcnk1QVVoTHJCVHUxc2x3WVZjdm5PNFFwWDdLY3hFbXhwZmJYS2RoOXZQdW1IT0pmc0t5N0pXMmtmcFlKN1RtYkJTb0ZFR0JMYkhEZjNXZjdjMzhMNi1uZ3FlVTJTc3FzTHhVSWVMZkF0VWJZTDEzek5sVDhpWkduYXppeTVHd2RoZjhueGJ5elJuQkFYTmdpc3BObXM?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 01:33:00 GMT"
+    },
+    {
+      "source": "AI_Credit_Banks",
+      "title": "'Someone's Gonna Get Hurt,' Jamie Dimon Just Warned About AI Data Center Debt. Here's What His 2006 Subprime Call Did to a 62-Year-Old With $100,000 in Bank Stocks - 24/7 Wall St.",
+      "link": "https://news.google.com/rss/articles/CBMipgJBVV95cUxOUmJrUDJFaS04YlhsMWpmQ1dQQm5ncUgwV1dTNy0xa01PQVRCX3QzSUdJNWlKZXJPWFZJNHdydTBOaWtiMUxGZld2R0k3eURLaThObmxQMnBNbVoyX0xPTDZLX18yYWUwS2MyOEFLak1BOHBRLW9pT2FvQXZ4OTJTeVJCb2ppVVpaaFBsOGpLRmJkeXpTbEtXd3lJVzcxV2MzZ09TdEplNzRiSjB1UDZOQWRWcHRfb0QzYWotcVlIVWRjclR4VFhrWkRqUVZCdXdJLVc3bVRpeHBrbDdGYzhkYnlVMENLbXJUbUtmdHpUaGFWaFQ2ZW9xdzk3WEJRWi1qVlVtYl95MGY2cjNWby1wUmNWbTdkVHo3NzJOb0d6QkZrNUJvbkE?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 03:13:00 GMT"
+    },
+    {
+      "source": "AI_Credit_Banks",
+      "title": "Global markets stay cautious over Fed hike bets, bond yield curve inversion amid US inflation fears - US Muslims",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNX2FWYWVfRmJkUVM1NGtTSE5MTURSOEdwZHFrMnFJVEtCY3ozM01XVTNBdDRad2s1X3NrSW84X08wRkhSaWJLcUMtQzJ0MDFyOW5TUS1tVUVDTGFoRG1KSjB2cE12MTlVbW5wQ2FublVuMllNN3BSOHdOLUZGMGFUQ2VqcUptanF3eXpiY21oS0NWbnlrR0ZJeTRLdERSNFMtVl9ZR1pRVVE5ckZuQWwzOEpOU1lpQVFPOU5aOdIBzAFBVV95cUxNUkd3WnFvVWh6eUdaOGh4dWMzRXh3ZWFVTWNSMFFBdHNmY1N6cF9sY1dOWEFfR3htdXFndmtxQ2VuUVRwSWJNeVFGYmhmeEdTdExwdTJockgxeU5GbHlvODdUVXItZzY2TkxlUXhpcDZYX0dCQlVoOWdYazQ2MFdTcl9YaUdVeUR0Y1V0aXNwckVCZ0pCTWJMODBoQUhQQmN6TndpaWFXQXF1dGpnSVlHRUtubjNNRUI5YmlQMUk0ajhES1VUU3lsZTZZWHA?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 08:59:14 GMT"
+    },
+    {
+      "source": "AI_Credit_Banks",
+      "title": "Final vote on Petersburg data center moratorium expected today - KFSK",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZ1VUcFQyUWg2cXBVMTJVVENWT213S3E2MnBXNUhsYllPeFlQY3ZUUk04LTRIaURNRURLNzAyQ3B4VlRmU0FXTW5RRjNaNzZCQ1hZSFd6Nks3dk41QmNibFM4eWk0SkZOMEdOS25vVmM3MnEwdlB1ZmNYOUlsSzlmUlRaUFhDUlpFa1Y0b1lVNHIxaVRoRDVaM1FhUQ?oc=5",
+      "pubDate": "Mon, 14 Dec 2026 20:29:50 GMT"
     },
     {
       "source": "AI_Credit_Banks",
       "title": "Fed’s Real Problem Is The Borrowing Binge - WIBC 93.1 FM",
       "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE8tZ21TN2dPeXpsdlVwUk14ZnBEMDhaQ3h5VFpBdGttc3hqQ0pEYTg2WEdMcWh5SnZqdTdZZDBqTGxwd1NBMmFYOXlFLVpSTExxRUF4VWRNczRrLW55b2Ntb0xseEtlUzNtZG8wNVZscDhPc1U?oc=5",
-      "pubDate": "Mon, 14 Dec 2026 17:00:47 GMT"
+      "pubDate": "Mon, 14 Dec 2026 20:08:05 GMT"
+    },
+    {
+      "source": "AI_Credit_Banks",
+      "title": "Treasury yields slide as equities fall again to start the week - CNBC",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE93QnpjY1pWUkRoRXN5cEozcjVWUmVmMm9QRHl6R0R0ckNydld0aDVLa01iVnYxbFM1SFRmeVNsbmZfXzBmeUFfOFRtbE9DNEQ0ZGFNTXFvU0NMZVhHQVNSRlVuMXNsM2RLbXdvajdhNNIBdEFVX3lxTE51WlNaNjJSZ3NzdzNGZ2hDQnVsaHBRMFJNNzdVN0w2X2xrQ2ZRUWFmQlg1SUdPOGxyVW5ndTYwVjV6ZzJkblRrSHFDZVU1Vk1nM1pwdzJpZVRRb2w1VWpzTURlc2tFSEJaY19USm5DaU9VTG80?oc=5",
+      "pubDate": "Mon, 14 Dec 2026 09:27:04 GMT"
     },
     {
       "source": "AI_Credit_Banks",
@@ -668,86 +679,74 @@
       "pubDate": "Mon, 14 Dec 2026 11:18:43 GMT"
     },
     {
-      "source": "AI_Credit_Banks",
-      "title": "Market volatility overdone - The Globe and Mail",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQSzRlbHp0VEZsdVV3eWxIOFNsbzNYV3RpS2hMYVZzeHRfTlR2R0oySEtrT0NVbWZkSzNyOWF6Vi1iZjMyWThHc3B3RmtJMHlDT1ZoaHV4RjZ5TGozUGtRaGc2clE5TDE0VWR1NENreDJlSm1GYllJS3FaODIzZVV2VWlBU25vWTFnbjI3eXJzZnNoSzdfdmJzQ0xIcFVrX3FoVE1VZmJkQ3J5X1pOMDNZaUJMOTBBTDg?oc=5",
-      "pubDate": "Sun, 13 Dec 2026 21:11:08 GMT"
+      "source": "Gold_BTC_Liquidity",
+      "title": "Australian central bank sells almost half its gold reserves as U.S. dollar strength weighs - CNBC",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE94WkdIbVBhbkVEOWsxMmdOMmtTdEVmMEdSa1lzUGdwRWMxV0FhWTM1NDZtX2lMTWdXRnR2M0p6MHA0WGxrV1RhanVmNzJfQXJvRUdLbWlZS2Z0VXVfUmYxb25aS1BMM29yU192SnUyODBsTWhaRGRMTtIBfkFVX3lxTE9mTUdFUnljODNBTlR5VkhmS24xT3BzenBjdU9vRlZTZXlLclM3UkNZSzNXYzNZbzFfT0hmTXR2bUlkQ1NiWDNiajQtdUg2Z3JUS2dCbGJxTXF0YW1GNGp2bGNwbktsZkxnZnRreWdFODNyYzhPRjAwMktpbWF4Zw?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 12:45:08 GMT"
     },
     {
       "source": "Gold_BTC_Liquidity",
-      "title": "Gold falls on dollar strength, higher energy prices stir hawkish Fed bets - Reuters",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSXRObjVLaVl3djVRaFFNb2tlNm1ZM0hCNF9QN05aRVo4dk9FRGJlSmw2c3JqVUpuQzNzRUJyLVBmb3hTZzA4WkxqWEhDS0pOZjJoZXhJRU9SbDNaTVRwYjU1dUFnTEpobWl1WGtsWnJITEx1d1kweDBoSlFyanJTa0NYdGcyRUdteWZtNW1WMTdKcTBOenc?oc=5",
-      "pubDate": "Mon, 14 Dec 2026 19:19:33 GMT"
+      "title": "Buy Bitcoin After a Fed Rate Hike? History Says Look Beyond the Fed. - Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSXAxSzJLTy0wXzFISGVCYjhHUm0xMklfeXlXV3Q0TmdsMGtJUzE1MmF6NUhPVFM0czBMd2FGVTlMa0JWandlVmxXYVVuT3d5SFdZdmU0WE44Z2dfN0ktRGxzelhld3o1ck9KTjBhUFNXS0J2TUFiUk5PMHBKQU4zYXNVWWpyaTNsQkxhQUUxQmtFd2pG?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 10:50:02 GMT"
     },
     {
       "source": "Gold_BTC_Liquidity",
-      "title": "Strive Adds About 100 More Bitcoin, Lifting Its Treasury to 44,310 BTC - unchainedcrypto.com",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQa3dKcEpjdDIyOEtSWEdMV2pNTm9ENkluNFp4THVrYVlvMTAyT29hRnJUQzg1QktvMWQxLTNDWWlEdnVaUEg0UEJnRmVaZFcxN1h6S1hPRzJFWDRYQmVRbnRqTXA3NGZWbXAxV05oaUYxdjVZbTF1WkFMUGJzOEZlMzF6YlNhajRiTlAySjBJU0xSbVM0MER0QmwwU1Ixdw?oc=5",
-      "pubDate": "Mon, 14 Dec 2026 15:00:00 GMT"
+      "title": "Buy Bitcoin After a Fed Rate Hike? History Says Look Beyond the Fed. - The Motley Fool",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZFhRcGMyVnpVdlI4NTRmTEZJdjUwSGxHX05lVlpBUDE4RzJraDlVcU9EZUlDR2V5YVJmTDhyamQ3ZXlPU3VpUGVMRk95LXVHTWFlXy1DMVNLQjMtMEJPM2ZMeHFEU0ExamFqMzVDZ2I0a25fRmV1eHJoa2NmVE1ZSmhuMmJhaldfN094WW1fOUFtbkpjMnlwT3U5SFd5bjJzSm9tOUxxUkdvSFZyRlE?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 10:30:02 GMT"
     },
     {
       "source": "Gold_BTC_Liquidity",
-      "title": "Bitcoin falls below $47,000 as traders price in more Fed rate hikes - Yahoo Finance",
-      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPVHUwSWl6UVZZNUt4MEw3el9JbFY4VGZoWkxFTEFHaC1lZncyd01meENKZjkyTGZVTERYVEtPMFdqMV9jZGVVYWg3VFlkOWhmRXYyLW0zOHMxV1g4dzc4b1M4Vi1DVTZxQmtNZTc0SU5hOXZtNHB2YUxKQlNnWm9Ob29kd3ZEc2F6SmgyaVBJMGwtNTJ4aGhNNTBsdl9MaUlDN3dsWktYZWc2MmF4QlI1SWFibEIwUWZBaU0zVnQ0QU5KeEtnUFNmcHNJLTZVdHNfcEFr?oc=5",
-      "pubDate": "Mon, 14 Dec 2026 15:05:00 GMT"
+      "title": "Gold gains 1% as US yields ease ahead of inflation data - Reuters",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdjlDZGVwQXNYcTZPSVZkSldjRnhHclgtQ3FJOWJTTjdkUndZU1NDdUZ3SUxkUXNmUnREM0VlWjU5M1ctV3lRWDRtcldLMm5PSmVCVnhETTItZlFBTGx0b3ByYzU1WHRzZldCRlhva2tlMUZyRFh0QktjaWwtY0dSS1Jmdm9VclFnWE13Nm1uRDNaUnFh?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 12:25:25 GMT"
     },
     {
       "source": "Gold_BTC_Liquidity",
-      "title": "Gold Holds Drop on Buoyant Dollar and Bets for More Rate Hikes - Bloomberg.com",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPeVdRbkxjRDhxbnRIOE1tOGFwcFg0UFJvU29Dejhjb3pSdXpsNl9sV093LUV0djY5Rl9VZlRuRnEyMFlJcC00cHcxcHFBUXJQbzNuQ0VtaXhpYzdaOHd1cmcwcGRpVmdqT0dYejFHMUJhTGMtZmNzY1N5QlpjOXpxbkFNQmJqTmFfRENQTkJtT1pqZXZZSWl0SVFtLWZRZFA2MnRGQ1lRRndGeXhqTkwwR1hBR2tCSldrblBYUG91SjFEZVQyWVN5WWJRcXAzQXc?oc=5",
-      "pubDate": "Tue, 15 Dec 2026 00:01:00 GMT"
+      "title": "Bitcoin falls to $44K on stronger dollar, outflows, encryption woes - Daily Sabah",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMVlMMzNYUVBIVmdVcGh6UG1Sa2JsOE5LVnlpcTNBNWFYbmN5UXBRbjFfT3dKNFpMbFJVVC1Lam1RZjZpbGluWG9fam5sdFBqd1pvMDZHZkJRcTZBeUotVlpxakNsd1E0eWppTV8zdzRNQU43aG80TUdzUnhPbE1tcUozNnBTUXZTQ0N3clA0RVpBeU0wRGlpbHBhWWZsSEpTYkRHZlpIc2M?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 08:04:00 GMT"
     },
     {
       "source": "Gold_BTC_Liquidity",
-      "title": "Gold and silver prices slide as U.S. dollar rallies ahead of PPI – Kitco PM Report - Kitco",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUkdydkk0cVoycVdCNUhMRlZzWU9wTVBxQzdtcGNBMVRLTVJvQ2ttZ3FEZFJYbVNRN1Y0MUlXcndPUFRnRzF6eXljbkhqcEc5RTY1ZndIbVdXckJkX01iejRYajVjeG95NmV0T2hfTGVZcVpNVVMyM3kyOGV0OUMydWhoaDRTdkFZbUV1NWgxWGdvLUllNThLRlhldlBSdEpYREl1Ml9NN2M3a0tIRDVaYjIxWXBhOERaMkE?oc=5",
-      "pubDate": "Mon, 14 Dec 2026 21:54:55 GMT"
-    },
-    {
-      "source": "Gold_BTC_Liquidity",
-      "title": "The Fed Does the Dollar’s Heavy Lifting, Pressing S&P 500 as Bitcoin Melts Below $47K - FXEmpire",
-      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQSm5tRGFXNWhwTi1NcDBaWTV6cGRYUVFpdm9GM1dzMU1XcVJsVkRPeml4SkgtVkZvN2VjNC1NdU9oeW1OdG5mNkRnYmI5cFlSazV2eEV2QkZfdVpLbXNhaW1Wak9HSGh0bkxlbExhNUFEd01NTHoyMk1aR2JrSVA0NjNnQVBYd1c3VEdOUk1iSVRSenNiLXJzZDFPZGNyME1SZTVQcmJaNlJ3R3BhOUtFcEZGdW1XeVMxUmM4bU9pRnlGZGpobXBzYkQtQ08?oc=5",
-      "pubDate": "Mon, 14 Dec 2026 23:02:44 GMT"
-    },
-    {
-      "source": "Breaking_Shock",
-      "title": "LCSO Charges Man with Reckless Driving in School Bus Crash - Loudoun County (.gov)",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5VY1FmNUpZcGhqTnJSUnE0a05jLTBrVXlmYVVOR0cyX2pQSGpMVmh3ZjdtZjJYa2FfNXJJOWJ4SWtWcUVXVVFzRVhqTUpial9yeGEzb1FpblM4aGJ4QWJr?oc=5",
-      "pubDate": "Mon, 14 Dec 2026 20:34:46 GMT"
-    },
-    {
-      "source": "Breaking_Shock",
-      "title": "Bitcoin Fails to Gain Traction as Weak US Demand Persists - Bloomberg.com",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObEEwWVVUZ1dOeUcyZEZQeVJ0dTc5ZnhMS0hadHkzM2hsR05RZUtZbDRidFJLbVNrR3prWjU2cTQ2MzBzV2o4NlpwR0dpajA4dVRUWHY4MEt0c0d0a0JUQ0k2M2tjYWJGZmExcGRQdFBtVk5MN1FNVktqS1YxR2tueExTYjJ5VEVBZHVNRWNnVno3WURRUThJS3BqcVJUX3pqZHptSkw0TENBQmU4?oc=5",
-      "pubDate": "Mon, 14 Dec 2026 21:09:22 GMT"
+      "title": "Bitcoin falls to $44K as stronger dollar and institutional fund outflows weigh on prices - Anadolu Ajansı",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOd0Q5eWNVT1E3RVFCaXhYT1FGUHR3RzB6OFg2SWlmRml6NHljeXVfWVdTY1FkbFllQmlJNG5xR3BTRkRiZFpDOVRFM25jblBjLVFQSnB5RC1kRm1kRi00MHEwLTJqWnBaQnpmLUItTmtuR3lEaEppRTZZSzNIX0lkSFZYUjBDSVNBeU44bXJMSjJ4YTRPSjZfZ2RRdGt4aHVLQ2EydGdpbmVUcGYtajhzTWNnZ0xRZmxISmhfekJJcEh2Zw?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 07:27:22 GMT"
     }
   ],
   "calendar": [
+    "当前为美股常规盘前突击窗口（21:45 BJT / 08:45 ET）：刚落地 08:00 SOFR 与 08:30 宏观数据，距 09:30 开盘不到 1 小时。",
     "距离美国季度企业缴税日(2026-12-15)仅剩 0 天，注意 TGA 阶段性抽水。"
   ],
   "ai_sections": [
     {
       "id": 1,
-      "title": "一、【突发红警与真伪定性】",
-      "content": "系统触发四重红警：比特币 24h 急跌 -4.02%（现价 $45670.57），叠加隔夜美股与实时黄金下挫、美元走强构成“股金币三杀”警报。\n定性判断：非系统性跨资产黑天鹅崩盘，而是“美联储鹰派预期下的强美元压制 + 亚盘薄盘加密杠杆清算”。从实时 T+0 行情看，当前亚盘美股期指并未跟跌，ES 期货报 7077.0（+0.12%）、NQ 期货报 26346.5（+0.09%），实时 US10Y（4.853%，-0.6 bps）与 US2Y（4.727%，-0.9 bps）亦保持平稳；告警中的“股金同杀”主要源于标普现指 6984.58（-1.15%，2026-12-14 16:53 ET 收盘, T+0）与 VIX 24.61（+5.85%，2026-12-14 16:15 ET 收盘, T+0）的隔夜收盘滞后反映。底层流动性管道方面，TGA 811.44B（2026-12-11, T+1）、准备金 2.992T（周频 2026-12-09, T+3）、SOFR 4.13%（2026-12-11, T+1）均尚未更新至今日；昨日纽约联储 SRF 仅 0.001B（2026-12-14, T+0），暂未现突发机构流动性挤兑，但 ON RRP 仅剩 0.329B（2026-12-14, T+0）已近耗尽，且今日（2026-12-15）恰逢美国季度企业缴税日，底层缓冲垫极其脆弱。"
+      "title": "一、【盘前红绿灯与 08:00/08:30 数据核查】",
+      "content": "系统信号：🟡黄灯。今晚开盘最大矛盾在于：核心通胀粘性与季度缴税日流动性抽水警报未除，但纳指与标普期货却在盘前逆势大涨，呈现“紧缩基本面与薄盘技术面强弹”的剧烈背离。\n08:00 ET 资金管道核查：最新 SOFR 为 4.14%（2026-12-14, T+1），最新 EFFR 为 4.14%（2026-12-11, T+2），SOFR-EFFR 利差维持在 0 bps 的平稳区间，且今日 SRF 隔夜回购使用量为 0.0B（2026-12-15, T+0），暂未触发紧急融资踩踏；但底盘缓冲极其脆弱——ON RRP 仅剩 0.329B（2026-12-14, T+1）近乎耗尽，商业银行准备金处于 2.992T（周频 2026-12-09, T+4）的 3T 警戒线下方，叠加今日（2026-12-15）正是美国季度企业缴税日，TGA 811.44B（2026-12-11, T+2）面临阶段性抽水扩容，日内回购利率随时有冲高风险。\n08:30 ET 宏观数据核查：刚刚出炉的美国 11 月 PPI 数据（CNBC 08:44 ET 播报）呈结构性偏鹰——整体批发物价环比下降 0.1%，但剔除食品与能源的核心 PPI 环比跳升 0.4%，进一步坐实通胀粘性，给美联储鹰派立场提供弹药。"
     },
     {
       "id": 2,
-      "title": "二、【导火索排查与跨资产联动】",
-      "content": "核心导火索是美联储官员持续强化“进一步加息”预期推升美元，叠加美盘时段加密与科技股买盘承压。新闻流显示，圣路易斯联储主席穆萨勒姆最新表态仍需“再加息几次”以压制通胀（此前 11 月 CPI 年率仍在 3.7% 且沃勒等官员偏鹰），市场重新计价加息路径，推动 DXY 走强至 105.93（+0.4%）；同时彭博报道美国本土 BTC 买盘需求疲弱，导致跌破 $47,000 后引发连锁清算；此外摩根大通投行高管警告明年 AI 基础设施资本开支或见顶，拖累纳指 100 现指隔夜收跌至 25951.63（-1.37%，2026-12-14 17:15 ET 收盘, T+0），信用市场亦小幅承压，HY OAS 走阔至 3.8%（2026-12-11, T+1）、IG OAS 升至 0.99%（2026-12-11, T+1）。\n跨资产联动呈现明显分化：强美元实时压制无息资产黄金至 3677.9（-1.76%）并重挫 BTC 至 $45670.57（-4.02%），但实时 ES/NQ 期货与 10Y/2Y 美债收益率在亚盘已止跌企稳，风险偏好未向美股期货与美债利率端无序蔓延。"
+      "title": "二、【亚欧盘与 23/5 夜盘跨资产速览】",
+      "content": "实时股指期货与现指：ES 连续期货报 7096.25（+1.49%），NQ 连续期货报 26475.75（+1.88%），VIX 恐慌指数回落至 23.28（-5.4%），盘前大幅修复昨日现指跌幅（昨日收盘标普现指 6984.58（2026-12-14, T+1）跌 1.15%，纳指100现指 25951.63（2026-12-14, T+1）跌 1.37%）。\n利率、美元与信用：实时 10Y 美债收益率报 4.867%（+0.8 bps），2Y 美债收益率报 4.736%（+0.0 bps），10Y-2Y 利差维持 +13.1 bps 的浅正斜率；美元指数 DXY 坚挺在 106.01（+0.08%）。延迟信用端持续走阔，IG 信用利差升至 0.99%（2026-12-11, T+2），HY 信用利差走阔至 3.8%（2026-12-11, T+2）。\n贵金属与加密：黄金期货实时报 3721.4（+0.86%），无视央行抛售传闻走强；比特币实时报 45821.76（-0.0%），自日内 44000 美元低位小幅企稳。\n信号定性：夜盘股指期货暴力拉升大概率属于“薄盘空头回补与假信号”，而非真流动性驱动。在准备金不足 3T、ON RRP 见底、企业缴税日抽水且核心 PPI 录得 +0.4% 的背景下，10Y 收益率仍高悬 4.867%、DXY 稳居 106 上方且 HY 信用利差正在走阔，宏观水位不支持科技股无量逼空，警惕 22:30 开盘后现货买盘接不住期货溢价的回补杀跌。"
     },
     {
       "id": 3,
-      "title": "三、【即时风控与操作应对】",
-      "content": "未来 4–12 小时（亚欧盘至美股常规盘前）核心风控指令如下：\n1. 严禁夜盘市价止损：当前处于亚盘流动性偏薄时段且 ES/NQ 期指翻红企稳，严禁对美股或黄金头寸市价恐慌砍仓，耐心等待欧盘流动性接入及美股常规盘开盘确认，同时在今日美国 PPI 数据及企业缴税日抽水落地前，禁止高杠杆逆势抄底加密资产。\n2. 破位防守信号：重点盯防 BTC 是否放量跌破 $45,000 整数关口并拖累 ES 期货跌破前收 7068.75（转为明显负值），以及 DXY 突破 106.00、US2Y 反向拉升突破 4.75%–4.80%；若上述四项同步触发，说明冲击升级为跨资产去杠杆，需果断降仓对冲。\n3. 企稳与管道观察锚：若 BTC 迅速收复 $46,500–$47,000 区间、黄金守稳 3660–3680 且 ES/NQ 维持红盘，本轮红警可视为局部杠杆出清。美盘开盘后务必紧盯今晚纽约联储 SRF 动用规模及缴税日后的 TGA 抽水幅度，警惕准备金 2.992T（周频 2026-12-09, T+3）在失去 ON RRP 缓冲后引发短端融资利率异动。"
+      "title": "三、【近 12 小时核心催化剂提炼】",
+      "content": "1. 鹰派通胀组合拳：11 月核心 PPI 环比大涨 0.4%，叠加圣路易斯联储主席 Musalem 最新表态称“仍需再加息几次以控制通胀”，且大选与美联储独立性博弈（Lisa Cook 听证会及 Kevin Warsh 动向）扰动政策预期，锁死长端美债收益率下行空间。\n2. AI 资本开支与信贷双预警：摩根大通投行与并购主管公开预警“AI 基础设施支出明年可能见顶”，而摩根大通 CEO 杰米·戴蒙就 AI 数据中心债务发出“有人将会受伤”的严厉警告，直击高估值算力链与私有信贷扩张的脆弱神经。\n3. 央行减持黄金与加密资金流出：澳洲央行因美元走强抛售近半黄金储备（但金价受避险及此前利率自 5% 关口回落支撑逆势走高），而比特币则因强美元和机构基金持续流出一度下探 4.4 万美元关口；中国 11 月经济数据持续疲软亦压制全球周期品风险偏好。"
+    },
+    {
+      "id": 4,
+      "title": "四、【今晚 22:30 开盘攻防策略】",
+      "content": "1. 美股科技/AI：严格“防高开回补”，切忌在盘前 NQ 大涨 1.88% 时追高，建议趁开盘冲高阶段逢高减仓或对冲 AI 基建与高杠杆算力敞口；紧盯 NQ 期货 26500 整数位阻力及实时 10Y 美债收益率 4.90% 临界点（若 10Y 冲破 4.90% 或 NQ 回吐跌破 26250，果断转入防守）。\n2. 黄金：维持“逢低承接、不追高”节奏，金价在澳洲央行抛售利空下仍能收复失地证明避险与抗通胀买盘强劲；紧盯 3700 美元整数关口支撑及 DXY 106.50 压力位，回踩 3700 附近可分批轻仓接多。\n3. 比特币：以“减杠杆防守”为主，当前仍受强美元（106.01）、美债高利率与机构资金外流三重压制，企业缴税日抽水期更易放大波动；紧盯 44000 美元日内前低支撑与 46500 美元上方阻力，未放量收复 46500 前不加仓博弈反弹。"
     }
   ],
-  "report_text": "《24h 异动雷达急报》\n\n一、【突发红警与真伪定性】\n系统触发四重红警：比特币 24h 急跌 -4.02%（现价 $45670.57），叠加隔夜美股与实时黄金下挫、美元走强构成“股金币三杀”警报。\n定性判断：非系统性跨资产黑天鹅崩盘，而是“美联储鹰派预期下的强美元压制 + 亚盘薄盘加密杠杆清算”。从实时 T+0 行情看，当前亚盘美股期指并未跟跌，ES 期货报 7077.0（+0.12%）、NQ 期货报 26346.5（+0.09%），实时 US10Y（4.853%，-0.6 bps）与 US2Y（4.727%，-0.9 bps）亦保持平稳；告警中的“股金同杀”主要源于标普现指 6984.58（-1.15%，2026-12-14 16:53 ET 收盘, T+0）与 VIX 24.61（+5.85%，2026-12-14 16:15 ET 收盘, T+0）的隔夜收盘滞后反映。底层流动性管道方面，TGA 811.44B（2026-12-11, T+1）、准备金 2.992T（周频 2026-12-09, T+3）、SOFR 4.13%（2026-12-11, T+1）均尚未更新至今日；昨日纽约联储 SRF 仅 0.001B（2026-12-14, T+0），暂未现突发机构流动性挤兑，但 ON RRP 仅剩 0.329B（2026-12-14, T+0）已近耗尽，且今日（2026-12-15）恰逢美国季度企业缴税日，底层缓冲垫极其脆弱。\n\n二、【导火索排查与跨资产联动】\n核心导火索是美联储官员持续强化“进一步加息”预期推升美元，叠加美盘时段加密与科技股买盘承压。新闻流显示，圣路易斯联储主席穆萨勒姆最新表态仍需“再加息几次”以压制通胀（此前 11 月 CPI 年率仍在 3.7% 且沃勒等官员偏鹰），市场重新计价加息路径，推动 DXY 走强至 105.93（+0.4%）；同时彭博报道美国本土 BTC 买盘需求疲弱，导致跌破 $47,000 后引发连锁清算；此外摩根大通投行高管警告明年 AI 基础设施资本开支或见顶，拖累纳指 100 现指隔夜收跌至 25951.63（-1.37%，2026-12-14 17:15 ET 收盘, T+0），信用市场亦小幅承压，HY OAS 走阔至 3.8%（2026-12-11, T+1）、IG OAS 升至 0.99%（2026-12-11, T+1）。\n跨资产联动呈现明显分化：强美元实时压制无息资产黄金至 3677.9（-1.76%）并重挫 BTC 至 $45670.57（-4.02%），但实时 ES/NQ 期货与 10Y/2Y 美债收益率在亚盘已止跌企稳，风险偏好未向美股期货与美债利率端无序蔓延。\n\n三、【即时风控与操作应对】\n未来 4–12 小时（亚欧盘至美股常规盘前）核心风控指令如下：\n1. 严禁夜盘市价止损：当前处于亚盘流动性偏薄时段且 ES/NQ 期指翻红企稳，严禁对美股或黄金头寸市价恐慌砍仓，耐心等待欧盘流动性接入及美股常规盘开盘确认，同时在今日美国 PPI 数据及企业缴税日抽水落地前，禁止高杠杆逆势抄底加密资产。\n2. 破位防守信号：重点盯防 BTC 是否放量跌破 $45,000 整数关口并拖累 ES 期货跌破前收 7068.75（转为明显负值），以及 DXY 突破 106.00、US2Y 反向拉升突破 4.75%–4.80%；若上述四项同步触发，说明冲击升级为跨资产去杠杆，需果断降仓对冲。\n3. 企稳与管道观察锚：若 BTC 迅速收复 $46,500–$47,000 区间、黄金守稳 3660–3680 且 ES/NQ 维持红盘，本轮红警可视为局部杠杆出清。美盘开盘后务必紧盯今晚纽约联储 SRF 动用规模及缴税日后的 TGA 抽水幅度，警惕准备金 2.992T（周频 2026-12-09, T+3）在失去 ON RRP 缓冲后引发短端融资利率异动。",
+  "report_text": "一、【盘前红绿灯与 08:00/08:30 数据核查】\n系统信号：🟡黄灯。今晚开盘最大矛盾在于：核心通胀粘性与季度缴税日流动性抽水警报未除，但纳指与标普期货却在盘前逆势大涨，呈现“紧缩基本面与薄盘技术面强弹”的剧烈背离。\n08:00 ET 资金管道核查：最新 SOFR 为 4.14%（2026-12-14, T+1），最新 EFFR 为 4.14%（2026-12-11, T+2），SOFR-EFFR 利差维持在 0 bps 的平稳区间，且今日 SRF 隔夜回购使用量为 0.0B（2026-12-15, T+0），暂未触发紧急融资踩踏；但底盘缓冲极其脆弱——ON RRP 仅剩 0.329B（2026-12-14, T+1）近乎耗尽，商业银行准备金处于 2.992T（周频 2026-12-09, T+4）的 3T 警戒线下方，叠加今日（2026-12-15）正是美国季度企业缴税日，TGA 811.44B（2026-12-11, T+2）面临阶段性抽水扩容，日内回购利率随时有冲高风险。\n08:30 ET 宏观数据核查：刚刚出炉的美国 11 月 PPI 数据（CNBC 08:44 ET 播报）呈结构性偏鹰——整体批发物价环比下降 0.1%，但剔除食品与能源的核心 PPI 环比跳升 0.4%，进一步坐实通胀粘性，给美联储鹰派立场提供弹药。\n\n二、【亚欧盘与 23/5 夜盘跨资产速览】\n实时股指期货与现指：ES 连续期货报 7096.25（+1.49%），NQ 连续期货报 26475.75（+1.88%），VIX 恐慌指数回落至 23.28（-5.4%），盘前大幅修复昨日现指跌幅（昨日收盘标普现指 6984.58（2026-12-14, T+1）跌 1.15%，纳指100现指 25951.63（2026-12-14, T+1）跌 1.37%）。\n利率、美元与信用：实时 10Y 美债收益率报 4.867%（+0.8 bps），2Y 美债收益率报 4.736%（+0.0 bps），10Y-2Y 利差维持 +13.1 bps 的浅正斜率；美元指数 DXY 坚挺在 106.01（+0.08%）。延迟信用端持续走阔，IG 信用利差升至 0.99%（2026-12-11, T+2），HY 信用利差走阔至 3.8%（2026-12-11, T+2）。\n贵金属与加密：黄金期货实时报 3721.4（+0.86%），无视央行抛售传闻走强；比特币实时报 45821.76（-0.0%），自日内 44000 美元低位小幅企稳。\n信号定性：夜盘股指期货暴力拉升大概率属于“薄盘空头回补与假信号”，而非真流动性驱动。在准备金不足 3T、ON RRP 见底、企业缴税日抽水且核心 PPI 录得 +0.4% 的背景下，10Y 收益率仍高悬 4.867%、DXY 稳居 106 上方且 HY 信用利差正在走阔，宏观水位不支持科技股无量逼空，警惕 22:30 开盘后现货买盘接不住期货溢价的回补杀跌。\n\n三、【近 12 小时核心催化剂提炼】\n1. 鹰派通胀组合拳：11 月核心 PPI 环比大涨 0.4%，叠加圣路易斯联储主席 Musalem 最新表态称“仍需再加息几次以控制通胀”，且大选与美联储独立性博弈（Lisa Cook 听证会及 Kevin Warsh 动向）扰动政策预期，锁死长端美债收益率下行空间。\n2. AI 资本开支与信贷双预警：摩根大通投行与并购主管公开预警“AI 基础设施支出明年可能见顶”，而摩根大通 CEO 杰米·戴蒙就 AI 数据中心债务发出“有人将会受伤”的严厉警告，直击高估值算力链与私有信贷扩张的脆弱神经。\n3. 央行减持黄金与加密资金流出：澳洲央行因美元走强抛售近半黄金储备（但金价受避险及此前利率自 5% 关口回落支撑逆势走高），而比特币则因强美元和机构基金持续流出一度下探 4.4 万美元关口；中国 11 月经济数据持续疲软亦压制全球周期品风险偏好。\n\n四、【今晚 22:30 开盘攻防策略】\n1. 美股科技/AI：严格“防高开回补”，切忌在盘前 NQ 大涨 1.88% 时追高，建议趁开盘冲高阶段逢高减仓或对冲 AI 基建与高杠杆算力敞口；紧盯 NQ 期货 26500 整数位阻力及实时 10Y 美债收益率 4.90% 临界点（若 10Y 冲破 4.90% 或 NQ 回吐跌破 26250，果断转入防守）。\n2. 黄金：维持“逢低承接、不追高”节奏，金价在澳洲央行抛售利空下仍能收复失地证明避险与抗通胀买盘强劲；紧盯 3700 美元整数关口支撑及 DXY 106.50 压力位，回踩 3700 附近可分批轻仓接多。\n3. 比特币：以“减杠杆防守”为主，当前仍受强美元（106.01）、美债高利率与机构资金外流三重压制，企业缴税日抽水期更易放大波动；紧盯 44000 美元日内前低支撑与 46500 美元上方阻力，未放量收复 46500 前不加仓博弈反弹。",
   "raw_snapshot": {
-    "generated_at_utc": "2026-12-15 00:15 UTC",
-    "generated_at_bjt": "2026-12-15 08:15 北京时间",
-    "us_eastern_time": "2026-12-14 19:15 EST",
-    "run_mode": "radar_scan",
+    "generated_at_utc": "2026-12-15 13:45 UTC",
+    "generated_at_bjt": "2026-12-15 21:45 北京时间",
+    "us_eastern_time": "2026-12-15 08:45 EST",
+    "run_mode": "premarket_brief",
     "is_weekend": false,
     "1_liquidity_pool": {
       "tga_daily": [
@@ -865,6 +864,10 @@
       "nyfed": {
         "sofr": [
           {
+            "date": "2026-12-14",
+            "rate": 4.14
+          },
+          {
             "date": "2026-12-11",
             "rate": 4.13
           },
@@ -899,10 +902,6 @@
           {
             "date": "2026-12-01",
             "rate": 4.02
-          },
-          {
-            "date": "2026-11-30",
-            "rate": 4.03
           }
         ],
         "effr": [
@@ -948,6 +947,13 @@
           }
         ],
         "srf_recent": [
+          {
+            "date": "2026-12-15",
+            "type": "Repo",
+            "term": "Overnight",
+            "submitted_b": 0.0,
+            "accepted_b": 0.0
+          },
           {
             "date": "2026-12-14",
             "type": "Repo",
@@ -996,13 +1002,6 @@
             "term": "Overnight",
             "submitted_b": 0.008,
             "accepted_b": 0.008
-          },
-          {
-            "date": "2026-12-09",
-            "type": "Repo",
-            "term": "Overnight",
-            "submitted_b": 0.001,
-            "accepted_b": 0.001
           }
         ],
         "on_rrp_recent": [
@@ -1135,28 +1134,28 @@
     },
     "3_credit_and_rates": {
       "us10y_live": {
-        "last": 4.853,
+        "last": 4.867,
         "prev": 4.859,
-        "chg_bps": -0.6,
+        "chg_bps": 0.8,
         "source": "CNBC 24h实时现金债(US10Y)",
         "is_realtime": true,
-        "date": "2026-12-14",
-        "quote_time_et": "2026-12-14 19:15 EST",
-        "quote_time_bjt": "2026-12-15 08:15 BJT",
+        "date": "2026-12-15",
+        "quote_time_et": "2026-12-15 08:45 EST",
+        "quote_time_bjt": "2026-12-15 21:45 BJT",
         "age_minutes": 0,
-        "freshness_tag": "实时 T+0 (12-15 08:15 BJT)"
+        "freshness_tag": "实时 T+0 (12-15 21:45 BJT)"
       },
       "us2y_live": {
-        "last": 4.727,
+        "last": 4.736,
         "prev": 4.736,
-        "chg_bps": -0.9,
+        "chg_bps": 0.0,
         "source": "CNBC 24h实时现金债(US2Y)",
         "is_realtime": true,
-        "date": "2026-12-14",
-        "quote_time_et": "2026-12-14 19:14 EST",
-        "quote_time_bjt": "2026-12-15 08:14 BJT",
+        "date": "2026-12-15",
+        "quote_time_et": "2026-12-15 08:45 EST",
+        "quote_time_bjt": "2026-12-15 21:45 BJT",
         "age_minutes": 0,
-        "freshness_tag": "实时 T+0 (12-15 08:14 BJT)"
+        "freshness_tag": "实时 T+0 (12-15 21:45 BJT)"
       },
       "us10y": [
         {
@@ -1196,8 +1195,8 @@
           "value": 4.88
         },
         {
-          "date": "2026-12-14",
-          "value": 4.853
+          "date": "2026-12-15",
+          "value": 4.867
         }
       ],
       "us2y": [
@@ -1238,8 +1237,8 @@
           "value": 4.74
         },
         {
-          "date": "2026-12-14",
-          "value": 4.727
+          "date": "2026-12-15",
+          "value": 4.736
         }
       ],
       "ig_oas_pct": [
@@ -1330,28 +1329,28 @@
     "4_market_check": {
       "yahoo_quotes": {
         "gold_futures": {
-          "last": 3677.9,
-          "prev": 3743.7,
-          "chg_pct": -1.76,
+          "last": 3721.4,
+          "prev": 3689.6,
+          "chg_pct": 0.86,
           "source": "Yahoo实时(GC=F)",
           "is_realtime": true,
-          "date": "2026-12-14",
-          "quote_time_et": "2026-12-14 19:05 EST",
-          "quote_time_bjt": "2026-12-15 08:05 BJT",
+          "date": "2026-12-15",
+          "quote_time_et": "2026-12-15 08:35 EST",
+          "quote_time_bjt": "2026-12-15 21:35 BJT",
           "age_minutes": 10,
-          "freshness_tag": "实时 T+0 (12-15 08:05 BJT)"
+          "freshness_tag": "实时 T+0 (12-15 21:35 BJT)"
         },
         "btc_usd": {
-          "last": 45670.57,
-          "prev": 47585.77,
-          "chg_pct": -4.02,
+          "last": 45821.76,
+          "prev": 45821.76,
+          "chg_pct": -0.0,
           "source": "Yahoo实时(BTC-USD)",
           "is_realtime": true,
-          "date": "2026-12-14",
-          "quote_time_et": "2026-12-14 19:15 EST",
-          "quote_time_bjt": "2026-12-15 08:15 BJT",
+          "date": "2026-12-15",
+          "quote_time_et": "2026-12-15 08:45 EST",
+          "quote_time_bjt": "2026-12-15 21:45 BJT",
           "age_minutes": 0,
-          "freshness_tag": "实时 T+0 (12-15 08:15 BJT)"
+          "freshness_tag": "实时 T+0 (12-15 21:45 BJT)"
         },
         "sp500": {
           "last": 6984.58,
@@ -1362,8 +1361,8 @@
           "date": "2026-12-14",
           "quote_time_et": "2026-12-14 16:53 EST",
           "quote_time_bjt": "2026-12-15 05:53 BJT",
-          "age_minutes": 142,
-          "freshness_tag": "最新收盘/延时 (2026-12-14 16:53 ET, T+0)"
+          "age_minutes": 952,
+          "freshness_tag": "最新收盘/延时 (2026-12-14 16:53 ET, T+1)"
         },
         "nasdaq100": {
           "last": 25951.63,
@@ -1374,56 +1373,56 @@
           "date": "2026-12-14",
           "quote_time_et": "2026-12-14 17:15 EST",
           "quote_time_bjt": "2026-12-15 06:15 BJT",
-          "age_minutes": 119,
-          "freshness_tag": "最新收盘/延时 (2026-12-14 17:15 ET, T+0)"
+          "age_minutes": 929,
+          "freshness_tag": "最新收盘/延时 (2026-12-14 17:15 ET, T+1)"
         },
         "es_futures": {
-          "last": 7077.0,
-          "prev": 7068.75,
-          "chg_pct": 0.12,
+          "last": 7096.25,
+          "prev": 6991.75,
+          "chg_pct": 1.49,
           "source": "Yahoo实时(ES=F)",
           "is_realtime": true,
-          "date": "2026-12-14",
-          "quote_time_et": "2026-12-14 19:05 EST",
-          "quote_time_bjt": "2026-12-15 08:05 BJT",
+          "date": "2026-12-15",
+          "quote_time_et": "2026-12-15 08:35 EST",
+          "quote_time_bjt": "2026-12-15 21:35 BJT",
           "age_minutes": 10,
-          "freshness_tag": "实时 T+0 (12-15 08:05 BJT)"
+          "freshness_tag": "实时 T+0 (12-15 21:35 BJT)"
         },
         "nq_futures": {
-          "last": 26346.5,
-          "prev": 26322.5,
-          "chg_pct": 0.09,
+          "last": 26475.75,
+          "prev": 25987.25,
+          "chg_pct": 1.88,
           "source": "Yahoo实时(NQ=F)",
           "is_realtime": true,
-          "date": "2026-12-14",
-          "quote_time_et": "2026-12-14 19:05 EST",
-          "quote_time_bjt": "2026-12-15 08:05 BJT",
+          "date": "2026-12-15",
+          "quote_time_et": "2026-12-15 08:35 EST",
+          "quote_time_bjt": "2026-12-15 21:35 BJT",
           "age_minutes": 10,
-          "freshness_tag": "实时 T+0 (12-15 08:05 BJT)"
+          "freshness_tag": "实时 T+0 (12-15 21:35 BJT)"
         },
         "dxy": {
-          "last": 105.93,
-          "prev": 105.51,
-          "chg_pct": 0.4,
+          "last": 106.01,
+          "prev": 105.92,
+          "chg_pct": 0.08,
           "source": "Yahoo实时(DX-Y.NYB)",
           "is_realtime": true,
-          "date": "2026-12-14",
-          "quote_time_et": "2026-12-14 18:04 EST",
-          "quote_time_bjt": "2026-12-15 07:04 BJT",
-          "age_minutes": 70,
-          "freshness_tag": "近实时 T+0 (12-15 07:04 BJT)"
+          "date": "2026-12-15",
+          "quote_time_et": "2026-12-15 08:35 EST",
+          "quote_time_bjt": "2026-12-15 21:35 BJT",
+          "age_minutes": 10,
+          "freshness_tag": "实时 T+0 (12-15 21:35 BJT)"
         },
         "vix": {
-          "last": 24.61,
-          "prev": 23.25,
-          "chg_pct": 5.85,
+          "last": 23.28,
+          "prev": 24.61,
+          "chg_pct": -5.4,
           "source": "Yahoo实时(^VIX)",
-          "is_realtime": false,
-          "date": "2026-12-14",
-          "quote_time_et": "2026-12-14 16:15 EST",
-          "quote_time_bjt": "2026-12-15 05:15 BJT",
-          "age_minutes": 180,
-          "freshness_tag": "最新收盘/延时 (2026-12-14 16:15 ET, T+0)"
+          "is_realtime": true,
+          "date": "2026-12-15",
+          "quote_time_et": "2026-12-15 08:30 EST",
+          "quote_time_bjt": "2026-12-15 21:30 BJT",
+          "age_minutes": 15,
+          "freshness_tag": "实时 T+0 (12-15 21:30 BJT)"
         }
       }
     },
@@ -1461,6 +1460,18 @@
         },
         {
           "source": "CNBC_Economy",
+          "title": "Wholesale prices fell 0.1% in November, but core excluding food and energy rose 0.4%",
+          "link": "https://www.cnbc.com/2026/12/15/wholesale-prices-fell-0point1percent-in-november-but-core-excluding-food-and-energy-rose-0point4percent.html",
+          "pubDate": "Tue, 15 Dec 2026 13:44:09 GMT"
+        },
+        {
+          "source": "CNBC_Economy",
+          "title": "China's economy shows continued weakness in November as key economic indicators disappoint",
+          "link": "https://www.cnbc.com/2026/12/15/china-economy-retail-sales-november.html",
+          "pubDate": "Tue, 15 Dec 2026 03:30:00 GMT"
+        },
+        {
+          "source": "CNBC_Economy",
           "title": "India’s retail inflation jumps to 6.17% in November, undershooting forecasts",
           "link": "https://www.cnbc.com/2026/12/14/india-inflation-november-food-oil.html",
           "pubDate": "Mon, 14 Dec 2026 11:07:32 GMT"
@@ -1484,16 +1495,10 @@
           "pubDate": "Fri, 11 Dec 2026 20:37:45 GMT"
         },
         {
-          "source": "CNBC_Economy",
-          "title": "U.S. budget deficit jumped in November, now up 28% from a year ago on debt financing burden",
-          "link": "https://www.cnbc.com/2026/12/10/us-budget-deficit-jumped-in-november-now-up-28percent-from-a-year-ago-on-debt-financing-burden.html",
-          "pubDate": "Thu, 10 Dec 2026 19:51:51 GMT"
-        },
-        {
-          "source": "CNBC_Economy",
-          "title": "U.S. consumer prices dip in November, but annual rate still 3.7%",
-          "link": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html",
-          "pubDate": "Thu, 10 Dec 2026 22:57:36 GMT"
+          "source": "CNBC_Finance",
+          "title": "Coalition of 24 states seek to halt federal regulator’s prediction market rule",
+          "link": "https://www.cnbc.com/2026/12/14/24-states-challenge-cftcs-prediction-market-rule.html",
+          "pubDate": "Tue, 15 Dec 2026 00:06:26 GMT"
         },
         {
           "source": "CNBC_Finance",
@@ -1520,18 +1525,6 @@
           "pubDate": "Sat, 12 Dec 2026 16:00:01 GMT"
         },
         {
-          "source": "CNBC_Finance",
-          "title": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
-          "link": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
-          "pubDate": "Fri, 11 Dec 2026 19:52:02 GMT"
-        },
-        {
-          "source": "CNBC_Finance",
-          "title": "Prediction markets whiff on Time ‘Person of the Year’ after Dario Amodei revealed as winner",
-          "link": "https://www.cnbc.com/2026/12/10/time-person-year-dario-amodei-prediction-markets.html",
-          "pubDate": "Thu, 10 Dec 2026 21:12:47 GMT"
-        },
-        {
           "source": "Macro_Plumbing",
           "title": "Asia-Pacific Roundup: Australia’s TGA seeks feedback on MDSAP-supported medical device pathways - RAPS",
           "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPelFiaUFtVDg3MmROcWRPcmZxaUVfRWhaSnVHYWx6YVhSS3RMY3VxTXoycFZQQ1ItZ3Q2bTFuSnpSb3A2R2gzTS1Cd0NyYkdUdXN3VE1USEpOTVY1VkVMTzA2VjVYNFlBMkZpWlBhd0dIb3g1Zk9ReWIxU1Z5YTNVc3BPVkIyU1ViR2xraDdvQ3E3Mi1Sa0ZUeXh4b1FuRTZ6OEZBVnNOVkI3d1E0RjVnZjdBTG9qM1plTXhDVmNWeWp5UFdIZkE2aw?oc=5",
@@ -1539,39 +1532,63 @@
         },
         {
           "source": "Macro_Plumbing",
-          "title": "Current ARM mortgage rates report for Dec. 14, 2026 - Fortune",
-          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9ZVjl3QzFmRGppeDhJd2FoMERpckFRVTdhMkg4aTkwY1p5VEFGMzl6eVlZTGlXU3p1SnY0T3hyZ1ZGTElhS1hqeXR5WS1kNFRVTk9CMVlhaDI2SFZqVE5RMll2R1pibGMyMHJfMVdwQ0dWdm8?oc=5",
-          "pubDate": "Mon, 14 Dec 2026 08:01:00 GMT"
+          "title": "CME Group registers record OI and single-day volume in Eris SOFR Swap futures - FX News Group",
+          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPQlJGVVZlcFg0czFwM0NxTS1Vc29NM0REWHBveXJHTDIydWRFREdxNEtxVHFoQjJDV0h6NzQzam03TmRDX2lybnU1ZWdjUWhCai03WEFTRWJwOHFUSFMtQ19PX0tIajNjTm80cHJ3OGMwRDBWdllNR3V6Sjd3OVN0N3BNMW5XQ2RkNnFDTTYyMDJObXVINklqSHB1eTFBUkVMQklDSVpTUXREeXdPVEZkR1RWcHg5VWcwNnk1YUNXbGc?oc=5",
+          "pubDate": "Tue, 15 Dec 2026 13:39:17 GMT"
         },
         {
           "source": "Macro_Plumbing",
-          "title": "Exodus TGA Trailer Shows Off More Interstellar Action, Demo And Preorders Available Now - GameSpot",
-          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOSmpTaG4yUzZwR05zTXo4TEdDb1pqRk1MYjJ0VEhMOXZhc3BQQk8yeV9YYVBYcDlyMV9vRXI2aV9la25nQmRGci1jM19VTnBPLUVmZU9ubkc1RDc5ZjA2VnVwUFc0QmU3TWNrVUVSNmhGdFNHZ0Z6QjN3NDFUbHNOUW1GZ2RmQnRjN1dOWjY5eXVFMHFkSG45cUlFUGtYcHVkaUlUSWxXS3p4X3ZNZTNhRDZPWWR3dEsxRkV5ekln?oc=5",
-          "pubDate": "Mon, 14 Dec 2026 11:44:47 GMT"
+          "title": "Current ARM mortgage rates report for Dec. 15, 2026 - Fortune",
+          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5MWV9ybFgyZ2N2R0NmVEZKWG9FVDhuYk5GVVR0eHVTWkVaWlgyMDRPb0hMNVpKczNiVnpES3dmRk5xWWhtcWZYYW44TWRtOFNtanRDbUpaejM0TG51cHYzSEVFYUpsVGdEdGFjU1A1ZVBiVzI5?oc=5",
+          "pubDate": "Tue, 15 Dec 2026 08:01:00 GMT"
         },
         {
           "source": "Macro_Plumbing",
-          "title": "The Most Pre-Ordered Game From TGA Is Neither Spyro Nor Injustice 3 - OpenCritic",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPYXpZcWFaMVhscXRjTUJVME9wX0RVX2hSaGZYeG9ROVVKbGRpX3dUelRVeGtLUDd4OWF6OUZ6XzViZ2xGRHlQalJVYUNiT0lrZWFqUUJxZmdWTTBsSXd5MTJTLVBaVnVEbTF1YU5YRDkzbzVnRDRRckNZN1l5MVM3MHRZX09OZnNNeDBBVGpxXzlmYkwyREd0cUg1aDZiTS00WkFV?oc=5",
-          "pubDate": "Mon, 14 Dec 2026 11:39:07 GMT"
+          "title": "Two Of The Biggest Games At TGA Proudly Denounce Use Of Generative AI - OpenCritic",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPRDh5SklUdnBGRHBrUkFyazZZMlFGQnFrc3hjaURkWVdJLVdUZHB2eU5JaGE0c2ZYSEFpMVFKUlRPQ183R2ZVMUJCaVUyN3BESUxVSVozNjhnRnEzYlVjSkVvaU12RHZQLTR4YlloZGEyWTlMendpZ1RqTFRSckFQZlRBRl8tTVhSZ3ZqUzJFTVFyZ1hKZE9aSjlNZ3lCQjd5LTUzUF9R?oc=5",
+          "pubDate": "Tue, 15 Dec 2026 11:13:35 GMT"
         },
         {
           "source": "Macro_Plumbing",
-          "title": "The Simpsons Hit and Run Remastered Officially Revealed at Tga 2026 - IMDb",
-          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE10cU02MTJ3dnAzdzNZZ1ZaWk9VQ0Z5aENuenZ3ZHhnMFJSOHpGaF9vLUZPT2Z6ZktCYVlhYmozdFdCSFhnV3lHclZpYThrSjk1b0ZJQmJ4M1ZKd1d3ZEVJb1lxT3VHSWc?oc=5",
-          "pubDate": "Mon, 14 Dec 2026 04:39:07 GMT"
+          "title": "ARRC Formally Recommends Term SOFR - Legal 500",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOWHdIclZjdlN1blN3ZjU5SXBjanJ3RzdKaHNleXpsRjE1MTh0UE1uYV95YUE2X2RaZkZ1TUp1WjBubFBwcmVFNktCaGRMMWZNUjBOZmhDcXhnYmU5SnU3U1hSaXBZRTYzWHV4QXg2aGFudFFYYXpndU12ZzJ1VHZRSmI0TmFlc1FoR3BncXBoeF96eVpJZGtKek1wczRmMTlXX2dOdkFUQ0VCdw?oc=5",
+          "pubDate": "Mon, 14 Dec 2026 20:10:59 GMT"
         },
         {
           "source": "Macro_Plumbing",
-          "title": "CoreWeave Closes $4.3B Loan Rated A- | 7.4% Yield On Facility Debt - Howl.Link",
-          "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBQbVJzZjd5Sklob2lEUjdkNVF3aVhtVXQ1eXlteEhoMTZGcmFkLWJhLUZ3c2JramNtMGU4?oc=5",
-          "pubDate": "Mon, 14 Dec 2026 19:07:53 GMT"
+          "title": "Epsilon Healthcare Says TGA Approves Epsilon Pharma Soft Gel Capsule Manufacturing - TradingView",
+          "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNYy1mVE1hcm1PZkRQaENwTmk1SHpLQVBWNjdrLWJuemd0ejFnQkpCZ3g4djUtang0Q3FYLXI0V0FSb0ZqNF9xNDlJQlhSOUV0NUFEcnk1QVVoTHJCVHUxc2x3WVZjdm5PNFFwWDdLY3hFbXhwZmJYS2RoOXZQdW1IT0pmc0t5N0pXMmtmcFlKN1RtYkJTb0ZFR0JMYkhEZjNXZjdjMzhMNi1uZ3FlVTJTc3FzTHhVSWVMZkF0VWJZTDEzek5sVDhpWkduYXppeTVHd2RoZjhueGJ5elJuQkFYTmdpc3BObXM?oc=5",
+          "pubDate": "Tue, 15 Dec 2026 01:33:00 GMT"
+        },
+        {
+          "source": "AI_Credit_Banks",
+          "title": "'Someone's Gonna Get Hurt,' Jamie Dimon Just Warned About AI Data Center Debt. Here's What His 2006 Subprime Call Did to a 62-Year-Old With $100,000 in Bank Stocks - 24/7 Wall St.",
+          "link": "https://news.google.com/rss/articles/CBMipgJBVV95cUxOUmJrUDJFaS04YlhsMWpmQ1dQQm5ncUgwV1dTNy0xa01PQVRCX3QzSUdJNWlKZXJPWFZJNHdydTBOaWtiMUxGZld2R0k3eURLaThObmxQMnBNbVoyX0xPTDZLX18yYWUwS2MyOEFLak1BOHBRLW9pT2FvQXZ4OTJTeVJCb2ppVVpaaFBsOGpLRmJkeXpTbEtXd3lJVzcxV2MzZ09TdEplNzRiSjB1UDZOQWRWcHRfb0QzYWotcVlIVWRjclR4VFhrWkRqUVZCdXdJLVc3bVRpeHBrbDdGYzhkYnlVMENLbXJUbUtmdHpUaGFWaFQ2ZW9xdzk3WEJRWi1qVlVtYl95MGY2cjNWby1wUmNWbTdkVHo3NzJOb0d6QkZrNUJvbkE?oc=5",
+          "pubDate": "Tue, 15 Dec 2026 03:13:00 GMT"
+        },
+        {
+          "source": "AI_Credit_Banks",
+          "title": "Global markets stay cautious over Fed hike bets, bond yield curve inversion amid US inflation fears - US Muslims",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNX2FWYWVfRmJkUVM1NGtTSE5MTURSOEdwZHFrMnFJVEtCY3ozM01XVTNBdDRad2s1X3NrSW84X08wRkhSaWJLcUMtQzJ0MDFyOW5TUS1tVUVDTGFoRG1KSjB2cE12MTlVbW5wQ2FublVuMllNN3BSOHdOLUZGMGFUQ2VqcUptanF3eXpiY21oS0NWbnlrR0ZJeTRLdERSNFMtVl9ZR1pRVVE5ckZuQWwzOEpOU1lpQVFPOU5aOdIBzAFBVV95cUxNUkd3WnFvVWh6eUdaOGh4dWMzRXh3ZWFVTWNSMFFBdHNmY1N6cF9sY1dOWEFfR3htdXFndmtxQ2VuUVRwSWJNeVFGYmhmeEdTdExwdTJockgxeU5GbHlvODdUVXItZzY2TkxlUXhpcDZYX0dCQlVoOWdYazQ2MFdTcl9YaUdVeUR0Y1V0aXNwckVCZ0pCTWJMODBoQUhQQmN6TndpaWFXQXF1dGpnSVlHRUtubjNNRUI5YmlQMUk0ajhES1VUU3lsZTZZWHA?oc=5",
+          "pubDate": "Tue, 15 Dec 2026 08:59:14 GMT"
+        },
+        {
+          "source": "AI_Credit_Banks",
+          "title": "Final vote on Petersburg data center moratorium expected today - KFSK",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZ1VUcFQyUWg2cXBVMTJVVENWT213S3E2MnBXNUhsYllPeFlQY3ZUUk04LTRIaURNRURLNzAyQ3B4VlRmU0FXTW5RRjNaNzZCQ1hZSFd6Nks3dk41QmNibFM4eWk0SkZOMEdOS25vVmM3MnEwdlB1ZmNYOUlsSzlmUlRaUFhDUlpFa1Y0b1lVNHIxaVRoRDVaM1FhUQ?oc=5",
+          "pubDate": "Mon, 14 Dec 2026 20:29:50 GMT"
         },
         {
           "source": "AI_Credit_Banks",
           "title": "Fed’s Real Problem Is The Borrowing Binge - WIBC 93.1 FM",
           "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE8tZ21TN2dPeXpsdlVwUk14ZnBEMDhaQ3h5VFpBdGttc3hqQ0pEYTg2WEdMcWh5SnZqdTdZZDBqTGxwd1NBMmFYOXlFLVpSTExxRUF4VWRNczRrLW55b2Ntb0xseEtlUzNtZG8wNVZscDhPc1U?oc=5",
-          "pubDate": "Mon, 14 Dec 2026 17:00:47 GMT"
+          "pubDate": "Mon, 14 Dec 2026 20:08:05 GMT"
+        },
+        {
+          "source": "AI_Credit_Banks",
+          "title": "Treasury yields slide as equities fall again to start the week - CNBC",
+          "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE93QnpjY1pWUkRoRXN5cEozcjVWUmVmMm9QRHl6R0R0ckNydld0aDVLa01iVnYxbFM1SFRmeVNsbmZfXzBmeUFfOFRtbE9DNEQ0ZGFNTXFvU0NMZVhHQVNSRlVuMXNsM2RLbXdvajdhNNIBdEFVX3lxTE51WlNaNjJSZ3NzdzNGZ2hDQnVsaHBRMFJNNzdVN0w2X2xrQ2ZRUWFmQlg1SUdPOGxyVW5ndTYwVjV6ZzJkblRrSHFDZVU1Vk1nM1pwdzJpZVRRb2w1VWpzTURlc2tFSEJaY19USm5DaU9VTG80?oc=5",
+          "pubDate": "Mon, 14 Dec 2026 09:27:04 GMT"
         },
         {
           "source": "AI_Credit_Banks",
@@ -1580,61 +1597,44 @@
           "pubDate": "Mon, 14 Dec 2026 11:18:43 GMT"
         },
         {
-          "source": "AI_Credit_Banks",
-          "title": "Market volatility overdone - The Globe and Mail",
-          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQSzRlbHp0VEZsdVV3eWxIOFNsbzNYV3RpS2hMYVZzeHRfTlR2R0oySEtrT0NVbWZkSzNyOWF6Vi1iZjMyWThHc3B3RmtJMHlDT1ZoaHV4RjZ5TGozUGtRaGc2clE5TDE0VWR1NENreDJlSm1GYllJS3FaODIzZVV2VWlBU25vWTFnbjI3eXJzZnNoSzdfdmJzQ0xIcFVrX3FoVE1VZmJkQ3J5X1pOMDNZaUJMOTBBTDg?oc=5",
-          "pubDate": "Sun, 13 Dec 2026 21:11:08 GMT"
+          "source": "Gold_BTC_Liquidity",
+          "title": "Australian central bank sells almost half its gold reserves as U.S. dollar strength weighs - CNBC",
+          "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE94WkdIbVBhbkVEOWsxMmdOMmtTdEVmMEdSa1lzUGdwRWMxV0FhWTM1NDZtX2lMTWdXRnR2M0p6MHA0WGxrV1RhanVmNzJfQXJvRUdLbWlZS2Z0VXVfUmYxb25aS1BMM29yU192SnUyODBsTWhaRGRMTtIBfkFVX3lxTE9mTUdFUnljODNBTlR5VkhmS24xT3BzenBjdU9vRlZTZXlLclM3UkNZSzNXYzNZbzFfT0hmTXR2bUlkQ1NiWDNiajQtdUg2Z3JUS2dCbGJxTXF0YW1GNGp2bGNwbktsZkxnZnRreWdFODNyYzhPRjAwMktpbWF4Zw?oc=5",
+          "pubDate": "Tue, 15 Dec 2026 12:45:08 GMT"
         },
         {
           "source": "Gold_BTC_Liquidity",
-          "title": "Gold falls on dollar strength, higher energy prices stir hawkish Fed bets - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSXRObjVLaVl3djVRaFFNb2tlNm1ZM0hCNF9QN05aRVo4dk9FRGJlSmw2c3JqVUpuQzNzRUJyLVBmb3hTZzA4WkxqWEhDS0pOZjJoZXhJRU9SbDNaTVRwYjU1dUFnTEpobWl1WGtsWnJITEx1d1kweDBoSlFyanJTa0NYdGcyRUdteWZtNW1WMTdKcTBOenc?oc=5",
-          "pubDate": "Mon, 14 Dec 2026 19:19:33 GMT"
+          "title": "Buy Bitcoin After a Fed Rate Hike? History Says Look Beyond the Fed. - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSXAxSzJLTy0wXzFISGVCYjhHUm0xMklfeXlXV3Q0TmdsMGtJUzE1MmF6NUhPVFM0czBMd2FGVTlMa0JWandlVmxXYVVuT3d5SFdZdmU0WE44Z2dfN0ktRGxzelhld3o1ck9KTjBhUFNXS0J2TUFiUk5PMHBKQU4zYXNVWWpyaTNsQkxhQUUxQmtFd2pG?oc=5",
+          "pubDate": "Tue, 15 Dec 2026 10:50:02 GMT"
         },
         {
           "source": "Gold_BTC_Liquidity",
-          "title": "Strive Adds About 100 More Bitcoin, Lifting Its Treasury to 44,310 BTC - unchainedcrypto.com",
-          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQa3dKcEpjdDIyOEtSWEdMV2pNTm9ENkluNFp4THVrYVlvMTAyT29hRnJUQzg1QktvMWQxLTNDWWlEdnVaUEg0UEJnRmVaZFcxN1h6S1hPRzJFWDRYQmVRbnRqTXA3NGZWbXAxV05oaUYxdjVZbTF1WkFMUGJzOEZlMzF6YlNhajRiTlAySjBJU0xSbVM0MER0QmwwU1Ixdw?oc=5",
-          "pubDate": "Mon, 14 Dec 2026 15:00:00 GMT"
+          "title": "Buy Bitcoin After a Fed Rate Hike? History Says Look Beyond the Fed. - The Motley Fool",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZFhRcGMyVnpVdlI4NTRmTEZJdjUwSGxHX05lVlpBUDE4RzJraDlVcU9EZUlDR2V5YVJmTDhyamQ3ZXlPU3VpUGVMRk95LXVHTWFlXy1DMVNLQjMtMEJPM2ZMeHFEU0ExamFqMzVDZ2I0a25fRmV1eHJoa2NmVE1ZSmhuMmJhaldfN094WW1fOUFtbkpjMnlwT3U5SFd5bjJzSm9tOUxxUkdvSFZyRlE?oc=5",
+          "pubDate": "Tue, 15 Dec 2026 10:30:02 GMT"
         },
         {
           "source": "Gold_BTC_Liquidity",
-          "title": "Bitcoin falls below $47,000 as traders price in more Fed rate hikes - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPVHUwSWl6UVZZNUt4MEw3el9JbFY4VGZoWkxFTEFHaC1lZncyd01meENKZjkyTGZVTERYVEtPMFdqMV9jZGVVYWg3VFlkOWhmRXYyLW0zOHMxV1g4dzc4b1M4Vi1DVTZxQmtNZTc0SU5hOXZtNHB2YUxKQlNnWm9Ob29kd3ZEc2F6SmgyaVBJMGwtNTJ4aGhNNTBsdl9MaUlDN3dsWktYZWc2MmF4QlI1SWFibEIwUWZBaU0zVnQ0QU5KeEtnUFNmcHNJLTZVdHNfcEFr?oc=5",
-          "pubDate": "Mon, 14 Dec 2026 15:05:00 GMT"
+          "title": "Gold gains 1% as US yields ease ahead of inflation data - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdjlDZGVwQXNYcTZPSVZkSldjRnhHclgtQ3FJOWJTTjdkUndZU1NDdUZ3SUxkUXNmUnREM0VlWjU5M1ctV3lRWDRtcldLMm5PSmVCVnhETTItZlFBTGx0b3ByYzU1WHRzZldCRlhva2tlMUZyRFh0QktjaWwtY0dSS1Jmdm9VclFnWE13Nm1uRDNaUnFh?oc=5",
+          "pubDate": "Tue, 15 Dec 2026 12:25:25 GMT"
         },
         {
           "source": "Gold_BTC_Liquidity",
-          "title": "Gold Holds Drop on Buoyant Dollar and Bets for More Rate Hikes - Bloomberg.com",
-          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPeVdRbkxjRDhxbnRIOE1tOGFwcFg0UFJvU29Dejhjb3pSdXpsNl9sV093LUV0djY5Rl9VZlRuRnEyMFlJcC00cHcxcHFBUXJQbzNuQ0VtaXhpYzdaOHd1cmcwcGRpVmdqT0dYejFHMUJhTGMtZmNzY1N5QlpjOXpxbkFNQmJqTmFfRENQTkJtT1pqZXZZSWl0SVFtLWZRZFA2MnRGQ1lRRndGeXhqTkwwR1hBR2tCSldrblBYUG91SjFEZVQyWVN5WWJRcXAzQXc?oc=5",
-          "pubDate": "Tue, 15 Dec 2026 00:01:00 GMT"
+          "title": "Bitcoin falls to $44K on stronger dollar, outflows, encryption woes - Daily Sabah",
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMVlMMzNYUVBIVmdVcGh6UG1Sa2JsOE5LVnlpcTNBNWFYbmN5UXBRbjFfT3dKNFpMbFJVVC1Lam1RZjZpbGluWG9fam5sdFBqd1pvMDZHZkJRcTZBeUotVlpxakNsd1E0eWppTV8zdzRNQU43aG80TUdzUnhPbE1tcUozNnBTUXZTQ0N3clA0RVpBeU0wRGlpbHBhWWZsSEpTYkRHZlpIc2M?oc=5",
+          "pubDate": "Tue, 15 Dec 2026 08:04:00 GMT"
         },
         {
           "source": "Gold_BTC_Liquidity",
-          "title": "Gold and silver prices slide as U.S. dollar rallies ahead of PPI – Kitco PM Report - Kitco",
-          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUkdydkk0cVoycVdCNUhMRlZzWU9wTVBxQzdtcGNBMVRLTVJvQ2ttZ3FEZFJYbVNRN1Y0MUlXcndPUFRnRzF6eXljbkhqcEc5RTY1ZndIbVdXckJkX01iejRYajVjeG95NmV0T2hfTGVZcVpNVVMyM3kyOGV0OUMydWhoaDRTdkFZbUV1NWgxWGdvLUllNThLRlhldlBSdEpYREl1Ml9NN2M3a0tIRDVaYjIxWXBhOERaMkE?oc=5",
-          "pubDate": "Mon, 14 Dec 2026 21:54:55 GMT"
-        },
-        {
-          "source": "Gold_BTC_Liquidity",
-          "title": "The Fed Does the Dollar’s Heavy Lifting, Pressing S&P 500 as Bitcoin Melts Below $47K - FXEmpire",
-          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQSm5tRGFXNWhwTi1NcDBaWTV6cGRYUVFpdm9GM1dzMU1XcVJsVkRPeml4SkgtVkZvN2VjNC1NdU9oeW1OdG5mNkRnYmI5cFlSazV2eEV2QkZfdVpLbXNhaW1Wak9HSGh0bkxlbExhNUFEd01NTHoyMk1aR2JrSVA0NjNnQVBYd1c3VEdOUk1iSVRSenNiLXJzZDFPZGNyME1SZTVQcmJaNlJ3R3BhOUtFcEZGdW1XeVMxUmM4bU9pRnlGZGpobXBzYkQtQ08?oc=5",
-          "pubDate": "Mon, 14 Dec 2026 23:02:44 GMT"
-        },
-        {
-          "source": "Breaking_Shock",
-          "title": "LCSO Charges Man with Reckless Driving in School Bus Crash - Loudoun County (.gov)",
-          "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5VY1FmNUpZcGhqTnJSUnE0a05jLTBrVXlmYVVOR0cyX2pQSGpMVmh3ZjdtZjJYa2FfNXJJOWJ4SWtWcUVXVVFzRVhqTUpial9yeGEzb1FpblM4aGJ4QWJr?oc=5",
-          "pubDate": "Mon, 14 Dec 2026 20:34:46 GMT"
-        },
-        {
-          "source": "Breaking_Shock",
-          "title": "Bitcoin Fails to Gain Traction as Weak US Demand Persists - Bloomberg.com",
-          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObEEwWVVUZ1dOeUcyZEZQeVJ0dTc5ZnhMS0hadHkzM2hsR05RZUtZbDRidFJLbVNrR3prWjU2cTQ2MzBzV2o4NlpwR0dpajA4dVRUWHY4MEt0c0d0a0JUQ0k2M2tjYWJGZmExcGRQdFBtVk5MN1FNVktqS1YxR2tueExTYjJ5VEVBZHVNRWNnVno3WURRUThJS3BqcVJUX3pqZHptSkw0TENBQmU4?oc=5",
-          "pubDate": "Mon, 14 Dec 2026 21:09:22 GMT"
+          "title": "Bitcoin falls to $44K as stronger dollar and institutional fund outflows weigh on prices - Anadolu Ajansı",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOd0Q5eWNVT1E3RVFCaXhYT1FGUHR3RzB6OFg2SWlmRml6NHljeXVfWVdTY1FkbFllQmlJNG5xR3BTRkRiZFpDOVRFM25jblBjLVFQSnB5RC1kRm1kRi00MHEwLTJqWnBaQnpmLUItTmtuR3lEaEppRTZZSzNIX0lkSFZYUjBDSVNBeU44bXJMSjJ4YTRPSjZfZ2RRdGt4aHVLQ2EydGdpbmVUcGYtajhzTWNnZ0xRZmxISmhfekJJcEh2Zw?oc=5",
+          "pubDate": "Tue, 15 Dec 2026 07:27:22 GMT"
         }
       ],
       "calendar_reminders": [
+        "当前为美股常规盘前突击窗口（21:45 BJT / 08:45 ET）：刚落地 08:00 SOFR 与 08:30 宏观数据，距 09:30 开盘不到 1 小时。",
         "距离美国季度企业缴税日(2026-12-15)仅剩 0 天，注意 TGA 阶段性抽水。"
       ]
     },
@@ -1642,120 +1642,113 @@
       "TGA": {
         "value": "811.44B",
         "source": "美国财政部DTS官方",
-        "freshness": "2026-12-11, T+1"
+        "freshness": "2026-12-11, T+2"
       },
       "商业银行准备金": {
         "value": "2.992T",
         "source": "美联储H.4.1/FRED",
-        "freshness": "周频 2026-12-09, T+3"
+        "freshness": "周频 2026-12-09, T+4"
       },
       "美联储总资产": {
         "value": "6.743T",
         "source": "美联储H.4.1/FRED",
-        "freshness": "周频 2026-12-09, T+3"
+        "freshness": "周频 2026-12-09, T+4"
       },
       "SOFR": {
-        "value": "4.13%",
+        "value": "4.14%",
         "source": "纽约联储官方",
-        "freshness": "2026-12-11, T+1"
+        "freshness": "2026-12-14, T+1"
       },
       "EFFR": {
         "value": "4.14%",
         "source": "纽约联储官方",
-        "freshness": "2026-12-11, T+1"
+        "freshness": "2026-12-11, T+2"
       },
       "SRF": {
-        "value": "0.001B",
+        "value": "0.0B",
         "source": "纽约联储官方",
-        "freshness": "2026-12-14, T+0"
+        "freshness": "2026-12-15, T+0"
       },
       "ON_RRP": {
         "value": "0.329B",
         "source": "纽约联储官方",
-        "freshness": "2026-12-14, T+0"
+        "freshness": "2026-12-14, T+1"
       },
       "美债回购": {
         "value": "Liquidity Support",
         "source": "美国财政部官方",
-        "freshness": "操作日 2026-12-08, T+4"
+        "freshness": "操作日 2026-12-08, T+5"
       },
       "US10Y": {
-        "value": "4.853% (-0.6 bps)",
+        "value": "4.867% (+0.8 bps)",
         "source": "CNBC 24h实时现金债(US10Y)",
-        "freshness": "实时 T+0 (12-15 08:15 BJT)"
+        "freshness": "实时 T+0 (12-15 21:45 BJT)"
       },
       "US2Y": {
-        "value": "4.727% (-0.9 bps)",
+        "value": "4.736% (+0.0 bps)",
         "source": "CNBC 24h实时现金债(US2Y)",
-        "freshness": "实时 T+0 (12-15 08:14 BJT)"
+        "freshness": "实时 T+0 (12-15 21:45 BJT)"
       },
       "IG信用利差": {
         "value": "0.99%",
         "source": "ICE BofA/FRED",
-        "freshness": "2026-12-11, T+1"
+        "freshness": "2026-12-11, T+2"
       },
       "HY信用利差": {
         "value": "3.8%",
         "source": "ICE BofA/FRED",
-        "freshness": "2026-12-11, T+1"
+        "freshness": "2026-12-11, T+2"
       },
       "黄金期货": {
-        "value": "3677.9 (-1.76%)",
+        "value": "3721.4 (+0.86%)",
         "source": "Yahoo实时(GC=F)",
-        "freshness": "实时 T+0 (12-15 08:05 BJT)"
+        "freshness": "实时 T+0 (12-15 21:35 BJT)"
       },
       "比特币": {
-        "value": "45670.57 (-4.02%)",
+        "value": "45821.76 (-0.0%)",
         "source": "Yahoo实时(BTC-USD)",
-        "freshness": "实时 T+0 (12-15 08:15 BJT)"
+        "freshness": "实时 T+0 (12-15 21:45 BJT)"
       },
       "NQ期货": {
-        "value": "26346.5 (+0.09%)",
+        "value": "26475.75 (+1.88%)",
         "source": "Yahoo实时(NQ=F)",
-        "freshness": "实时 T+0 (12-15 08:05 BJT)"
+        "freshness": "实时 T+0 (12-15 21:35 BJT)"
       },
       "ES期货": {
-        "value": "7077.0 (+0.12%)",
+        "value": "7096.25 (+1.49%)",
         "source": "Yahoo实时(ES=F)",
-        "freshness": "实时 T+0 (12-15 08:05 BJT)"
+        "freshness": "实时 T+0 (12-15 21:35 BJT)"
       },
       "标普现指": {
         "value": "6984.58 (-1.15%)",
         "source": "Yahoo实时(^GSPC)",
-        "freshness": "最新收盘/延时 (2026-12-14 16:53 ET, T+0)"
+        "freshness": "最新收盘/延时 (2026-12-14 16:53 ET, T+1)"
       },
       "纳指100现指": {
         "value": "25951.63 (-1.37%)",
         "source": "Yahoo实时(^NDX)",
-        "freshness": "最新收盘/延时 (2026-12-14 17:15 ET, T+0)"
+        "freshness": "最新收盘/延时 (2026-12-14 17:15 ET, T+1)"
       },
       "美元指数DXY": {
-        "value": "105.93 (+0.4%)",
+        "value": "106.01 (+0.08%)",
         "source": "Yahoo实时(DX-Y.NYB)",
-        "freshness": "近实时 T+0 (12-15 07:04 BJT)"
+        "freshness": "实时 T+0 (12-15 21:35 BJT)"
       },
       "VIX恐慌指数": {
-        "value": "24.61 (+5.85%)",
+        "value": "23.28 (-5.4%)",
         "source": "Yahoo实时(^VIX)",
-        "freshness": "最新收盘/延时 (2026-12-14 16:15 ET, T+0)"
+        "freshness": "实时 T+0 (12-15 21:30 BJT)"
       }
     },
     "0_hard_rule_alerts": {
-      "system_alert_level": "RED",
-      "red_alerts": [
-        "比特币急跌触发雷达：24h 下挫 -4.02%（现价 $45670.57）",
-        "比特币流动性急杀红警：单日大跌 -4.02%（现价 $45670.57）",
-        "股金币三杀：BTC(-4.02%)、黄金(-1.76%)、标普(-1.15%) 同步下挫",
-        "股金同杀 + 美元走强：黄金(-1.76%)、标普(-1.15%) 同跌，DXY +0.4%"
-      ],
+      "system_alert_level": "YELLOW",
+      "red_alerts": [],
       "yellow_alerts": [
-        "商业银行准备金逼近警戒区（2.992T，周频 2026-12-09, T+3）",
-        "ON RRP 流动性缓冲垫近乎耗尽（仅剩 0.329B，2026-12-14, T+0）",
-        "黄金剧烈波动：单日变化 -1.76%（现价 3677.9）"
+        "商业银行准备金逼近警戒区（2.992T，周频 2026-12-09, T+4）",
+        "ON RRP 流动性缓冲垫近乎耗尽（仅剩 0.329B，2026-12-14, T+1）",
+        "美股期货显著波动（注意薄盘回补风险）：NQ(+1.88%)、ES(+1.49%)"
       ],
-      "radar_triggers": [
-        "比特币急跌触发雷达：24h 下挫 -4.02%（现价 $45670.57）"
-      ]
+      "radar_triggers": []
     }
   }
 }
