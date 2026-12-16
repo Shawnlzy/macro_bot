@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-15 22:46 UTC",
-  "updated_at_bjt": "2026-12-16 06:46 北京时间",
+  "updated_at_utc": "2026-12-16 12:27 UTC",
+  "updated_at_bjt": "2026-12-16 20:27 北京时间",
   "retention_days": 30,
-  "count": 28,
+  "count": 29,
   "items": [
+    {
+      "id": "2026-12-16_2027_radar_scan",
+      "date": "2026-12-16",
+      "generated_at_bjt": "2026-12-16 20:27 北京时间",
+      "generated_at_utc": "2026-12-16 12:27 UTC",
+      "mode": "radar_scan",
+      "level": "RED",
+      "headline": "【24h雷达急报】刚刚触发最高级别红警：黄金杀跌触发雷达，跌 -1.71%（现价 3674.0）；系统同时触发“股金同杀 + 美元走强”红警（基于黄金 -1.71%、标普现指 -1",
+      "file": "history/2026-12-16_2027_radar_scan.json"
+    },
     {
       "id": "2026-12-16_0646_daily_brief",
       "date": "2026-12-16",
