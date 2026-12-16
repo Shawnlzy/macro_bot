@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-16 12:27 UTC",
-  "updated_at_bjt": "2026-12-16 20:27 北京时间",
+  "updated_at_utc": "2026-12-16 18:40 UTC",
+  "updated_at_bjt": "2026-12-17 02:40 北京时间",
   "retention_days": 30,
-  "count": 29,
+  "count": 30,
   "items": [
+    {
+      "id": "2026-12-17_0240_radar_scan",
+      "date": "2026-12-17",
+      "generated_at_bjt": "2026-12-17 02:40 北京时间",
+      "generated_at_utc": "2026-12-16 18:40 UTC",
+      "mode": "radar_scan",
+      "level": "RED",
+      "headline": "【24h雷达急报】静默雷达触发黄金流动性杀跌红警：COMEX黄金期货（GC=F）盘中大跌 -2.69%，现报 3637.7。",
+      "file": "history/2026-12-17_0240_radar_scan.json"
+    },
     {
       "id": "2026-12-16_2027_radar_scan",
       "date": "2026-12-16",
