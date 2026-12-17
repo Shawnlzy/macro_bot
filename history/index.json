@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-17 00:27 UTC",
-  "updated_at_bjt": "2026-12-17 08:27 北京时间",
+  "updated_at_utc": "2026-12-17 10:38 UTC",
+  "updated_at_bjt": "2026-12-17 18:38 北京时间",
   "retention_days": 30,
-  "count": 33,
+  "count": 34,
   "items": [
+    {
+      "id": "2026-12-17_1838_radar_scan",
+      "date": "2026-12-17",
+      "generated_at_bjt": "2026-12-17 18:38 北京时间",
+      "generated_at_utc": "2026-12-17 10:38 UTC",
+      "mode": "radar_scan",
+      "level": "RED",
+      "headline": "【24h雷达急报】静默雷达触发红色警报：美股期货极端拉升，NQ期货飙涨 +2.91%（报 27014.0）、ES期货大涨 +2.11%（报 7119.25）。",
+      "file": "history/2026-12-17_1838_radar_scan.json"
+    },
     {
       "id": "2026-12-17_0827_radar_scan",
       "date": "2026-12-17",
