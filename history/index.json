@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-16 22:58 UTC",
-  "updated_at_bjt": "2026-12-17 06:58 北京时间",
+  "updated_at_utc": "2026-12-17 00:27 UTC",
+  "updated_at_bjt": "2026-12-17 08:27 北京时间",
   "retention_days": 30,
-  "count": 32,
+  "count": 33,
   "items": [
+    {
+      "id": "2026-12-17_0827_radar_scan",
+      "date": "2026-12-17",
+      "generated_at_bjt": "2026-12-17 08:27 北京时间",
+      "generated_at_utc": "2026-12-17 00:27 UTC",
+      "mode": "radar_scan",
+      "level": "RED",
+      "headline": "【24h雷达急报】静默雷达触发红警：“黄金杀跌触发雷达：跌 -1.64%（现价 3676.9）”，系统同步报出“股金同杀 + 美元走强”红警。",
+      "file": "history/2026-12-17_0827_radar_scan.json"
+    },
     {
       "id": "2026-12-17_0658_daily_brief",
       "date": "2026-12-17",
