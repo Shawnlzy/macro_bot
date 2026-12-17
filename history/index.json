@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-17 14:07 UTC",
-  "updated_at_bjt": "2026-12-17 22:07 北京时间",
+  "updated_at_utc": "2026-12-17 16:40 UTC",
+  "updated_at_bjt": "2026-12-18 00:40 北京时间",
   "retention_days": 30,
-  "count": 35,
+  "count": 36,
   "items": [
+    {
+      "id": "2026-12-18_0040_radar_scan",
+      "date": "2026-12-18",
+      "generated_at_bjt": "2026-12-18 00:40 北京时间",
+      "generated_at_utc": "2026-12-17 16:40 UTC",
+      "mode": "radar_scan",
+      "level": "RED",
+      "headline": "【24h雷达急报】🔴红灯（注：已锁定 gemini-4-hydrogen 不降级，连续等待重试 5 次后仍拥堵，系统已输出带时效标注的硬数据保底简报，原始错误：HTTP 503: ",
+      "file": "history/2026-12-18_0040_radar_scan.json"
+    },
     {
       "id": "2026-12-17_2207_premarket_brief",
       "date": "2026-12-17",
