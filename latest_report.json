@@ -1,131 +1,128 @@
 {
   "schema_version": "2.0",
-  "generated_at_utc": "2026-12-18 00:37 UTC",
-  "generated_at_bjt": "2026-12-18 08:37 北京时间",
+  "generated_at_utc": "2026-12-18 10:39 UTC",
+  "generated_at_bjt": "2026-12-18 18:39 北京时间",
   "date_bjt": "2026-12-18",
   "mode": "radar_scan",
   "is_weekend": false,
-  "model": "gemini-4-hydrogen(fallback)",
+  "model": "gemini-4-hydrogen",
   "level": "RED",
-  "headline": "【24h雷达急报】🔴红灯（注：已锁定 gemini-4-hydrogen 不降级，连续等待重试 5 次后仍拥堵，系统已输出带时效标注的硬数据保底简报，原始错误：HTTP 429: {",
+  "headline": "【24h雷达急报】即时监测触发黄金杀跌红警：黄金期货（GC=F）急跌 -1.82%，现报 3666.6（前收 3734.6）。",
   "freshness": {
     "TGA": {
       "value": "924.4B",
       "source": "美国财政部DTS官方",
-      "freshness": "2026-12-16, T+1"
+      "freshness": "2026-12-16, T+2"
     },
     "商业银行准备金": {
       "value": "2.996T",
       "source": "美联储H.4.1/FRED",
-      "freshness": "周频 2026-12-16, T+1"
+      "freshness": "周频 2026-12-16, T+2"
     },
     "美联储总资产": {
       "value": "6.75T",
       "source": "美联储H.4.1/FRED",
-      "freshness": "周频 2026-12-16, T+1"
+      "freshness": "周频 2026-12-16, T+2"
     },
     "SOFR": {
       "value": "4.18%",
       "source": "纽约联储官方",
-      "freshness": "2026-12-16, T+1"
+      "freshness": "2026-12-16, T+2"
     },
     "EFFR": {
       "value": "4.14%",
       "source": "纽约联储官方",
-      "freshness": "2026-12-16, T+1"
+      "freshness": "2026-12-16, T+2"
     },
     "SRF": {
       "value": "0.0B",
       "source": "纽约联储官方",
-      "freshness": "2026-12-17, T+0"
+      "freshness": "2026-12-17, T+1"
     },
     "ON_RRP": {
       "value": "19.502B",
       "source": "纽约联储官方",
-      "freshness": "2026-12-17, T+0"
+      "freshness": "2026-12-17, T+1"
     },
     "美债回购": {
       "value": "Liquidity Support",
       "source": "美国财政部官方",
-      "freshness": "操作日 2026-12-17, T+0"
+      "freshness": "操作日 2026-12-17, T+1"
     },
     "US10Y": {
-      "value": "4.987% (+1.6 bps)",
+      "value": "4.979% (+0.8 bps)",
       "source": "CNBC 24h实时现金债(US10Y)",
-      "freshness": "实时 T+0 (12-18 08:15 BJT)"
+      "freshness": "实时 T+0 (12-18 18:12 BJT)"
     },
     "US2Y": {
-      "value": "4.811% (+2.0 bps)",
+      "value": "4.8% (+0.9 bps)",
       "source": "CNBC 24h实时现金债(US2Y)",
-      "freshness": "实时 T+0 (12-18 08:15 BJT)"
+      "freshness": "实时 T+0 (12-18 18:06 BJT)"
     },
     "IG信用利差": {
       "value": "1.03%",
       "source": "ICE BofA/FRED",
-      "freshness": "2026-12-16, T+1"
+      "freshness": "2026-12-16, T+2"
     },
     "HY信用利差": {
       "value": "3.89%",
       "source": "ICE BofA/FRED",
-      "freshness": "2026-12-16, T+1"
+      "freshness": "2026-12-16, T+2"
     },
     "黄金期货": {
-      "value": "3712.8 (+2.03%)",
+      "value": "3666.6 (-1.82%)",
       "source": "Yahoo实时(GC=F)",
-      "freshness": "实时 T+0 (12-18 08:05 BJT)"
+      "freshness": "实时 T+0 (12-18 18:05 BJT)"
     },
     "比特币": {
-      "value": "45238.03 (+2.84%)",
+      "value": "44231.66 (-0.0%)",
       "source": "Yahoo实时(BTC-USD)",
-      "freshness": "实时 T+0 (12-18 08:15 BJT)"
+      "freshness": "实时 T+0 (12-18 18:15 BJT)"
     },
     "NQ期货": {
-      "value": "27436.0 (+4.52%)",
+      "value": "27529.25 (+0.52%)",
       "source": "Yahoo实时(NQ=F)",
-      "freshness": "实时 T+0 (12-18 08:05 BJT)"
+      "freshness": "实时 T+0 (12-18 18:05 BJT)"
     },
     "ES期货": {
-      "value": "7228.5 (+3.68%)",
+      "value": "7243.75 (+0.66%)",
       "source": "Yahoo实时(ES=F)",
-      "freshness": "实时 T+0 (12-18 08:05 BJT)"
+      "freshness": "实时 T+0 (12-18 18:05 BJT)"
     },
     "标普现指": {
       "value": "7196.6 (+3.19%)",
       "source": "Yahoo实时(^GSPC)",
-      "freshness": "最新收盘/延时 (2026-12-17 17:04 ET, T+0)"
+      "freshness": "最新收盘/延时 (2026-12-17 17:04 ET, T+1)"
     },
     "纳指100现指": {
       "value": "27406.29 (+4.39%)",
       "source": "Yahoo实时(^NDX)",
-      "freshness": "最新收盘/延时 (2026-12-17 17:15 ET, T+0)"
+      "freshness": "最新收盘/延时 (2026-12-17 17:15 ET, T+1)"
     },
     "美元指数DXY": {
-      "value": "106.03 (-0.55%)",
+      "value": "106.09 (+0.04%)",
       "source": "Yahoo实时(DX-Y.NYB)",
-      "freshness": "近实时 T+0 (12-18 07:04 BJT)"
+      "freshness": "实时 T+0 (12-18 18:05 BJT)"
     },
     "VIX恐慌指数": {
-      "value": "20.38 (-14.26%)",
+      "value": "20.8 (+2.06%)",
       "source": "Yahoo实时(^VIX)",
-      "freshness": "最新收盘/延时 (2026-12-17 16:15 ET, T+0)"
+      "freshness": "实时 T+0 (12-18 18:00 BJT)"
     }
   },
   "alerts": {
     "system_alert_level": "RED",
     "red_alerts": [
-      "美股期货极端拉升：NQ(+4.52%)、ES(+3.68%)",
-      "黄金暴涨触发雷达：涨 +2.03%（现价 3712.8）"
+      "黄金杀跌触发雷达：跌 -1.82%（现价 3666.6）"
     ],
     "yellow_alerts": [
-      "商业银行准备金逼近警戒区（2.996T，周频 2026-12-16, T+1）",
-      "ON RRP 流动性缓冲垫近乎耗尽（仅剩 19.502B，2026-12-17, T+0）",
-      "投资级信用利差承压：IG OAS 1.03%（近5日 +6.0 bps，2026-12-16, T+1）",
-      "黄金剧烈波动：单日变化 +2.03%（现价 3712.8）",
-      "美股期货显著波动（注意薄盘回补风险）：NQ(+4.52%)、ES(+3.68%)"
+      "商业银行准备金逼近警戒区（2.996T，周频 2026-12-16, T+2）",
+      "ON RRP 流动性缓冲垫近乎耗尽（仅剩 19.502B，2026-12-17, T+1）",
+      "投资级信用利差承压：IG OAS 1.03%（近5日 +6.0 bps，2026-12-16, T+2）",
+      "黄金剧烈波动：单日变化 -1.82%（现价 3666.6）"
     ],
     "radar_triggers": [
-      "黄金暴涨触发雷达：涨 +2.03%（现价 3712.8）",
-      "美股期货极端拉升：NQ(+4.52%)、ES(+3.68%)"
+      "黄金杀跌触发雷达：跌 -1.82%（现价 3666.6）"
     ]
   },
   "kpis": {
@@ -144,34 +141,34 @@
       "accepted_b": null,
       "offer_to_cover": null
     },
-    "us10y_pct": 4.987,
-    "us2y_pct": 4.811,
+    "us10y_pct": 4.979,
+    "us2y_pct": 4.8,
     "ig_oas_pct": 1.03,
     "hy_oas_pct": 3.89,
     "markets": {
       "gold_futures": {
-        "last": 3712.8,
-        "prev": 3638.8,
-        "chg_pct": 2.03,
+        "last": 3666.6,
+        "prev": 3734.6,
+        "chg_pct": -1.82,
         "source": "Yahoo实时(GC=F)",
         "is_realtime": true,
-        "date": "2026-12-17",
-        "quote_time_et": "2026-12-17 19:05 EST",
-        "quote_time_bjt": "2026-12-18 08:05 BJT",
+        "date": "2026-12-18",
+        "quote_time_et": "2026-12-18 05:05 EST",
+        "quote_time_bjt": "2026-12-18 18:05 BJT",
         "age_minutes": 10,
-        "freshness_tag": "实时 T+0 (12-18 08:05 BJT)"
+        "freshness_tag": "实时 T+0 (12-18 18:05 BJT)"
       },
       "btc_usd": {
-        "last": 45238.03,
-        "prev": 43988.54,
-        "chg_pct": 2.84,
+        "last": 44231.66,
+        "prev": 44231.66,
+        "chg_pct": -0.0,
         "source": "Yahoo实时(BTC-USD)",
         "is_realtime": true,
-        "date": "2026-12-17",
-        "quote_time_et": "2026-12-17 19:15 EST",
-        "quote_time_bjt": "2026-12-18 08:15 BJT",
+        "date": "2026-12-18",
+        "quote_time_et": "2026-12-18 05:15 EST",
+        "quote_time_bjt": "2026-12-18 18:15 BJT",
         "age_minutes": 0,
-        "freshness_tag": "实时 T+0 (12-18 08:15 BJT)"
+        "freshness_tag": "实时 T+0 (12-18 18:15 BJT)"
       },
       "sp500": {
         "last": 7196.6,
@@ -182,8 +179,8 @@
         "date": "2026-12-17",
         "quote_time_et": "2026-12-17 17:04 EST",
         "quote_time_bjt": "2026-12-18 06:04 BJT",
-        "age_minutes": 131,
-        "freshness_tag": "最新收盘/延时 (2026-12-17 17:04 ET, T+0)"
+        "age_minutes": 730,
+        "freshness_tag": "最新收盘/延时 (2026-12-17 17:04 ET, T+1)"
       },
       "nasdaq100": {
         "last": 27406.29,
@@ -194,56 +191,56 @@
         "date": "2026-12-17",
         "quote_time_et": "2026-12-17 17:15 EST",
         "quote_time_bjt": "2026-12-18 06:15 BJT",
-        "age_minutes": 120,
-        "freshness_tag": "最新收盘/延时 (2026-12-17 17:15 ET, T+0)"
+        "age_minutes": 719,
+        "freshness_tag": "最新收盘/延时 (2026-12-17 17:15 ET, T+1)"
       },
       "es_futures": {
-        "last": 7228.5,
-        "prev": 6972.25,
-        "chg_pct": 3.68,
+        "last": 7243.75,
+        "prev": 7196.25,
+        "chg_pct": 0.66,
         "source": "Yahoo实时(ES=F)",
         "is_realtime": true,
-        "date": "2026-12-17",
-        "quote_time_et": "2026-12-17 19:05 EST",
-        "quote_time_bjt": "2026-12-18 08:05 BJT",
+        "date": "2026-12-18",
+        "quote_time_et": "2026-12-18 05:05 EST",
+        "quote_time_bjt": "2026-12-18 18:05 BJT",
         "age_minutes": 10,
-        "freshness_tag": "实时 T+0 (12-18 08:05 BJT)"
+        "freshness_tag": "实时 T+0 (12-18 18:05 BJT)"
       },
       "nq_futures": {
-        "last": 27436.0,
-        "prev": 26249.0,
-        "chg_pct": 4.52,
+        "last": 27529.25,
+        "prev": 27385.75,
+        "chg_pct": 0.52,
         "source": "Yahoo实时(NQ=F)",
         "is_realtime": true,
-        "date": "2026-12-17",
-        "quote_time_et": "2026-12-17 19:05 EST",
-        "quote_time_bjt": "2026-12-18 08:05 BJT",
+        "date": "2026-12-18",
+        "quote_time_et": "2026-12-18 05:05 EST",
+        "quote_time_bjt": "2026-12-18 18:05 BJT",
         "age_minutes": 10,
-        "freshness_tag": "实时 T+0 (12-18 08:05 BJT)"
+        "freshness_tag": "实时 T+0 (12-18 18:05 BJT)"
       },
       "dxy": {
-        "last": 106.03,
-        "prev": 106.62,
-        "chg_pct": -0.55,
+        "last": 106.09,
+        "prev": 106.05,
+        "chg_pct": 0.04,
         "source": "Yahoo实时(DX-Y.NYB)",
         "is_realtime": true,
-        "date": "2026-12-17",
-        "quote_time_et": "2026-12-17 18:04 EST",
-        "quote_time_bjt": "2026-12-18 07:04 BJT",
-        "age_minutes": 71,
-        "freshness_tag": "近实时 T+0 (12-18 07:04 BJT)"
+        "date": "2026-12-18",
+        "quote_time_et": "2026-12-18 05:05 EST",
+        "quote_time_bjt": "2026-12-18 18:05 BJT",
+        "age_minutes": 10,
+        "freshness_tag": "实时 T+0 (12-18 18:05 BJT)"
       },
       "vix": {
-        "last": 20.38,
-        "prev": 23.77,
-        "chg_pct": -14.26,
+        "last": 20.8,
+        "prev": 20.38,
+        "chg_pct": 2.06,
         "source": "Yahoo实时(^VIX)",
-        "is_realtime": false,
-        "date": "2026-12-17",
-        "quote_time_et": "2026-12-17 16:15 EST",
-        "quote_time_bjt": "2026-12-18 05:15 BJT",
-        "age_minutes": 180,
-        "freshness_tag": "最新收盘/延时 (2026-12-17 16:15 ET, T+0)"
+        "is_realtime": true,
+        "date": "2026-12-18",
+        "quote_time_et": "2026-12-18 05:00 EST",
+        "quote_time_bjt": "2026-12-18 18:00 BJT",
+        "age_minutes": 15,
+        "freshness_tag": "实时 T+0 (12-18 18:00 BJT)"
       }
     }
   },
@@ -370,8 +367,8 @@
         "value": 4.9
       },
       {
-        "date": "2026-12-17",
-        "value": 4.987
+        "date": "2026-12-18",
+        "value": 4.979
       }
     ],
     "ig_oas_series": [
@@ -550,9 +547,9 @@
     },
     {
       "source": "CNBC_Economy",
-      "title": "Japan core inflation surges to highest in a year as markets brace for BOJ decision",
+      "title": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
       "link": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
-      "pubDate": "Fri, 18 Dec 2026 00:00:10 GMT"
+      "pubDate": "Fri, 18 Dec 2026 03:58:03 GMT"
     },
     {
       "source": "CNBC_Economy",
@@ -622,15 +619,27 @@
     },
     {
       "source": "Macro_Plumbing",
-      "title": "CME Eris SOFR Swap Futures Reach $100bn Open Interest - Markets Media",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE95Y090dmNMZGZsYzVKTjlNaFdiRkVxOVI0SDZXOF9aRzEwVFk1VFVzRC1ncFhEbjNqRTNjME1HcXRDaENmUVZkbk83U0pseVdGRUJ0dVlrVGpXTjY3bnFGZkZPYWtMS2taQ1RwdF9MU3M2b25nbEV3dXU1NA?oc=5",
-      "pubDate": "Thu, 17 Dec 2026 09:15:08 GMT"
+      "title": "Current ARM mortgage rates report for Dec. 18, 2026 - Fortune",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1wby0xYmd4V1V1UmpVR1k2QWRjV21RX3o5dk5wQ2NVVXdsSlpNWXlnRFd0T1BENjQ3YVc5bEpNcmFlNzgyMG9iZFhVNC1TV3NXR000M0xSWGU4ckhzRUw4NFRMX2JzQ3l6aWp0ZTdnMnJxMXFI?oc=5",
+      "pubDate": "Fri, 18 Dec 2026 08:01:00 GMT"
     },
     {
       "source": "Macro_Plumbing",
       "title": "US Treasury Buyback (5-7yr, liquidity support, max USD 4bln): Accepts USD 897mln of USD 4.89bln offered; 11 of 25 eligible issues accepted - Newsquawk",
       "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxObWhWRWtqRl9Cc1RjSl9iaEFRUDVtNGMzcGd5c09LZzFadUZUcXJ4TlpZVmtxN2NwWmdBMkxZQ1ozWDNpbldpTzNxNjF1c3ZqY3REd0hSQXBrMFV1WTNNT0lzUEZ1ODBaamcyQkVBeXJtN09ZQXBMTGNOTUJ2VF8yYUZGemRCUTA2Y1lVdDNUZ3pmWnlHUFR6eTdqSkFuNTZrQmJHMjFvQ1A5QkxhdUppQ1N2ek8tZEpsOXd6X19WV3hMMlZTMjNIY3J4SWlTYkR6LU12RC0tVjNTNjR2RjZETUR6b1lfNE9zOGlQcmIxZUlJckhVbHg0YnNFUQ?oc=5",
       "pubDate": "Thu, 17 Dec 2026 19:23:42 GMT"
+    },
+    {
+      "source": "Macro_Plumbing",
+      "title": "Blue dye found in place of unapproved peptide in TGA testing - ABC News & Headlines – Australian Broadcasting Corporation",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPTG5tUXdLM1VXTlJ1TWVmelo0Sm5LVWROLUhpTVVxYV9VdEdDQWdxcENxUFFtbVJzMjlnVHNub2d3RXBlY3dveDdxTGNRalYwUjFGa1Izc3RCQzZXbmROOUFEcUxmSk9ZZk5vWEhxVTJrMm5wMDRBMTNpUDJuRHZvSnducUFWYjRyc1pwQXV1M3Y?oc=5",
+      "pubDate": "Fri, 18 Dec 2026 03:38:34 GMT"
+    },
+    {
+      "source": "Macro_Plumbing",
+      "title": "CME Eris SOFR Swap Futures Reach $100bn Open Interest - Markets Media",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE95Y090dmNMZGZsYzVKTjlNaFdiRkVxOVI0SDZXOF9aRzEwVFk1VFVzRC1ncFhEbjNqRTNjME1HcXRDaENmUVZkbk83U0pseVdGRUJ0dVlrVGpXTjY3bnFGZkZPYWtMS2taQ1RwdF9MU3M2b25nbEV3dXU1NA?oc=5",
+      "pubDate": "Thu, 17 Dec 2026 09:15:08 GMT"
     },
     {
       "source": "Macro_Plumbing",
@@ -645,16 +654,10 @@
       "pubDate": "Thu, 17 Dec 2026 01:51:58 GMT"
     },
     {
-      "source": "Macro_Plumbing",
-      "title": "Current ARM mortgage rates report for Dec. 17, 2026 - Fortune",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9qYThnZzI4MjQ2Yk8ySmJpWjV6T2gyR2dHeUN3bEo1X3R0c0pQeDUtU01ZOEJ3RmpmQTk5dG5tOEZRU3VJOG5paUpoVFVhTEZZZVppZzc3U3NrSkw0WHNfS0pQZi1yRldvaUFjMUQ2SXVDYnFR?oc=5",
-      "pubDate": "Thu, 17 Dec 2026 08:01:00 GMT"
-    },
-    {
-      "source": "Macro_Plumbing",
-      "title": "Quilter Nations Series: SCO v TGA & ENG v ARG - Six Nations",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWUpNc1c0QVpWVExEOU5ybUktQ2xEQmh4VjBUZzBUUTZRTmdrcHgtRHVuUXdxa3hpSDJKd1d4bjE1ZE1oLUowWV9pUUJhMEFYZjZWeldIS0Z6bUFnOVotQW9feTdfVUc1WE5BX1BxeVRUQmdoWkRud0lTcWVSWWl3U3BNdERhbmhoWVJCUzBNOWxXdjQz?oc=5",
-      "pubDate": "Thu, 17 Dec 2026 21:43:50 GMT"
+      "source": "AI_Credit_Banks",
+      "title": "Wall Street is growing wary of AI debt. Here’s what it will still finance - CNBC",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1YX3EtdlpOSGlJRFNkekdIWEFtN3NQUlRpYTJxR1h0a2E4QTZaZ1ZFWWpTbzVZMm9xU0VBMUhLY1JzallSZC1RbGx4RkpKWmtBM2lxYUQwWjh1eXpGcVEtU3Y4ZjhYRVkyX2xaQ0Rfd1E2YlRKd2J3aDVWcWvSAYIBQVVfeXFMT3BMQ0hBQ0RvUTktc19YZGF4TlJUNUV1cjFrd0dOalYyYllQTS1ENWJSeGdpT0lwQktTRFZTeFRsdXllcGx5cndESjd1UDIwdXRHN0R4UExrRUI1SWwwX2ktT21mSEhoZkgySWl0YS1zY0xxM2czM3dZTlNwWFZtLXg1UQ?oc=5",
+      "pubDate": "Thu, 17 Dec 2026 06:00:01 GMT"
     },
     {
       "source": "AI_Credit_Banks",
@@ -664,27 +667,21 @@
     },
     {
       "source": "AI_Credit_Banks",
-      "title": "Wall Street is growing wary of AI debt. Here’s what it will still finance - CNBC",
-      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1YX3EtdlpOSGlJRFNkekdIWEFtN3NQUlRpYTJxR1h0a2E4QTZaZ1ZFWWpTbzVZMm9xU0VBMUhLY1JzallSZC1RbGx4RkpKWmtBM2lxYUQwWjh1eXpGcVEtU3Y4ZjhYRVkyX2xaQ0Rfd1E2YlRKd2J3aDVWcWvSAYIBQVVfeXFMT3BMQ0hBQ0RvUTktc19YZGF4TlJUNUV1cjFrd0dOalYyYllQTS1ENWJSeGdpT0lwQktTRFZTeFRsdXllcGx5cndESjd1UDIwdXRHN0R4UExrRUI1SWwwX2ktT21mSEhoZkgySWl0YS1zY0xxM2czM3dZTlNwWFZtLXg1UQ?oc=5",
-      "pubDate": "Thu, 17 Dec 2026 06:00:01 GMT"
-    },
-    {
-      "source": "AI_Credit_Banks",
       "title": "Nvidia stock got cut in half — and the bond market saw it coming: Chart of the Day - Yahoo Finance",
       "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQbEx4alJuR2d1TnBZamlwaUp5cl9QUnJWQ1NvTjV2REZzMy1JSW0yNHBUVFdyRHdsT05NYXpXQkwzM3BEdUp1YzlkczJrb3c1eEd3b1E3OVk5UEx6UHIybk1nQWtCVm9oS1ppX3dzS0Z0MXFCVnVDQnVOdzluOU51MTlFSDRXdlpMeThnazVkMTlLNEFzN0JUQ2FhZ05EQkw0X0YzbWZLYWZ1WkFQeEc1R2hhU2hWdzY1Y3pjREY4MGJ0Vnc1OU90QVdld1Fkd25uSnQ4?oc=5",
       "pubDate": "Thu, 17 Dec 2026 14:10:34 GMT"
     },
     {
       "source": "AI_Credit_Banks",
-      "title": "The Long Bond Is About to Make a Comeback - Bloomberg.com",
+      "title": "The Long Bond Is About to Make a Comeback - Bloomberg",
       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOLURvWW12Tlg1WDZVdnNEajB4SDUyMXpYdUtnQ20yNXgwVEFsdG5iaXp4SzhlQnQ2QXFFVURlMVZycU9ibExFZ1BZbTVQSUlVNG14T20tZzJtNW8tWWpjM3JoMnVtcXlXWjlrUDhPQXZtZ205VU5NUEJFRmRFdU1RajhTU0NwNGhuWVRCR25KNkJHWXRhNXlFYnV5U3Y1MzVWUnRMWjNYbVRoMEZOQTIwQmFuVmg?oc=5",
       "pubDate": "Wed, 16 Dec 2026 16:49:28 GMT"
     },
     {
       "source": "AI_Credit_Banks",
-      "title": "Karnes County Sheriff's Office warns of fake federal bond notices - SouthTexasNews.com",
-      "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPTUxvTWNoWTlzX2s0TlVnVGFQa3ZWTjZrTGxXYXUwVTh5TmhzQlFwOVA3Yy12aFpubmlfSTJVeC1sc2h6Xy05Y1R6YjVUVkJmZUhDR1hvWWFVRHc1NnBzMmgxalZuWE95b1QzZzZ6dnJjS04zYlEta3hEenF4TTBXWWF6T1RjaWp1Zk1HaENKdGFfNnJ3Nk15cUdMWWQteF9kUEpfWGdIR0JCY1RqaDk5bVotbGVEc3hVcm1tZVp0MFdoenNDUkNWMXYtb1NNZG1ESkxoTVh0U0JoRGNxZTI2OGRNUm54UDlqdm1WU0hHQS04eDk5WFE?oc=5",
-      "pubDate": "Thu, 17 Dec 2026 18:00:00 GMT"
+      "title": "Morgan Stanley's Chris Toomey Sees Peak Pessimism as Fed Projects More Hikes - TradingView",
+      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOTkEtcTNYX2FrM09USGdwVzVmaUkxUFNDNW1JZWN2ZGVvZjJMOFVYendxSVk1Y3RSeGVQOVZvNndObExNT2lPU25BMU5RYkdteVdLRFZaWnhYVzZXTU1yS2tzbjJndFEzQWtLQlJ3Nm51b0NtdWRIdzI5RE1JMjI3Rm1ZeXpUNnRlTjBvYUFyZWlPc1VSNV9sOVJxbDJsVEVXNFJrelJnRENCZ1BDQzByLXkwUl90UHFHa3VIMHY2TGE0ZURwYjVQR2V5emZVangzUkdYVXd3?oc=5",
+      "pubDate": "Fri, 18 Dec 2026 03:37:00 GMT"
     },
     {
       "source": "AI_Credit_Banks",
@@ -694,63 +691,58 @@
     },
     {
       "source": "Gold_BTC_Liquidity",
-      "title": "Gold rises from two-week low as dollar eases, Fed outlook caps gains - Reuters",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNbGVXb0VYbm9NejRFdkpmZ3BJN0pIU2JOcmtISS1xZVQtRkdMUmtBU2QzTWQtbjRHS3J3U25tNTc5Yk1yNXF4SVE3c1BzMjNVck9jTjBzTTE2LWJQYVA4RU9hbXZxMzE4YnlqYW9pS2FaUWJ5X3p6dUFQV1VFbkNEYmRMMGx3cjlUZ09xTUZzSUlfS3RKMmFNQWlvT080bmRBLWRzS1RZNVFuUQ?oc=5",
-      "pubDate": "Thu, 17 Dec 2026 19:08:37 GMT"
+      "title": "Gold heads for second weekly fall on hawkish Fed signals, dollar strength - Reuters",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQeUh4SGdqRjJuanZJczF1eUVYcllTbmRRdk9qREZDeTJOSWoxNWM2QlV1aHFpMHY4S2FaYmtnR2l3MEFxNWFiSnFPWElDdFJob29YWFlyQmZOZnhiOG9BOVRjVGNnX2g2ZktybnVZZ0NqaFpEaE1OcUUtWVdZeWhHaDc4R1JPTmdGeXlRNzlPYi1odzh6UlQwZ3k0cEpUazUwTTRR?oc=5",
+      "pubDate": "Fri, 18 Dec 2026 09:52:31 GMT"
     },
     {
       "source": "Gold_BTC_Liquidity",
-      "title": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength - Bloomberg.com",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdzZzR0tpS0JSSkk0cmpDR3Qwc0lFS09IWENhS2FNLUxvVzhiRXo2WDhvdU9sRVZQbjNXZ2lTYTlXRnNsenBxWTIxTm5rMFNYcFRVbjA2eFVjdmsxRzdrdDVnb3VUX0ZaMUQ4SGtYQ0lsNThZT3JDeS13bWxOZElSbFIwNnBhRmRJdUowbzkzcV8xS0hod2hiS0NHWmVwdklUMk9IQ21yVy1JR29ZYkZza3JSNUlBUQ?oc=5",
-      "pubDate": "Thu, 17 Dec 2026 21:36:41 GMT"
+      "title": "Gold Holds Gain as Dollar Softens and Risk Appetite Returns - Bloomberg",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYVFucEhDZm9MUGxLcGkta3lncmZSSXRBdlRVNjlXMUNoeG1NYmdMZWJzUFJPQTY0NXl1Z2ZZZDdzSjh3dFM3QmVxTklhaGpNNC0zVlhFLTZSczRWMUZ5bnBGbGdqR3NvckxCSTFQV2doZnhPWGxadFRkbVRfSmVOQS1rYjJwVGVRVkJpMWtCZDNhLU5kblNWWlBwOWVhSnAwcF9Rc296QzRQLXQwak1V?oc=5",
+      "pubDate": "Fri, 18 Dec 2026 06:09:00 GMT"
     },
     {
       "source": "Gold_BTC_Liquidity",
-      "title": "Dollar's Big DXY Rebound Cuts Gold's 15% Annual Loss in Half for UK, Euro Investors - BullionVault",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZDJmZWwxY191ZUhKanJ0T204S3FHMmYzaXdWYW1RZ1AxS2J2UWxuZVlCdTJCbnJic0NoVV8tTVFUMDVJTlQxRTMzTXFiWGthWmFpeE5ZdkJPdDdfTWZOMVdMV1hOTlVnUDBTNDJOQ0pFMDZvZ25ERWtZQkFtVHJKYWpQelNZcGg3V084OEUyUV9ZWF9MZkQ5Sm5Ldw?oc=5",
-      "pubDate": "Thu, 17 Dec 2026 16:26:41 GMT"
+      "title": "Gold set for second weekly fall as Fed rate concerns loom - CNBC",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOcmQ4TndaVWd1YWVmdDR4M0RpNWhuUmlxQ2ZlZG1iNGc0YkgySmViWXNGbVdxT0hHRmhkWGZNaFVLMnZvd3JaU3dKT1ZFWGdxS2tEakd2Nm9kX2VrUzBlbFRBelBTdlUtdlRibF8xaURNeDFOa04xcEtiUE5tTnpVUE5R0gGHAUFVX3lxTFBzWHR0X3lJcHFQTmI5MUZrRFJHQm51MVJKcF9kN3hvbWJSSjBXNHJkYVl5U3I1aEJ0Rno3a2IxSmFoQ2xieU8zOTBKcTZENUE2RWhRLXZQSjNHUjNHMk1oMzcyVEc2eUhndkV0TllrX1hsaGQxSU53NU10Nl9KcDdxVWM0aHFiSQ?oc=5",
+      "pubDate": "Fri, 18 Dec 2026 03:26:00 GMT"
     },
     {
       "source": "Gold_BTC_Liquidity",
-      "title": "Gold and silver rebound as U.S. dollar eases, Wall Street surges despite elevated Treasury yields – Kitco PM Report - Kitco",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNdmFiTDc3VjVTSEtoTHIzSWFTM29GeGZpUkV6dEt1SEVhU2NPUXR5aUxLTnljd2JBbV9YZUZGS01IdC1TZEFzSVVDeGtKQVh3dFBudk5ValBmYkhOYzBlVVJyUVd2b0cySXY1TzJ3RV9laTBjWE1aZlV5RzhPMUdsUkNVcjFya2xINk93dlM4UFVweHVHNlphSjBKQmR4MkJKYy1maUhTQjltM0ZOSm13aERFenNKdmNYMVFfV3pR?oc=5",
-      "pubDate": "Thu, 17 Dec 2026 21:55:17 GMT"
+      "title": "Global tightening cycle, led by BOJ and Fed, poses risk to bitcoin (BTC) and gold - CoinDesk",
+      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNRFBWYVpOUnI0d0phX0hkSXgwWlgwdGxjVV9VNmxmSnZZelpWNVBQTERLa2JENkI3X1ozNlhGN3c0dTVDVW9XS2FSYmRKUEdBcThGRDhuMU9pNUZtLW16UGFiT0V1V0luT2l1VDExY0pvVzVjc1FlUTkzV19RSVI5eno5X2NPcXpqS2J2RXpQVGhSTWk4TEpJN0hzWklmRGtqRFN0TWoxQ2MzUm9qcjFrNVg3WnZ5QldWQkpnbmxFS3lWOElZUnNMU2dfVUkzRHZTR3ZF?oc=5",
+      "pubDate": "Fri, 18 Dec 2026 07:53:11 GMT"
     },
     {
       "source": "Gold_BTC_Liquidity",
-      "title": "Gold rises from two-week low as dollar eases, Fed outlook caps gains - CNBC",
-      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNeFJzN21lZzdiMzk5NExSWVRnMm11OS1vVUM2c2hXZUtjcDV3VER3c3pjWlYtZzE1d2FLWkhGRERlX2s2ejJieDZFcEtQTklsUDlVZGhYcmJORnlDc3lxVU16OHJqRHF0V0ZheVUtVXhYekh2RGozSWJLZ0lJcjFGY3Nn0gGHAUFVX3lxTFBYWUFXbUdJaXlyV3p6WWtvM0xvRkthR3c3a1JEMnVsZXVXN3plbnRqQjlLcmZkbDdIUi0tVzBkeDlqbFJVNTRJTWRFYkhfeE1NZVVYeFA3TVBDV0lCQnhSTVhhTDM5MnN5cGRJb0M5LUdIcDJjRUFZdDdscDIwTFpJUEMtcDVRRQ?oc=5",
-      "pubDate": "Thu, 17 Dec 2026 05:21:31 GMT"
+      "title": "Balchunas Likens Bitcoin ETF Slump to QQQ in 2002 as Fed Rattles Stocks - Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPa0ZQZW9SdXEydDFsUzY1cmkzYU8xTWRRcVVqdklaSEc1SjlSQW5yNjh1NHQwVjB2N2hObHhjb2FNaEVHbTVfdXY0WEswSXFHU2FKTU1HT20ySEFtY2J6eFFoVEh0RzZYb3lsemFOZ0oxQWFXMW1Za01Qa19YZUVGVDFNYlFzbnliQUJUTjRKdlBIVXVuV0dnSEhvOTlGQ2Yy?oc=5",
+      "pubDate": "Fri, 18 Dec 2026 06:00:00 GMT"
     }
   ],
   "calendar": [],
   "ai_sections": [
     {
       "id": 1,
-      "title": "一、【红绿灯总评级（主力模型持续拥堵保底版）】",
-      "content": "🔴红灯（注：已锁定 gemini-4-hydrogen 不降级，连续等待重试 5 次后仍拥堵，系统已输出带时效标注的硬数据保底简报，原始错误：HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi）\n• [红警] 美股期货极端拉升：NQ(+4.52%)、ES(+3.68%)\n• [红警] 黄金暴涨触发雷达：涨 +2.03%（现价 3712.8）\n• [黄警] 商业银行准备金逼近警戒区（2.996T，周频 2026-12-16, T+1）\n• [黄警] ON RRP 流动性缓冲垫近乎耗尽（仅剩 19.502B，2026-12-17, T+0）\n• [黄警] 投资级信用利差承压：IG OAS 1.03%（近5日 +6.0 bps，2026-12-16, T+1）\n• [黄警] 黄金剧烈波动：单日变化 +2.03%（现价 3712.8）\n• [黄警] 美股期货显著波动（注意薄盘回补风险）：NQ(+4.52%)、ES(+3.68%)"
+      "title": "一、【突发红警与真伪定性】",
+      "content": "即时监测触发黄金杀跌红警：黄金期货（GC=F）急跌 -1.82%，现报 3666.6（前收 3734.6）。\n定性判断：属于“单一资产多头杠杆清算叠加紧缩预期重定价”，目前尚非“跨资产真去杠杆或宏观黑天鹅冲击”。\n时效与真伪拆解：实时 T+0 盘面中，仅黄金单边急挫，ES/NQ 期货同步上涨、BTC 走平、美债收益率与美元波动微弱，未见跨资产恐慌踩踏；但需注意底层资金管道存在 T+1/T+2 滞后盲区——TGA 为 924.4B（2026-12-16, T+2）、商业银行准备金 2.996T（周频 2026-12-16, T+2）、SRF 为 0.0B（2026-12-17, T+1）、ON RRP 仅剩 19.502B（2026-12-17, T+1），今日盘中银行间实际拆借压力尚未反映在已披露的官方管道数据中。"
     },
     {
       "id": 2,
-      "title": "二、【四维数据与跨资产速览】",
-      "content": "• 总量水池：TGA 924.4B（2026-12-16, T+1） ｜ 准备金 2.996T（周频 2026-12-16, T+1） ｜ ON RRP 19.502B（2026-12-17, T+0）\n• 资金管道：SOFR-EFFR 利差 +4.0 bps（SOFR 4.18% / EFFR 4.14%，2026-12-16, T+1） ｜ SRF 0.0B（2026-12-17, T+0）\n• 信用与利率：10Y美债 4.987% (+1.6 bps)（实时 T+0 (12-18 08:15 BJT)） ｜ 2Y美债 4.811% (+2.0 bps)（实时 T+0 (12-18 08:15 BJT)） ｜ IG利差 1.03%（2026-12-16, T+1） ｜ HY利差 3.89%（2026-12-16, T+1）\n• 跨资产反馈：黄金 3712.8 (+2.03%)（实时 T+0 (12-18 08:05 BJT)） ｜ BTC 45238.03 (+2.84%)（实时 T+0 (12-18 08:15 BJT)） ｜ NQ期货 27436.0 (+4.52%)（实时 T+0 (12-18 08:05 BJT)） ｜ ES期货 7228.5 (+3.68%)（实时 T+0 (12-18 08:05 BJT)） ｜ 美元 106.03 (-0.55%)（近实时 T+0 (12-18 07:04 BJT)） ｜ VIX 20.38 (-14.26%)（最新收盘/延时 (2026-12-17 16:15 ET, T+0)）"
+      "title": "二、【导火索排查与跨资产联动】",
+      "content": "核心导火索：全球央行紧缩共振压制无息资产。今日日本央行（BOJ）加息至 31 年新高，昨日欧洲央行（ECB）跟随美联储加息，叠加芝加哥联储主席 Goolsbee 警告 AI 带来“危险的通胀威胁”及市场消化美联储进一步加息路径，高利率持久战预期直接触发黄金连续第二周下挫并引发欧盘/美盘前抛压。\n跨资产联动排查（以实时 T+0 行情为准）：\n1. 权益与风险偏好：当前美东 05:15 处于盘前时段，ES 期货报 7243.75（+0.66%）、NQ 期货报 27529.25（+0.52%），延续此前强劲风险偏好（标普现指前收 7196.6（2026-12-17, T+1），涨 3.19%），并未随黄金下跌；VIX 报 20.8（+2.06%），仅微幅抬升。\n2. 利率与美元：US10Y 实时报 4.979%（+0.8 bps），US2Y 实时报 4.8%（+0.9 bps），高位逼近 5% 关口但日内并未出现暴走；美元指数 DXY 报 106.09（+0.04%），强势横盘。黄金 -1.82% 的跌幅明显大于美元与美债利率的日内变动幅度，显示盘面存在多头拥挤踩踏与薄盘放大效应。\n3. 数字货币与信用管道隐患：BTC 现报 44231.66（-0.0%），与黄金短期背离、暂未跟跌；但中线底层脆弱性不容忽视——IG 信用利差已走阔至 1.03%（2026-12-16, T+2），HY 信用利差报 3.89%（2026-12-16, T+2），SOFR 升至 4.18%（2026-12-16, T+2）、EFFR 跳升至 4.14%（2026-12-16, T+2），且 ON RRP 缓冲垫仅 19.502B（2026-12-17, T+1），高融资成本与薄缓冲垫随时可能放大常规盘波动。"
     },
     {
       "id": 3,
-      "title": "三、【近 48 小时原始新闻头条】",
-      "content": "• [Fed_Official] Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy\n• [Fed_Official] Federal Reserve Board issues enforcement action with former employee of Heritage State Bank\n• [Fed_Official] Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank\n• [Fed_Official] Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank\n• [Fed_Official] Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system"
-    },
-    {
-      "id": 4,
-      "title": "四、【日历雷区提醒】",
-      "content": "• 近期无固定缴税/季末硬日历节点"
+      "title": "三、【即时风控与操作应对】",
+      "content": "1. 严禁美盘前薄盘市价止损：当前美东 05:15 处于欧美交接且流动性偏薄窗口，黄金单日急跌 -1.82% 极易产生流动性滑点，切忌市价恐慌砍仓，必须等待 08:20–09:30 EST 纽约常规盘流动性回归后再做仓位决断。\n2. 未来 4–12 小时跨资产防线：重点盯防两大传染信号——其一，US10Y（现 4.979%）是否放量突破 5.00% 整数关口并带动 DXY 冲破 106.5；其二，观察纽约开盘后 BTC（44231.66）与 ES 期货（7243.75）是否出现补跌。一旦 BTC 跌破 43500 或 VIX 脉冲突破 22.5，立即将风险定性由“单一资产清算”上调为“跨资产去杠杆”，全面降仓防守。\n3. 黄金自身确认位：紧盯 3650 整数支撑与 3690–3700 反抽区。若纽约常规盘开盘 2 小时内快速收复 3690 上方（跌幅收窄至 -1% 以内），基本确认为薄盘假插针洗盘，可维持原核心底仓；若常规盘放量跌破 3650 且 1 小时内无法收回，则确认有效破位，需果断削减杠杆多头头寸。"
     }
   ],
-  "report_text": "一、【红绿灯总评级（主力模型持续拥堵保底版）】\n🔴红灯（注：已锁定 gemini-4-hydrogen 不降级，连续等待重试 5 次后仍拥堵，系统已输出带时效标注的硬数据保底简报，原始错误：HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bi）\n• [红警] 美股期货极端拉升：NQ(+4.52%)、ES(+3.68%)\n• [红警] 黄金暴涨触发雷达：涨 +2.03%（现价 3712.8）\n• [黄警] 商业银行准备金逼近警戒区（2.996T，周频 2026-12-16, T+1）\n• [黄警] ON RRP 流动性缓冲垫近乎耗尽（仅剩 19.502B，2026-12-17, T+0）\n• [黄警] 投资级信用利差承压：IG OAS 1.03%（近5日 +6.0 bps，2026-12-16, T+1）\n• [黄警] 黄金剧烈波动：单日变化 +2.03%（现价 3712.8）\n• [黄警] 美股期货显著波动（注意薄盘回补风险）：NQ(+4.52%)、ES(+3.68%)\n\n二、【四维数据与跨资产速览】\n• 总量水池：TGA 924.4B（2026-12-16, T+1） ｜ 准备金 2.996T（周频 2026-12-16, T+1） ｜ ON RRP 19.502B（2026-12-17, T+0）\n• 资金管道：SOFR-EFFR 利差 +4.0 bps（SOFR 4.18% / EFFR 4.14%，2026-12-16, T+1） ｜ SRF 0.0B（2026-12-17, T+0）\n• 信用与利率：10Y美债 4.987% (+1.6 bps)（实时 T+0 (12-18 08:15 BJT)） ｜ 2Y美债 4.811% (+2.0 bps)（实时 T+0 (12-18 08:15 BJT)） ｜ IG利差 1.03%（2026-12-16, T+1） ｜ HY利差 3.89%（2026-12-16, T+1）\n• 跨资产反馈：黄金 3712.8 (+2.03%)（实时 T+0 (12-18 08:05 BJT)） ｜ BTC 45238.03 (+2.84%)（实时 T+0 (12-18 08:15 BJT)） ｜ NQ期货 27436.0 (+4.52%)（实时 T+0 (12-18 08:05 BJT)） ｜ ES期货 7228.5 (+3.68%)（实时 T+0 (12-18 08:05 BJT)） ｜ 美元 106.03 (-0.55%)（近实时 T+0 (12-18 07:04 BJT)） ｜ VIX 20.38 (-14.26%)（最新收盘/延时 (2026-12-17 16:15 ET, T+0)）\n\n三、【近 48 小时原始新闻头条】\n• [Fed_Official] Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy\n• [Fed_Official] Federal Reserve Board issues enforcement action with former employee of Heritage State Bank\n• [Fed_Official] Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank\n• [Fed_Official] Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank\n• [Fed_Official] Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system\n\n四、【日历雷区提醒】\n• 近期无固定缴税/季末硬日历节点",
+  "report_text": "《24h 异动雷达急报》\n\n一、【突发红警与真伪定性】\n即时监测触发黄金杀跌红警：黄金期货（GC=F）急跌 -1.82%，现报 3666.6（前收 3734.6）。\n定性判断：属于“单一资产多头杠杆清算叠加紧缩预期重定价”，目前尚非“跨资产真去杠杆或宏观黑天鹅冲击”。\n时效与真伪拆解：实时 T+0 盘面中，仅黄金单边急挫，ES/NQ 期货同步上涨、BTC 走平、美债收益率与美元波动微弱，未见跨资产恐慌踩踏；但需注意底层资金管道存在 T+1/T+2 滞后盲区——TGA 为 924.4B（2026-12-16, T+2）、商业银行准备金 2.996T（周频 2026-12-16, T+2）、SRF 为 0.0B（2026-12-17, T+1）、ON RRP 仅剩 19.502B（2026-12-17, T+1），今日盘中银行间实际拆借压力尚未反映在已披露的官方管道数据中。\n\n二、【导火索排查与跨资产联动】\n核心导火索：全球央行紧缩共振压制无息资产。今日日本央行（BOJ）加息至 31 年新高，昨日欧洲央行（ECB）跟随美联储加息，叠加芝加哥联储主席 Goolsbee 警告 AI 带来“危险的通胀威胁”及市场消化美联储进一步加息路径，高利率持久战预期直接触发黄金连续第二周下挫并引发欧盘/美盘前抛压。\n跨资产联动排查（以实时 T+0 行情为准）：\n1. 权益与风险偏好：当前美东 05:15 处于盘前时段，ES 期货报 7243.75（+0.66%）、NQ 期货报 27529.25（+0.52%），延续此前强劲风险偏好（标普现指前收 7196.6（2026-12-17, T+1），涨 3.19%），并未随黄金下跌；VIX 报 20.8（+2.06%），仅微幅抬升。\n2. 利率与美元：US10Y 实时报 4.979%（+0.8 bps），US2Y 实时报 4.8%（+0.9 bps），高位逼近 5% 关口但日内并未出现暴走；美元指数 DXY 报 106.09（+0.04%），强势横盘。黄金 -1.82% 的跌幅明显大于美元与美债利率的日内变动幅度，显示盘面存在多头拥挤踩踏与薄盘放大效应。\n3. 数字货币与信用管道隐患：BTC 现报 44231.66（-0.0%），与黄金短期背离、暂未跟跌；但中线底层脆弱性不容忽视——IG 信用利差已走阔至 1.03%（2026-12-16, T+2），HY 信用利差报 3.89%（2026-12-16, T+2），SOFR 升至 4.18%（2026-12-16, T+2）、EFFR 跳升至 4.14%（2026-12-16, T+2），且 ON RRP 缓冲垫仅 19.502B（2026-12-17, T+1），高融资成本与薄缓冲垫随时可能放大常规盘波动。\n\n三、【即时风控与操作应对】\n1. 严禁美盘前薄盘市价止损：当前美东 05:15 处于欧美交接且流动性偏薄窗口，黄金单日急跌 -1.82% 极易产生流动性滑点，切忌市价恐慌砍仓，必须等待 08:20–09:30 EST 纽约常规盘流动性回归后再做仓位决断。\n2. 未来 4–12 小时跨资产防线：重点盯防两大传染信号——其一，US10Y（现 4.979%）是否放量突破 5.00% 整数关口并带动 DXY 冲破 106.5；其二，观察纽约开盘后 BTC（44231.66）与 ES 期货（7243.75）是否出现补跌。一旦 BTC 跌破 43500 或 VIX 脉冲突破 22.5，立即将风险定性由“单一资产清算”上调为“跨资产去杠杆”，全面降仓防守。\n3. 黄金自身确认位：紧盯 3650 整数支撑与 3690–3700 反抽区。若纽约常规盘开盘 2 小时内快速收复 3690 上方（跌幅收窄至 -1% 以内），基本确认为薄盘假插针洗盘，可维持原核心底仓；若常规盘放量跌破 3650 且 1 小时内无法收回，则确认有效破位，需果断削减杠杆多头头寸。",
   "raw_snapshot": {
-    "generated_at_utc": "2026-12-18 00:16 UTC",
-    "generated_at_bjt": "2026-12-18 08:16 北京时间",
-    "us_eastern_time": "2026-12-17 19:16 EST",
+    "generated_at_utc": "2026-12-18 10:15 UTC",
+    "generated_at_bjt": "2026-12-18 18:15 北京时间",
+    "us_eastern_time": "2026-12-18 05:15 EST",
     "run_mode": "radar_scan",
     "is_weekend": false,
     "1_liquidity_pool": {
@@ -1136,28 +1128,28 @@
     },
     "3_credit_and_rates": {
       "us10y_live": {
-        "last": 4.987,
+        "last": 4.979,
         "prev": 4.971,
-        "chg_bps": 1.6,
+        "chg_bps": 0.8,
         "source": "CNBC 24h实时现金债(US10Y)",
         "is_realtime": true,
-        "date": "2026-12-17",
-        "quote_time_et": "2026-12-17 19:15 EST",
-        "quote_time_bjt": "2026-12-18 08:15 BJT",
-        "age_minutes": 0,
-        "freshness_tag": "实时 T+0 (12-18 08:15 BJT)"
+        "date": "2026-12-18",
+        "quote_time_et": "2026-12-18 05:12 EST",
+        "quote_time_bjt": "2026-12-18 18:12 BJT",
+        "age_minutes": 3,
+        "freshness_tag": "实时 T+0 (12-18 18:12 BJT)"
       },
       "us2y_live": {
-        "last": 4.811,
+        "last": 4.8,
         "prev": 4.791,
-        "chg_bps": 2.0,
+        "chg_bps": 0.9,
         "source": "CNBC 24h实时现金债(US2Y)",
         "is_realtime": true,
-        "date": "2026-12-17",
-        "quote_time_et": "2026-12-17 19:15 EST",
-        "quote_time_bjt": "2026-12-18 08:15 BJT",
-        "age_minutes": 0,
-        "freshness_tag": "实时 T+0 (12-18 08:15 BJT)"
+        "date": "2026-12-18",
+        "quote_time_et": "2026-12-18 05:06 EST",
+        "quote_time_bjt": "2026-12-18 18:06 BJT",
+        "age_minutes": 8,
+        "freshness_tag": "实时 T+0 (12-18 18:06 BJT)"
       },
       "us10y": [
         {
@@ -1197,8 +1189,8 @@
           "value": 4.9
         },
         {
-          "date": "2026-12-17",
-          "value": 4.987
+          "date": "2026-12-18",
+          "value": 4.979
         }
       ],
       "us2y": [
@@ -1239,8 +1231,8 @@
           "value": 4.71
         },
         {
-          "date": "2026-12-17",
-          "value": 4.811
+          "date": "2026-12-18",
+          "value": 4.8
         }
       ],
       "ig_oas_pct": [
@@ -1331,28 +1323,28 @@
     "4_market_check": {
       "yahoo_quotes": {
         "gold_futures": {
-          "last": 3712.8,
-          "prev": 3638.8,
-          "chg_pct": 2.03,
+          "last": 3666.6,
+          "prev": 3734.6,
+          "chg_pct": -1.82,
           "source": "Yahoo实时(GC=F)",
           "is_realtime": true,
-          "date": "2026-12-17",
-          "quote_time_et": "2026-12-17 19:05 EST",
-          "quote_time_bjt": "2026-12-18 08:05 BJT",
+          "date": "2026-12-18",
+          "quote_time_et": "2026-12-18 05:05 EST",
+          "quote_time_bjt": "2026-12-18 18:05 BJT",
           "age_minutes": 10,
-          "freshness_tag": "实时 T+0 (12-18 08:05 BJT)"
+          "freshness_tag": "实时 T+0 (12-18 18:05 BJT)"
         },
         "btc_usd": {
-          "last": 45238.03,
-          "prev": 43988.54,
-          "chg_pct": 2.84,
+          "last": 44231.66,
+          "prev": 44231.66,
+          "chg_pct": -0.0,
           "source": "Yahoo实时(BTC-USD)",
           "is_realtime": true,
-          "date": "2026-12-17",
-          "quote_time_et": "2026-12-17 19:15 EST",
-          "quote_time_bjt": "2026-12-18 08:15 BJT",
+          "date": "2026-12-18",
+          "quote_time_et": "2026-12-18 05:15 EST",
+          "quote_time_bjt": "2026-12-18 18:15 BJT",
           "age_minutes": 0,
-          "freshness_tag": "实时 T+0 (12-18 08:15 BJT)"
+          "freshness_tag": "实时 T+0 (12-18 18:15 BJT)"
         },
         "sp500": {
           "last": 7196.6,
@@ -1363,8 +1355,8 @@
           "date": "2026-12-17",
           "quote_time_et": "2026-12-17 17:04 EST",
           "quote_time_bjt": "2026-12-18 06:04 BJT",
-          "age_minutes": 131,
-          "freshness_tag": "最新收盘/延时 (2026-12-17 17:04 ET, T+0)"
+          "age_minutes": 730,
+          "freshness_tag": "最新收盘/延时 (2026-12-17 17:04 ET, T+1)"
         },
         "nasdaq100": {
           "last": 27406.29,
@@ -1375,56 +1367,56 @@
           "date": "2026-12-17",
           "quote_time_et": "2026-12-17 17:15 EST",
           "quote_time_bjt": "2026-12-18 06:15 BJT",
-          "age_minutes": 120,
-          "freshness_tag": "最新收盘/延时 (2026-12-17 17:15 ET, T+0)"
+          "age_minutes": 719,
+          "freshness_tag": "最新收盘/延时 (2026-12-17 17:15 ET, T+1)"
         },
         "es_futures": {
-          "last": 7228.5,
-          "prev": 6972.25,
-          "chg_pct": 3.68,
+          "last": 7243.75,
+          "prev": 7196.25,
+          "chg_pct": 0.66,
           "source": "Yahoo实时(ES=F)",
           "is_realtime": true,
-          "date": "2026-12-17",
-          "quote_time_et": "2026-12-17 19:05 EST",
-          "quote_time_bjt": "2026-12-18 08:05 BJT",
+          "date": "2026-12-18",
+          "quote_time_et": "2026-12-18 05:05 EST",
+          "quote_time_bjt": "2026-12-18 18:05 BJT",
           "age_minutes": 10,
-          "freshness_tag": "实时 T+0 (12-18 08:05 BJT)"
+          "freshness_tag": "实时 T+0 (12-18 18:05 BJT)"
         },
         "nq_futures": {
-          "last": 27436.0,
-          "prev": 26249.0,
-          "chg_pct": 4.52,
+          "last": 27529.25,
+          "prev": 27385.75,
+          "chg_pct": 0.52,
           "source": "Yahoo实时(NQ=F)",
           "is_realtime": true,
-          "date": "2026-12-17",
-          "quote_time_et": "2026-12-17 19:05 EST",
-          "quote_time_bjt": "2026-12-18 08:05 BJT",
+          "date": "2026-12-18",
+          "quote_time_et": "2026-12-18 05:05 EST",
+          "quote_time_bjt": "2026-12-18 18:05 BJT",
           "age_minutes": 10,
-          "freshness_tag": "实时 T+0 (12-18 08:05 BJT)"
+          "freshness_tag": "实时 T+0 (12-18 18:05 BJT)"
         },
         "dxy": {
-          "last": 106.03,
-          "prev": 106.62,
-          "chg_pct": -0.55,
+          "last": 106.09,
+          "prev": 106.05,
+          "chg_pct": 0.04,
           "source": "Yahoo实时(DX-Y.NYB)",
           "is_realtime": true,
-          "date": "2026-12-17",
-          "quote_time_et": "2026-12-17 18:04 EST",
-          "quote_time_bjt": "2026-12-18 07:04 BJT",
-          "age_minutes": 71,
-          "freshness_tag": "近实时 T+0 (12-18 07:04 BJT)"
+          "date": "2026-12-18",
+          "quote_time_et": "2026-12-18 05:05 EST",
+          "quote_time_bjt": "2026-12-18 18:05 BJT",
+          "age_minutes": 10,
+          "freshness_tag": "实时 T+0 (12-18 18:05 BJT)"
         },
         "vix": {
-          "last": 20.38,
-          "prev": 23.77,
-          "chg_pct": -14.26,
+          "last": 20.8,
+          "prev": 20.38,
+          "chg_pct": 2.06,
           "source": "Yahoo实时(^VIX)",
-          "is_realtime": false,
-          "date": "2026-12-17",
-          "quote_time_et": "2026-12-17 16:15 EST",
-          "quote_time_bjt": "2026-12-18 05:15 BJT",
-          "age_minutes": 180,
-          "freshness_tag": "最新收盘/延时 (2026-12-17 16:15 ET, T+0)"
+          "is_realtime": true,
+          "date": "2026-12-18",
+          "quote_time_et": "2026-12-18 05:00 EST",
+          "quote_time_bjt": "2026-12-18 18:00 BJT",
+          "age_minutes": 15,
+          "freshness_tag": "实时 T+0 (12-18 18:00 BJT)"
         }
       }
     },
@@ -1462,9 +1454,9 @@
         },
         {
           "source": "CNBC_Economy",
-          "title": "Japan core inflation surges to highest in a year as markets brace for BOJ decision",
+          "title": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
           "link": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
-          "pubDate": "Fri, 18 Dec 2026 00:00:10 GMT"
+          "pubDate": "Fri, 18 Dec 2026 03:58:03 GMT"
         },
         {
           "source": "CNBC_Economy",
@@ -1534,15 +1526,27 @@
         },
         {
           "source": "Macro_Plumbing",
-          "title": "CME Eris SOFR Swap Futures Reach $100bn Open Interest - Markets Media",
-          "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE95Y090dmNMZGZsYzVKTjlNaFdiRkVxOVI0SDZXOF9aRzEwVFk1VFVzRC1ncFhEbjNqRTNjME1HcXRDaENmUVZkbk83U0pseVdGRUJ0dVlrVGpXTjY3bnFGZkZPYWtMS2taQ1RwdF9MU3M2b25nbEV3dXU1NA?oc=5",
-          "pubDate": "Thu, 17 Dec 2026 09:15:08 GMT"
+          "title": "Current ARM mortgage rates report for Dec. 18, 2026 - Fortune",
+          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1wby0xYmd4V1V1UmpVR1k2QWRjV21RX3o5dk5wQ2NVVXdsSlpNWXlnRFd0T1BENjQ3YVc5bEpNcmFlNzgyMG9iZFhVNC1TV3NXR000M0xSWGU4ckhzRUw4NFRMX2JzQ3l6aWp0ZTdnMnJxMXFI?oc=5",
+          "pubDate": "Fri, 18 Dec 2026 08:01:00 GMT"
         },
         {
           "source": "Macro_Plumbing",
           "title": "US Treasury Buyback (5-7yr, liquidity support, max USD 4bln): Accepts USD 897mln of USD 4.89bln offered; 11 of 25 eligible issues accepted - Newsquawk",
           "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxObWhWRWtqRl9Cc1RjSl9iaEFRUDVtNGMzcGd5c09LZzFadUZUcXJ4TlpZVmtxN2NwWmdBMkxZQ1ozWDNpbldpTzNxNjF1c3ZqY3REd0hSQXBrMFV1WTNNT0lzUEZ1ODBaamcyQkVBeXJtN09ZQXBMTGNOTUJ2VF8yYUZGemRCUTA2Y1lVdDNUZ3pmWnlHUFR6eTdqSkFuNTZrQmJHMjFvQ1A5QkxhdUppQ1N2ek8tZEpsOXd6X19WV3hMMlZTMjNIY3J4SWlTYkR6LU12RC0tVjNTNjR2RjZETUR6b1lfNE9zOGlQcmIxZUlJckhVbHg0YnNFUQ?oc=5",
           "pubDate": "Thu, 17 Dec 2026 19:23:42 GMT"
+        },
+        {
+          "source": "Macro_Plumbing",
+          "title": "Blue dye found in place of unapproved peptide in TGA testing - ABC News & Headlines – Australian Broadcasting Corporation",
+          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPTG5tUXdLM1VXTlJ1TWVmelo0Sm5LVWROLUhpTVVxYV9VdEdDQWdxcENxUFFtbVJzMjlnVHNub2d3RXBlY3dveDdxTGNRalYwUjFGa1Izc3RCQzZXbmROOUFEcUxmSk9ZZk5vWEhxVTJrMm5wMDRBMTNpUDJuRHZvSnducUFWYjRyc1pwQXV1M3Y?oc=5",
+          "pubDate": "Fri, 18 Dec 2026 03:38:34 GMT"
+        },
+        {
+          "source": "Macro_Plumbing",
+          "title": "CME Eris SOFR Swap Futures Reach $100bn Open Interest - Markets Media",
+          "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE95Y090dmNMZGZsYzVKTjlNaFdiRkVxOVI0SDZXOF9aRzEwVFk1VFVzRC1ncFhEbjNqRTNjME1HcXRDaENmUVZkbk83U0pseVdGRUJ0dVlrVGpXTjY3bnFGZkZPYWtMS2taQ1RwdF9MU3M2b25nbEV3dXU1NA?oc=5",
+          "pubDate": "Thu, 17 Dec 2026 09:15:08 GMT"
         },
         {
           "source": "Macro_Plumbing",
@@ -1557,16 +1561,10 @@
           "pubDate": "Thu, 17 Dec 2026 01:51:58 GMT"
         },
         {
-          "source": "Macro_Plumbing",
-          "title": "Current ARM mortgage rates report for Dec. 17, 2026 - Fortune",
-          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9qYThnZzI4MjQ2Yk8ySmJpWjV6T2gyR2dHeUN3bEo1X3R0c0pQeDUtU01ZOEJ3RmpmQTk5dG5tOEZRU3VJOG5paUpoVFVhTEZZZVppZzc3U3NrSkw0WHNfS0pQZi1yRldvaUFjMUQ2SXVDYnFR?oc=5",
-          "pubDate": "Thu, 17 Dec 2026 08:01:00 GMT"
-        },
-        {
-          "source": "Macro_Plumbing",
-          "title": "Quilter Nations Series: SCO v TGA & ENG v ARG - Six Nations",
-          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWUpNc1c0QVpWVExEOU5ybUktQ2xEQmh4VjBUZzBUUTZRTmdrcHgtRHVuUXdxa3hpSDJKd1d4bjE1ZE1oLUowWV9pUUJhMEFYZjZWeldIS0Z6bUFnOVotQW9feTdfVUc1WE5BX1BxeVRUQmdoWkRud0lTcWVSWWl3U3BNdERhbmhoWVJCUzBNOWxXdjQz?oc=5",
-          "pubDate": "Thu, 17 Dec 2026 21:43:50 GMT"
+          "source": "AI_Credit_Banks",
+          "title": "Wall Street is growing wary of AI debt. Here’s what it will still finance - CNBC",
+          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1YX3EtdlpOSGlJRFNkekdIWEFtN3NQUlRpYTJxR1h0a2E4QTZaZ1ZFWWpTbzVZMm9xU0VBMUhLY1JzallSZC1RbGx4RkpKWmtBM2lxYUQwWjh1eXpGcVEtU3Y4ZjhYRVkyX2xaQ0Rfd1E2YlRKd2J3aDVWcWvSAYIBQVVfeXFMT3BMQ0hBQ0RvUTktc19YZGF4TlJUNUV1cjFrd0dOalYyYllQTS1ENWJSeGdpT0lwQktTRFZTeFRsdXllcGx5cndESjd1UDIwdXRHN0R4UExrRUI1SWwwX2ktT21mSEhoZkgySWl0YS1zY0xxM2czM3dZTlNwWFZtLXg1UQ?oc=5",
+          "pubDate": "Thu, 17 Dec 2026 06:00:01 GMT"
         },
         {
           "source": "AI_Credit_Banks",
@@ -1576,27 +1574,21 @@
         },
         {
           "source": "AI_Credit_Banks",
-          "title": "Wall Street is growing wary of AI debt. Here’s what it will still finance - CNBC",
-          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1YX3EtdlpOSGlJRFNkekdIWEFtN3NQUlRpYTJxR1h0a2E4QTZaZ1ZFWWpTbzVZMm9xU0VBMUhLY1JzallSZC1RbGx4RkpKWmtBM2lxYUQwWjh1eXpGcVEtU3Y4ZjhYRVkyX2xaQ0Rfd1E2YlRKd2J3aDVWcWvSAYIBQVVfeXFMT3BMQ0hBQ0RvUTktc19YZGF4TlJUNUV1cjFrd0dOalYyYllQTS1ENWJSeGdpT0lwQktTRFZTeFRsdXllcGx5cndESjd1UDIwdXRHN0R4UExrRUI1SWwwX2ktT21mSEhoZkgySWl0YS1zY0xxM2czM3dZTlNwWFZtLXg1UQ?oc=5",
-          "pubDate": "Thu, 17 Dec 2026 06:00:01 GMT"
-        },
-        {
-          "source": "AI_Credit_Banks",
           "title": "Nvidia stock got cut in half — and the bond market saw it coming: Chart of the Day - Yahoo Finance",
           "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQbEx4alJuR2d1TnBZamlwaUp5cl9QUnJWQ1NvTjV2REZzMy1JSW0yNHBUVFdyRHdsT05NYXpXQkwzM3BEdUp1YzlkczJrb3c1eEd3b1E3OVk5UEx6UHIybk1nQWtCVm9oS1ppX3dzS0Z0MXFCVnVDQnVOdzluOU51MTlFSDRXdlpMeThnazVkMTlLNEFzN0JUQ2FhZ05EQkw0X0YzbWZLYWZ1WkFQeEc1R2hhU2hWdzY1Y3pjREY4MGJ0Vnc1OU90QVdld1Fkd25uSnQ4?oc=5",
           "pubDate": "Thu, 17 Dec 2026 14:10:34 GMT"
         },
         {
           "source": "AI_Credit_Banks",
-          "title": "The Long Bond Is About to Make a Comeback - Bloomberg.com",
+          "title": "The Long Bond Is About to Make a Comeback - Bloomberg",
           "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOLURvWW12Tlg1WDZVdnNEajB4SDUyMXpYdUtnQ20yNXgwVEFsdG5iaXp4SzhlQnQ2QXFFVURlMVZycU9ibExFZ1BZbTVQSUlVNG14T20tZzJtNW8tWWpjM3JoMnVtcXlXWjlrUDhPQXZtZ205VU5NUEJFRmRFdU1RajhTU0NwNGhuWVRCR25KNkJHWXRhNXlFYnV5U3Y1MzVWUnRMWjNYbVRoMEZOQTIwQmFuVmg?oc=5",
           "pubDate": "Wed, 16 Dec 2026 16:49:28 GMT"
         },
         {
           "source": "AI_Credit_Banks",
-          "title": "Karnes County Sheriff's Office warns of fake federal bond notices - SouthTexasNews.com",
-          "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPTUxvTWNoWTlzX2s0TlVnVGFQa3ZWTjZrTGxXYXUwVTh5TmhzQlFwOVA3Yy12aFpubmlfSTJVeC1sc2h6Xy05Y1R6YjVUVkJmZUhDR1hvWWFVRHc1NnBzMmgxalZuWE95b1QzZzZ6dnJjS04zYlEta3hEenF4TTBXWWF6T1RjaWp1Zk1HaENKdGFfNnJ3Nk15cUdMWWQteF9kUEpfWGdIR0JCY1RqaDk5bVotbGVEc3hVcm1tZVp0MFdoenNDUkNWMXYtb1NNZG1ESkxoTVh0U0JoRGNxZTI2OGRNUm54UDlqdm1WU0hHQS04eDk5WFE?oc=5",
-          "pubDate": "Thu, 17 Dec 2026 18:00:00 GMT"
+          "title": "Morgan Stanley's Chris Toomey Sees Peak Pessimism as Fed Projects More Hikes - TradingView",
+          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOTkEtcTNYX2FrM09USGdwVzVmaUkxUFNDNW1JZWN2ZGVvZjJMOFVYendxSVk1Y3RSeGVQOVZvNndObExNT2lPU25BMU5RYkdteVdLRFZaWnhYVzZXTU1yS2tzbjJndFEzQWtLQlJ3Nm51b0NtdWRIdzI5RE1JMjI3Rm1ZeXpUNnRlTjBvYUFyZWlPc1VSNV9sOVJxbDJsVEVXNFJrelJnRENCZ1BDQzByLXkwUl90UHFHa3VIMHY2TGE0ZURwYjVQR2V5emZVangzUkdYVXd3?oc=5",
+          "pubDate": "Fri, 18 Dec 2026 03:37:00 GMT"
         },
         {
           "source": "AI_Credit_Banks",
@@ -1606,33 +1598,33 @@
         },
         {
           "source": "Gold_BTC_Liquidity",
-          "title": "Gold rises from two-week low as dollar eases, Fed outlook caps gains - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNbGVXb0VYbm9NejRFdkpmZ3BJN0pIU2JOcmtISS1xZVQtRkdMUmtBU2QzTWQtbjRHS3J3U25tNTc5Yk1yNXF4SVE3c1BzMjNVck9jTjBzTTE2LWJQYVA4RU9hbXZxMzE4YnlqYW9pS2FaUWJ5X3p6dUFQV1VFbkNEYmRMMGx3cjlUZ09xTUZzSUlfS3RKMmFNQWlvT080bmRBLWRzS1RZNVFuUQ?oc=5",
-          "pubDate": "Thu, 17 Dec 2026 19:08:37 GMT"
+          "title": "Gold heads for second weekly fall on hawkish Fed signals, dollar strength - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQeUh4SGdqRjJuanZJczF1eUVYcllTbmRRdk9qREZDeTJOSWoxNWM2QlV1aHFpMHY4S2FaYmtnR2l3MEFxNWFiSnFPWElDdFJob29YWFlyQmZOZnhiOG9BOVRjVGNnX2g2ZktybnVZZ0NqaFpEaE1OcUUtWVdZeWhHaDc4R1JPTmdGeXlRNzlPYi1odzh6UlQwZ3k0cEpUazUwTTRR?oc=5",
+          "pubDate": "Fri, 18 Dec 2026 09:52:31 GMT"
         },
         {
           "source": "Gold_BTC_Liquidity",
-          "title": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength - Bloomberg.com",
-          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdzZzR0tpS0JSSkk0cmpDR3Qwc0lFS09IWENhS2FNLUxvVzhiRXo2WDhvdU9sRVZQbjNXZ2lTYTlXRnNsenBxWTIxTm5rMFNYcFRVbjA2eFVjdmsxRzdrdDVnb3VUX0ZaMUQ4SGtYQ0lsNThZT3JDeS13bWxOZElSbFIwNnBhRmRJdUowbzkzcV8xS0hod2hiS0NHWmVwdklUMk9IQ21yVy1JR29ZYkZza3JSNUlBUQ?oc=5",
-          "pubDate": "Thu, 17 Dec 2026 21:36:41 GMT"
+          "title": "Gold Holds Gain as Dollar Softens and Risk Appetite Returns - Bloomberg",
+          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYVFucEhDZm9MUGxLcGkta3lncmZSSXRBdlRVNjlXMUNoeG1NYmdMZWJzUFJPQTY0NXl1Z2ZZZDdzSjh3dFM3QmVxTklhaGpNNC0zVlhFLTZSczRWMUZ5bnBGbGdqR3NvckxCSTFQV2doZnhPWGxadFRkbVRfSmVOQS1rYjJwVGVRVkJpMWtCZDNhLU5kblNWWlBwOWVhSnAwcF9Rc296QzRQLXQwak1V?oc=5",
+          "pubDate": "Fri, 18 Dec 2026 06:09:00 GMT"
         },
         {
           "source": "Gold_BTC_Liquidity",
-          "title": "Dollar's Big DXY Rebound Cuts Gold's 15% Annual Loss in Half for UK, Euro Investors - BullionVault",
-          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZDJmZWwxY191ZUhKanJ0T204S3FHMmYzaXdWYW1RZ1AxS2J2UWxuZVlCdTJCbnJic0NoVV8tTVFUMDVJTlQxRTMzTXFiWGthWmFpeE5ZdkJPdDdfTWZOMVdMV1hOTlVnUDBTNDJOQ0pFMDZvZ25ERWtZQkFtVHJKYWpQelNZcGg3V084OEUyUV9ZWF9MZkQ5Sm5Ldw?oc=5",
-          "pubDate": "Thu, 17 Dec 2026 16:26:41 GMT"
+          "title": "Gold set for second weekly fall as Fed rate concerns loom - CNBC",
+          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOcmQ4TndaVWd1YWVmdDR4M0RpNWhuUmlxQ2ZlZG1iNGc0YkgySmViWXNGbVdxT0hHRmhkWGZNaFVLMnZvd3JaU3dKT1ZFWGdxS2tEakd2Nm9kX2VrUzBlbFRBelBTdlUtdlRibF8xaURNeDFOa04xcEtiUE5tTnpVUE5R0gGHAUFVX3lxTFBzWHR0X3lJcHFQTmI5MUZrRFJHQm51MVJKcF9kN3hvbWJSSjBXNHJkYVl5U3I1aEJ0Rno3a2IxSmFoQ2xieU8zOTBKcTZENUE2RWhRLXZQSjNHUjNHMk1oMzcyVEc2eUhndkV0TllrX1hsaGQxSU53NU10Nl9KcDdxVWM0aHFiSQ?oc=5",
+          "pubDate": "Fri, 18 Dec 2026 03:26:00 GMT"
         },
         {
           "source": "Gold_BTC_Liquidity",
-          "title": "Gold and silver rebound as U.S. dollar eases, Wall Street surges despite elevated Treasury yields – Kitco PM Report - Kitco",
-          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNdmFiTDc3VjVTSEtoTHIzSWFTM29GeGZpUkV6dEt1SEVhU2NPUXR5aUxLTnljd2JBbV9YZUZGS01IdC1TZEFzSVVDeGtKQVh3dFBudk5ValBmYkhOYzBlVVJyUVd2b0cySXY1TzJ3RV9laTBjWE1aZlV5RzhPMUdsUkNVcjFya2xINk93dlM4UFVweHVHNlphSjBKQmR4MkJKYy1maUhTQjltM0ZOSm13aERFenNKdmNYMVFfV3pR?oc=5",
-          "pubDate": "Thu, 17 Dec 2026 21:55:17 GMT"
+          "title": "Global tightening cycle, led by BOJ and Fed, poses risk to bitcoin (BTC) and gold - CoinDesk",
+          "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNRFBWYVpOUnI0d0phX0hkSXgwWlgwdGxjVV9VNmxmSnZZelpWNVBQTERLa2JENkI3X1ozNlhGN3c0dTVDVW9XS2FSYmRKUEdBcThGRDhuMU9pNUZtLW16UGFiT0V1V0luT2l1VDExY0pvVzVjc1FlUTkzV19RSVI5eno5X2NPcXpqS2J2RXpQVGhSTWk4TEpJN0hzWklmRGtqRFN0TWoxQ2MzUm9qcjFrNVg3WnZ5QldWQkpnbmxFS3lWOElZUnNMU2dfVUkzRHZTR3ZF?oc=5",
+          "pubDate": "Fri, 18 Dec 2026 07:53:11 GMT"
         },
         {
           "source": "Gold_BTC_Liquidity",
-          "title": "Gold rises from two-week low as dollar eases, Fed outlook caps gains - CNBC",
-          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNeFJzN21lZzdiMzk5NExSWVRnMm11OS1vVUM2c2hXZUtjcDV3VER3c3pjWlYtZzE1d2FLWkhGRERlX2s2ejJieDZFcEtQTklsUDlVZGhYcmJORnlDc3lxVU16OHJqRHF0V0ZheVUtVXhYekh2RGozSWJLZ0lJcjFGY3Nn0gGHAUFVX3lxTFBYWUFXbUdJaXlyV3p6WWtvM0xvRkthR3c3a1JEMnVsZXVXN3plbnRqQjlLcmZkbDdIUi0tVzBkeDlqbFJVNTRJTWRFYkhfeE1NZVVYeFA3TVBDV0lCQnhSTVhhTDM5MnN5cGRJb0M5LUdIcDJjRUFZdDdscDIwTFpJUEMtcDVRRQ?oc=5",
-          "pubDate": "Thu, 17 Dec 2026 05:21:31 GMT"
+          "title": "Balchunas Likens Bitcoin ETF Slump to QQQ in 2002 as Fed Rattles Stocks - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPa0ZQZW9SdXEydDFsUzY1cmkzYU8xTWRRcVVqdklaSEc1SjlSQW5yNjh1NHQwVjB2N2hObHhjb2FNaEVHbTVfdXY0WEswSXFHU2FKTU1HT20ySEFtY2J6eFFoVEh0RzZYb3lsemFOZ0oxQWFXMW1Za01Qa19YZUVGVDFNYlFzbnliQUJUTjRKdlBIVXVuV0dnSEhvOTlGQ2Yy?oc=5",
+          "pubDate": "Fri, 18 Dec 2026 06:00:00 GMT"
         }
       ],
       "calendar_reminders": []
@@ -1641,120 +1633,117 @@
       "TGA": {
         "value": "924.4B",
         "source": "美国财政部DTS官方",
-        "freshness": "2026-12-16, T+1"
+        "freshness": "2026-12-16, T+2"
       },
       "商业银行准备金": {
         "value": "2.996T",
         "source": "美联储H.4.1/FRED",
-        "freshness": "周频 2026-12-16, T+1"
+        "freshness": "周频 2026-12-16, T+2"
       },
       "美联储总资产": {
         "value": "6.75T",
         "source": "美联储H.4.1/FRED",
-        "freshness": "周频 2026-12-16, T+1"
+        "freshness": "周频 2026-12-16, T+2"
       },
       "SOFR": {
         "value": "4.18%",
         "source": "纽约联储官方",
-        "freshness": "2026-12-16, T+1"
+        "freshness": "2026-12-16, T+2"
       },
       "EFFR": {
         "value": "4.14%",
         "source": "纽约联储官方",
-        "freshness": "2026-12-16, T+1"
+        "freshness": "2026-12-16, T+2"
       },
       "SRF": {
         "value": "0.0B",
         "source": "纽约联储官方",
-        "freshness": "2026-12-17, T+0"
+        "freshness": "2026-12-17, T+1"
       },
       "ON_RRP": {
         "value": "19.502B",
         "source": "纽约联储官方",
-        "freshness": "2026-12-17, T+0"
+        "freshness": "2026-12-17, T+1"
       },
       "美债回购": {
         "value": "Liquidity Support",
         "source": "美国财政部官方",
-        "freshness": "操作日 2026-12-17, T+0"
+        "freshness": "操作日 2026-12-17, T+1"
       },
       "US10Y": {
-        "value": "4.987% (+1.6 bps)",
+        "value": "4.979% (+0.8 bps)",
         "source": "CNBC 24h实时现金债(US10Y)",
-        "freshness": "实时 T+0 (12-18 08:15 BJT)"
+        "freshness": "实时 T+0 (12-18 18:12 BJT)"
       },
       "US2Y": {
-        "value": "4.811% (+2.0 bps)",
+        "value": "4.8% (+0.9 bps)",
         "source": "CNBC 24h实时现金债(US2Y)",
-        "freshness": "实时 T+0 (12-18 08:15 BJT)"
+        "freshness": "实时 T+0 (12-18 18:06 BJT)"
       },
       "IG信用利差": {
         "value": "1.03%",
         "source": "ICE BofA/FRED",
-        "freshness": "2026-12-16, T+1"
+        "freshness": "2026-12-16, T+2"
       },
       "HY信用利差": {
         "value": "3.89%",
         "source": "ICE BofA/FRED",
-        "freshness": "2026-12-16, T+1"
+        "freshness": "2026-12-16, T+2"
       },
       "黄金期货": {
-        "value": "3712.8 (+2.03%)",
+        "value": "3666.6 (-1.82%)",
         "source": "Yahoo实时(GC=F)",
-        "freshness": "实时 T+0 (12-18 08:05 BJT)"
+        "freshness": "实时 T+0 (12-18 18:05 BJT)"
       },
       "比特币": {
-        "value": "45238.03 (+2.84%)",
+        "value": "44231.66 (-0.0%)",
         "source": "Yahoo实时(BTC-USD)",
-        "freshness": "实时 T+0 (12-18 08:15 BJT)"
+        "freshness": "实时 T+0 (12-18 18:15 BJT)"
       },
       "NQ期货": {
-        "value": "27436.0 (+4.52%)",
+        "value": "27529.25 (+0.52%)",
         "source": "Yahoo实时(NQ=F)",
-        "freshness": "实时 T+0 (12-18 08:05 BJT)"
+        "freshness": "实时 T+0 (12-18 18:05 BJT)"
       },
       "ES期货": {
-        "value": "7228.5 (+3.68%)",
+        "value": "7243.75 (+0.66%)",
         "source": "Yahoo实时(ES=F)",
-        "freshness": "实时 T+0 (12-18 08:05 BJT)"
+        "freshness": "实时 T+0 (12-18 18:05 BJT)"
       },
       "标普现指": {
         "value": "7196.6 (+3.19%)",
         "source": "Yahoo实时(^GSPC)",
-        "freshness": "最新收盘/延时 (2026-12-17 17:04 ET, T+0)"
+        "freshness": "最新收盘/延时 (2026-12-17 17:04 ET, T+1)"
       },
       "纳指100现指": {
         "value": "27406.29 (+4.39%)",
         "source": "Yahoo实时(^NDX)",
-        "freshness": "最新收盘/延时 (2026-12-17 17:15 ET, T+0)"
+        "freshness": "最新收盘/延时 (2026-12-17 17:15 ET, T+1)"
       },
       "美元指数DXY": {
-        "value": "106.03 (-0.55%)",
+        "value": "106.09 (+0.04%)",
         "source": "Yahoo实时(DX-Y.NYB)",
-        "freshness": "近实时 T+0 (12-18 07:04 BJT)"
+        "freshness": "实时 T+0 (12-18 18:05 BJT)"
       },
       "VIX恐慌指数": {
-        "value": "20.38 (-14.26%)",
+        "value": "20.8 (+2.06%)",
         "source": "Yahoo实时(^VIX)",
-        "freshness": "最新收盘/延时 (2026-12-17 16:15 ET, T+0)"
+        "freshness": "实时 T+0 (12-18 18:00 BJT)"
       }
     },
     "0_hard_rule_alerts": {
       "system_alert_level": "RED",
       "red_alerts": [
-        "美股期货极端拉升：NQ(+4.52%)、ES(+3.68%)",
-        "黄金暴涨触发雷达：涨 +2.03%（现价 3712.8）"
+        "黄金杀跌触发雷达：跌 -1.82%（现价 3666.6）"
       ],
       "yellow_alerts": [
-        "商业银行准备金逼近警戒区（2.996T，周频 2026-12-16, T+1）",
-        "ON RRP 流动性缓冲垫近乎耗尽（仅剩 19.502B，2026-12-17, T+0）",
-        "投资级信用利差承压：IG OAS 1.03%（近5日 +6.0 bps，2026-12-16, T+1）",
-        "黄金剧烈波动：单日变化 +2.03%（现价 3712.8）",
-        "美股期货显著波动（注意薄盘回补风险）：NQ(+4.52%)、ES(+3.68%)"
+        "商业银行准备金逼近警戒区（2.996T，周频 2026-12-16, T+2）",
+        "ON RRP 流动性缓冲垫近乎耗尽（仅剩 19.502B，2026-12-17, T+1）",
+        "投资级信用利差承压：IG OAS 1.03%（近5日 +6.0 bps，2026-12-16, T+2）",
+        "黄金剧烈波动：单日变化 -1.82%（现价 3666.6）"
       ],
       "radar_triggers": [
-        "黄金暴涨触发雷达：涨 +2.03%（现价 3712.8）",
-        "美股期货极端拉升：NQ(+4.52%)、ES(+3.68%)"
+        "黄金杀跌触发雷达：跌 -1.82%（现价 3666.6）"
       ]
     }
   }
