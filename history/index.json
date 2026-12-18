@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-18 14:10 UTC",
-  "updated_at_bjt": "2026-12-18 22:10 北京时间",
+  "updated_at_utc": "2026-12-18 16:16 UTC",
+  "updated_at_bjt": "2026-12-19 00:16 北京时间",
   "retention_days": 30,
-  "count": 41,
+  "count": 42,
   "items": [
+    {
+      "id": "2026-12-19_0016_radar_scan",
+      "date": "2026-12-19",
+      "generated_at_bjt": "2026-12-19 00:16 北京时间",
+      "generated_at_utc": "2026-12-18 16:16 UTC",
+      "mode": "radar_scan",
+      "level": "RED",
+      "headline": "【24h雷达急报】市场触发两项红色警报：黄金期货单日杀跌 -2.11%（现价 3655.7），以及美股期货极端拉升（ES +2.1% 报 7347.25，NQ +1.89% 报 2",
+      "file": "history/2026-12-19_0016_radar_scan.json"
+    },
     {
       "id": "2026-12-18_2210_premarket_brief",
       "date": "2026-12-18",
