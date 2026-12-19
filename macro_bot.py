@@ -2,12 +2,17 @@ import os
 import re
 import json
 import time
+import socket
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 from urllib.parse import quote_plus
 from zoneinfo import ZoneInfo
 import requests
+import urllib3.util.connection as urllib3_cn
+
+# GitHub Actions 机房无公网 IPv6 出口，强制走 IPv4 彻底避免连 Telegram 报 Errno 101
+urllib3_cn.allowed_gai_family = lambda: socket.AF_INET
 
 # ================= 配置区（由 GitHub Secrets 自动注入） =================
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
@@ -15,12 +20,12 @@ TG_BOT_TOKEN = os.getenv("TG_BOT_TOKEN", "").strip()
 TG_CHAT_ID = os.getenv("TG_CHAT_ID", "").strip()
 FRED_API_KEY = os.getenv("FRED_API_KEY", "").strip()
 
-# 锁定主力模型（绝不降级至弱模型），遇 503/429 拥堵按 2m -> 3m -> 4m -> 5m 耐心重试
+# 方案 C：锁定主力模型绝不降级；遇 503/429 拥堵每 5 分钟重试一次，共试 5 次（等待 20 分钟）
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen").strip()
-_raw_retry = os.getenv("GEMINI_RETRY_WAIT_SECONDS", "120,180,240,300")
+_raw_retry = os.getenv("GEMINI_RETRY_WAIT_SECONDS", "300,300,300,300")
 GEMINI_RETRY_WAIT_SECONDS = [
     int(x.strip()) for x in _raw_retry.split(",") if x.strip().isdigit()
-] or [120, 180, 240, 300]
+] or [300, 300, 300, 300]
 ENABLE_GOOGLE_SEARCH = os.getenv("ENABLE_GOOGLE_SEARCH", "false").lower() == "true"
 
 # 运行模式：daily_brief（早间全量） / premarket_brief（晚间盘前） / radar_scan（24h静默雷达）
@@ -1050,7 +1055,7 @@ def collect_all_macro_data(run_mode: str, prefetched_quotes=None, prefetched_nyf
     return snapshot
 
 
-# ================= 8. AI 主力锁定分析引擎（不降级 + 分钟级等待重试 + 时效铁律） =================
+# ================= 8. AI 主力锁定分析引擎（方案 C 不降级 + 20 分钟重试 + 时效铁律） =================
 FRESHNESS_PROMPT_RULE = """
 【数据时效铁律（必须严格执行，不得违背）】：
 1. 必须优先核对 JSON 中的 `0_data_freshness_manifest`（已精确标注每个指标的来源、实时状态、数据日期与 T+N）。
@@ -1203,7 +1208,7 @@ def build_fallback_report(macro_snapshot: dict, err_reason: str, attempts: int =
 
 
 def analyze_with_gemini(macro_snapshot: dict):
-    """锁定单一主力模型绝不降级；遇 503/429 拥堵按 2m -> 3m -> 4m -> 5m 耐心等待重试"""
+    """锁定单一主力模型绝不降级；遇 503/429 拥堵按配置间隔耐心等待重试"""
     if not GEMINI_API_KEY:
         raise ValueError("缺少 GEMINI_API_KEY，请检查 GitHub Repository Secrets 配置。")
 
@@ -1502,19 +1507,48 @@ def save_latest_and_archive(payload: dict):
     )
 
 
-# ================= 10. Telegram 推送 =================
+# ================= 10. Telegram 推送（强制 IPv4 + 4 次重试 + 按行切片） =================
+def _split_lines_safe(text: str, max_len: int = 3800) -> list:
+    chunks = []
+    cur = []
+    cur_len = 0
+    for line in text.splitlines():
+        add_len = len(line) + 1
+        if cur and cur_len + add_len > max_len:
+            chunks.append("\n".join(cur))
+            cur = [line]
+            cur_len = add_len
+        else:
+            cur.append(line)
+            cur_len += add_len
+    if cur:
+        chunks.append("\n".join(cur))
+    return chunks
+
+
 def send_telegram(text: str):
     if not TG_BOT_TOKEN or not TG_CHAT_ID:
         print("[WARN] 未配置 Telegram 密钥，跳过推送。", flush=True)
         return
     url = f"https://api.telegram.org/bot{TG_BOT_TOKEN}/sendMessage"
-    for i in range(0, len(text), 3900):
-        resp = requests.post(
-            url,
-            json={"chat_id": TG_CHAT_ID, "text": text[i : i + 3900], "disable_web_page_preview": True},
-            timeout=20,
-        )
-        resp.raise_for_status()
+    for chunk in _split_lines_safe(text, max_len=3800):
+        last_err = None
+        for attempt in range(1, 5):
+            try:
+                resp = requests.post(
+                    url,
+                    json={"chat_id": TG_CHAT_ID, "text": chunk, "disable_web_page_preview": True},
+                    timeout=20,
+                )
+                resp.raise_for_status()
+                last_err = None
+                break
+            except requests.RequestException as exc:
+                last_err = exc
+                print(f"[WARN] Telegram 推送第 {attempt}/4 次失败（{exc}），5 秒后重试...", flush=True)
+                time.sleep(5)
+        if last_err is not None:
+            raise last_err
 
 
 def main():
