@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-19 23:09 UTC",
-  "updated_at_bjt": "2026-12-20 07:09 北京时间",
+  "updated_at_utc": "2026-12-20 23:08 UTC",
+  "updated_at_bjt": "2026-12-21 07:08 北京时间",
   "retention_days": 30,
-  "count": 45,
+  "count": 46,
   "items": [
+    {
+      "id": "2026-12-21_0708_weekend_watch",
+      "date": "2026-12-21",
+      "generated_at_bjt": "2026-12-21 07:08 北京时间",
+      "generated_at_utc": "2026-12-20 23:08 UTC",
+      "mode": "weekend_watch",
+      "level": "YELLOW",
+      "headline": "【周末值守】🟡黄灯（注：已锁定 gemini-4-hydrogen 不降级，连续等待重试 5 次后仍拥堵，系统已输出带时效标注的硬数据保底简报，原始错误：HTTP 503: {",
+      "file": "history/2026-12-21_0708_weekend_watch.json"
+    },
     {
       "id": "2026-12-20_0709_weekend_watch",
       "date": "2026-12-20",
