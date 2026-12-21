@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-21 12:21 UTC",
-  "updated_at_bjt": "2026-12-21 20:21 北京时间",
+  "updated_at_utc": "2026-12-21 13:45 UTC",
+  "updated_at_bjt": "2026-12-21 21:45 北京时间",
   "retention_days": 30,
-  "count": 49,
+  "count": 50,
   "items": [
+    {
+      "id": "2026-12-21_2145_premarket_brief",
+      "date": "2026-12-21",
+      "generated_at_bjt": "2026-12-21 21:45 北京时间",
+      "generated_at_utc": "2026-12-21 13:45 UTC",
+      "mode": "premarket_brief",
+      "level": "YELLOW",
+      "headline": "【盘前突击】状态：🟡黄灯。",
+      "file": "history/2026-12-21_2145_premarket_brief.json"
+    },
     {
       "id": "2026-12-21_2021_radar_scan",
       "date": "2026-12-21",
