@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-21 06:35 UTC",
-  "updated_at_bjt": "2026-12-21 14:35 北京时间",
+  "updated_at_utc": "2026-12-21 12:21 UTC",
+  "updated_at_bjt": "2026-12-21 20:21 北京时间",
   "retention_days": 30,
-  "count": 48,
+  "count": 49,
   "items": [
+    {
+      "id": "2026-12-21_2021_radar_scan",
+      "date": "2026-12-21",
+      "generated_at_bjt": "2026-12-21 20:21 北京时间",
+      "generated_at_utc": "2026-12-21 12:21 UTC",
+      "mode": "radar_scan",
+      "level": "RED",
+      "headline": "【24h雷达急报】美东时间 07:15（北京时间 20:15），监控雷达触发最高级别红警：美股期货极端拉升，NQ 期货暴涨 +3.36% 报 28290.5，ES 期货大涨 +2.",
+      "file": "history/2026-12-21_2021_radar_scan.json"
+    },
     {
       "id": "2026-12-21_1435_radar_scan",
       "date": "2026-12-21",
