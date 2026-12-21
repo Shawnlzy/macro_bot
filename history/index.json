@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-21 18:40 UTC",
-  "updated_at_bjt": "2026-12-22 02:40 北京时间",
+  "updated_at_utc": "2026-12-21 23:05 UTC",
+  "updated_at_bjt": "2026-12-22 07:05 北京时间",
   "retention_days": 30,
-  "count": 51,
+  "count": 52,
   "items": [
+    {
+      "id": "2026-12-22_0705_daily_brief",
+      "date": "2026-12-22",
+      "generated_at_bjt": "2026-12-22 07:05 北京时间",
+      "generated_at_utc": "2026-12-21 23:05 UTC",
+      "mode": "daily_brief",
+      "level": "YELLOW",
+      "headline": "🟡黄灯（注：已锁定 gemini-4-hydrogen 不降级，连续等待重试 5 次后仍拥堵，系统已输出带时效标注的硬数据保底简报，原始错误：HTTP 503: {",
+      "file": "history/2026-12-22_0705_daily_brief.json"
+    },
     {
       "id": "2026-12-22_0240_radar_scan",
       "date": "2026-12-22",
