@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-22 00:16 UTC",
-  "updated_at_bjt": "2026-12-22 08:16 北京时间",
+  "updated_at_utc": "2026-12-22 13:51 UTC",
+  "updated_at_bjt": "2026-12-22 21:51 北京时间",
   "retention_days": 30,
-  "count": 53,
+  "count": 54,
   "items": [
+    {
+      "id": "2026-12-22_2151_premarket_brief",
+      "date": "2026-12-22",
+      "generated_at_bjt": "2026-12-22 21:51 北京时间",
+      "generated_at_utc": "2026-12-22 13:51 UTC",
+      "mode": "premarket_brief",
+      "level": "YELLOW",
+      "headline": "【盘前突击】盘前红绿灯：🟡黄灯（系统预警级别 YELLOW）。",
+      "file": "history/2026-12-22_2151_premarket_brief.json"
+    },
     {
       "id": "2026-12-22_0816_radar_scan",
       "date": "2026-12-22",
