@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-22 13:51 UTC",
-  "updated_at_bjt": "2026-12-22 21:51 北京时间",
+  "updated_at_utc": "2026-12-22 22:51 UTC",
+  "updated_at_bjt": "2026-12-23 06:51 北京时间",
   "retention_days": 30,
-  "count": 54,
+  "count": 55,
   "items": [
+    {
+      "id": "2026-12-23_0651_daily_brief",
+      "date": "2026-12-23",
+      "generated_at_bjt": "2026-12-23 06:51 北京时间",
+      "generated_at_utc": "2026-12-22 22:51 UTC",
+      "mode": "daily_brief",
+      "level": "YELLOW",
+      "headline": "🟡黄灯（系统警报级别：YELLOW）。当前最核心的宏观矛盾在于：ON RRP 缓冲垫近乎耗尽至 0.262B（2026-12-22, T+0）且商业银行准备金 2.996T（周频 ",
+      "file": "history/2026-12-23_0651_daily_brief.json"
+    },
     {
       "id": "2026-12-22_2151_premarket_brief",
       "date": "2026-12-22",
