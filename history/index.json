@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-22 22:51 UTC",
-  "updated_at_bjt": "2026-12-23 06:51 北京时间",
+  "updated_at_utc": "2026-12-23 00:22 UTC",
+  "updated_at_bjt": "2026-12-23 08:22 北京时间",
   "retention_days": 30,
-  "count": 55,
+  "count": 56,
   "items": [
+    {
+      "id": "2026-12-23_0822_radar_scan",
+      "date": "2026-12-23",
+      "generated_at_bjt": "2026-12-23 08:22 北京时间",
+      "generated_at_utc": "2026-12-23 00:22 UTC",
+      "mode": "radar_scan",
+      "level": "RED",
+      "headline": "【24h雷达急报】比特币 24 小时暴涨 +6.22%（现价 $47,784.5），触发红警雷达。",
+      "file": "history/2026-12-23_0822_radar_scan.json"
+    },
     {
       "id": "2026-12-23_0651_daily_brief",
       "date": "2026-12-23",
