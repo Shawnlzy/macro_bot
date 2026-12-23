@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-23 13:46 UTC",
-  "updated_at_bjt": "2026-12-23 21:46 北京时间",
+  "updated_at_utc": "2026-12-23 22:51 UTC",
+  "updated_at_bjt": "2026-12-24 06:51 北京时间",
   "retention_days": 30,
-  "count": 57,
+  "count": 58,
   "items": [
+    {
+      "id": "2026-12-24_0651_daily_brief",
+      "date": "2026-12-24",
+      "generated_at_bjt": "2026-12-24 06:51 北京时间",
+      "generated_at_utc": "2026-12-23 22:51 UTC",
+      "mode": "daily_brief",
+      "level": "YELLOW",
+      "headline": "🟡 黄灯（流动性缓冲垫见底叠加利率破5%，警惕圣诞薄盘下的账本背离）",
+      "file": "history/2026-12-24_0651_daily_brief.json"
+    },
     {
       "id": "2026-12-23_2146_premarket_brief",
       "date": "2026-12-23",
