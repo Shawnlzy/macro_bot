@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-24 14:07 UTC",
-  "updated_at_bjt": "2026-12-24 22:07 北京时间",
+  "updated_at_utc": "2026-12-24 22:51 UTC",
+  "updated_at_bjt": "2026-12-25 06:51 北京时间",
   "retention_days": 30,
-  "count": 59,
+  "count": 60,
   "items": [
+    {
+      "id": "2026-12-25_0651_daily_brief",
+      "date": "2026-12-25",
+      "generated_at_bjt": "2026-12-25 06:51 北京时间",
+      "generated_at_utc": "2026-12-24 22:51 UTC",
+      "mode": "daily_brief",
+      "level": "YELLOW",
+      "headline": "🟡 黄灯（对应系统硬警报 YELLOW）。核心宏观矛盾在于：美联储首选核心通胀（PCE）升至三年高位锁死了长端利率（US10Y 站稳 5.028%），叠加 ON RRP 缓冲垫近乎",
+      "file": "history/2026-12-25_0651_daily_brief.json"
+    },
     {
       "id": "2026-12-24_2207_premarket_brief",
       "date": "2026-12-24",
