@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-25 02:16 UTC",
-  "updated_at_bjt": "2026-12-25 10:16 北京时间",
+  "updated_at_utc": "2026-12-25 14:08 UTC",
+  "updated_at_bjt": "2026-12-25 22:08 北京时间",
   "retention_days": 30,
-  "count": 61,
+  "count": 62,
   "items": [
+    {
+      "id": "2026-12-25_2208_premarket_brief",
+      "date": "2026-12-25",
+      "generated_at_bjt": "2026-12-25 22:08 北京时间",
+      "generated_at_utc": "2026-12-25 14:08 UTC",
+      "mode": "premarket_brief",
+      "level": "YELLOW",
+      "headline": "【盘前突击】盘前状态：🟡黄灯（系统预警等级 YELLOW：商业银行准备金 2.996T（周频 2026-12-16, T+7）逼近 3 万亿警戒区，且 ON RRP 流动性缓冲垫仅",
+      "file": "history/2026-12-25_2208_premarket_brief.json"
+    },
     {
       "id": "2026-12-25_1016_radar_scan",
       "date": "2026-12-25",
