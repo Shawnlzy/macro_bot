@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-25 23:10 UTC",
-  "updated_at_bjt": "2026-12-26 07:10 北京时间",
+  "updated_at_utc": "2026-12-26 22:58 UTC",
+  "updated_at_bjt": "2026-12-27 06:58 北京时间",
   "retention_days": 30,
-  "count": 63,
+  "count": 64,
   "items": [
+    {
+      "id": "2026-12-27_0658_weekend_watch",
+      "date": "2026-12-27",
+      "generated_at_bjt": "2026-12-27 06:58 北京时间",
+      "generated_at_utc": "2026-12-26 22:58 UTC",
+      "mode": "weekend_watch",
+      "level": "YELLOW",
+      "headline": "【周末值守】🟡黄灯",
+      "file": "history/2026-12-27_0658_weekend_watch.json"
+    },
     {
       "id": "2026-12-26_0710_daily_brief",
       "date": "2026-12-26",
