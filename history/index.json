@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-29 22:46 UTC",
-  "updated_at_bjt": "2026-12-30 06:46 北京时间",
+  "updated_at_utc": "2026-12-30 13:46 UTC",
+  "updated_at_bjt": "2026-12-30 21:46 北京时间",
   "retention_days": 30,
-  "count": 69,
+  "count": 70,
   "items": [
+    {
+      "id": "2026-12-30_2146_premarket_brief",
+      "date": "2026-12-30",
+      "generated_at_bjt": "2026-12-30 21:46 北京时间",
+      "generated_at_utc": "2026-12-30 13:46 UTC",
+      "mode": "premarket_brief",
+      "level": "YELLOW",
+      "headline": "【盘前突击】🟡黄灯。今晚开盘最大矛盾在于“资金面缓冲垫枯竭叠加长端美债利率升破 5.08%”的紧缩现实，与纳指期货盘前在年末倒数第二个交易日逆势反弹之间的剧烈背离。",
+      "file": "history/2026-12-30_2146_premarket_brief.json"
+    },
     {
       "id": "2026-12-30_0646_daily_brief",
       "date": "2026-12-30",
