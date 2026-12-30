@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-30 13:46 UTC",
-  "updated_at_bjt": "2026-12-30 21:46 北京时间",
+  "updated_at_utc": "2026-12-30 23:04 UTC",
+  "updated_at_bjt": "2026-12-31 07:04 北京时间",
   "retention_days": 30,
-  "count": 70,
+  "count": 71,
   "items": [
+    {
+      "id": "2026-12-31_0704_daily_brief",
+      "date": "2026-12-31",
+      "generated_at_bjt": "2026-12-31 07:04 北京时间",
+      "generated_at_utc": "2026-12-30 23:04 UTC",
+      "mode": "daily_brief",
+      "level": "YELLOW",
+      "headline": "🟡黄灯",
+      "file": "history/2026-12-31_0704_daily_brief.json"
+    },
     {
       "id": "2026-12-30_2146_premarket_brief",
       "date": "2026-12-30",
