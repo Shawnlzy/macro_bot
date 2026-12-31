@@ -1,0 +1,1771 @@
+{
+  "schema_version": "2.0",
+  "generated_at_utc": "2026-12-31 23:02 UTC",
+  "generated_at_bjt": "2027-01-01 07:02 北京时间",
+  "date_bjt": "2027-01-01",
+  "mode": "daily_brief",
+  "is_weekend": false,
+  "model": "gemini-4-hydrogen",
+  "level": "RED",
+  "headline": "🔴红灯（触发硬警报：SRF 用量飙升至 20.5B）。当前最核心的宏观矛盾在于：12 月美联储会议纪要强化“继续加息+AI 数据中心推升通胀”的鹰派预期，将 10 年期美债收益率暴力推升至 5.2% 关口，叠加高企的 TGA 抽水与年末银行资产负债表监管收缩，导致回购管道瞬间出现结构性摩擦并直接引爆跨年夜美股科技股与长端美债的同步杀跌。",
+  "freshness": {
+    "TGA": {
+      "value": "925.19B",
+      "source": "美国财政部DTS官方",
+      "freshness": "2026-12-30, T+1"
+    },
+    "商业银行准备金": {
+      "value": "2.962T",
+      "source": "美联储H.4.1/FRED",
+      "freshness": "周频 2026-12-30, T+1"
+    },
+    "美联储总资产": {
+      "value": "6.751T",
+      "source": "美联储H.4.1/FRED",
+      "freshness": "周频 2026-12-30, T+1"
+    },
+    "SOFR": {
+      "value": "4.2%",
+      "source": "纽约联储官方",
+      "freshness": "2026-12-30, T+1"
+    },
+    "EFFR": {
+      "value": "4.14%",
+      "source": "纽约联储官方",
+      "freshness": "2026-12-30, T+1"
+    },
+    "SRF": {
+      "value": "20.5B",
+      "source": "纽约联储官方",
+      "freshness": "2026-12-31, T+0"
+    },
+    "ON_RRP": {
+      "value": "22.276B",
+      "source": "纽约联储官方",
+      "freshness": "2026-12-31, T+0"
+    },
+    "美债回购": {
+      "value": "Liquidity Support",
+      "source": "美国财政部官方",
+      "freshness": "操作日 2026-12-22, T+7"
+    },
+    "US10Y": {
+      "value": "5.2% (+14.4 bps)",
+      "source": "Yahoo实时(10Y收益率指数/^TNX)",
+      "freshness": "最新收盘/延时 (2026-12-31 14:59 ET, T+0)"
+    },
+    "US2Y": {
+      "value": "4.983% (+14.4 bps)",
+      "source": "CNBC 24h实时现金债(US2Y)",
+      "freshness": "最新收盘/延时 (2026-12-31 14:30 ET, T+0)"
+    },
+    "IG信用利差": {
+      "value": "0.96%",
+      "source": "ICE BofA/FRED",
+      "freshness": "2026-12-30, T+1"
+    },
+    "HY信用利差": {
+      "value": "3.56%",
+      "source": "ICE BofA/FRED",
+      "freshness": "2026-12-30, T+1"
+    },
+    "黄金期货": {
+      "value": "3588.9 (+1.56%)",
+      "source": "Yahoo实时(GC=F)",
+      "freshness": "近实时 T+0 (01-01 05:59 BJT)"
+    },
+    "比特币": {
+      "value": "49588.26 (-0.0%)",
+      "source": "Yahoo实时(BTC-USD)",
+      "freshness": "实时 T+0 (01-01 06:45 BJT)"
+    },
+    "NQ期货": {
+      "value": "27471.0 (-1.25%)",
+      "source": "Yahoo实时(NQ=F)",
+      "freshness": "近实时 T+0 (01-01 05:59 BJT)"
+    },
+    "ES期货": {
+      "value": "7306.0 (-1.16%)",
+      "source": "Yahoo实时(ES=F)",
+      "freshness": "近实时 T+0 (01-01 05:59 BJT)"
+    },
+    "标普现指": {
+      "value": "7265.61 (-0.9%)",
+      "source": "Yahoo实时(^GSPC)",
+      "freshness": "最新收盘/延时 (2026-12-31 16:30 ET, T+0)"
+    },
+    "纳指100现指": {
+      "value": "27264.36 (-1.06%)",
+      "source": "Yahoo实时(^NDX)",
+      "freshness": "实时 T+0 (01-01 06:15 BJT)"
+    },
+    "美元指数DXY": {
+      "value": "107.45 (+0.42%)",
+      "source": "Yahoo实时(DX-Y.NYB)",
+      "freshness": "实时 T+0 (01-01 06:27 BJT)"
+    },
+    "VIX恐慌指数": {
+      "value": "17.69 (+5.17%)",
+      "source": "Yahoo实时(^VIX)",
+      "freshness": "最新收盘/延时 (2026-12-31 16:15 ET, T+0)"
+    }
+  },
+  "alerts": {
+    "system_alert_level": "RED",
+    "red_alerts": [
+      "银行紧急向美联储借钱：最新 SRF 用量达 20.5B（2026-12-31, T+0）"
+    ],
+    "yellow_alerts": [
+      "商业银行准备金逼近警戒区（2.962T，周频 2026-12-30, T+1）",
+      "黄金剧烈波动：单日变化 +1.56%（现价 3588.9）"
+    ],
+    "radar_triggers": []
+  },
+  "kpis": {
+    "tga_billions": 925.19,
+    "tga_daily_chg_b": 11.24,
+    "bank_reserves_trillions": 2.962,
+    "on_rrp_billions": 22.276,
+    "sofr_pct": 4.2,
+    "effr_pct": 4.14,
+    "sofr_effr_spread_bps": 6.0,
+    "srf_billions": 20.5,
+    "buyback_latest": {
+      "operation_date": "2026-12-22",
+      "operation_type": "Liquidity Support",
+      "submitted_b": null,
+      "accepted_b": 6.0,
+      "offer_to_cover": null
+    },
+    "us10y_pct": 5.2,
+    "us2y_pct": 4.983,
+    "ig_oas_pct": 0.96,
+    "hy_oas_pct": 3.56,
+    "markets": {
+      "gold_futures": {
+        "last": 3588.9,
+        "prev": 3533.6,
+        "chg_pct": 1.56,
+        "source": "Yahoo实时(GC=F)",
+        "is_realtime": true,
+        "date": "2026-12-31",
+        "quote_time_et": "2026-12-31 16:59 EST",
+        "quote_time_bjt": "2027-01-01 05:59 BJT",
+        "age_minutes": 45,
+        "freshness_tag": "近实时 T+0 (01-01 05:59 BJT)"
+      },
+      "btc_usd": {
+        "last": 49588.26,
+        "prev": 49588.26,
+        "chg_pct": -0.0,
+        "source": "Yahoo实时(BTC-USD)",
+        "is_realtime": true,
+        "date": "2026-12-31",
+        "quote_time_et": "2026-12-31 17:45 EST",
+        "quote_time_bjt": "2027-01-01 06:45 BJT",
+        "age_minutes": 0,
+        "freshness_tag": "实时 T+0 (01-01 06:45 BJT)"
+      },
+      "sp500": {
+        "last": 7265.61,
+        "prev": 7331.44,
+        "chg_pct": -0.9,
+        "source": "Yahoo实时(^GSPC)",
+        "is_realtime": false,
+        "date": "2026-12-31",
+        "quote_time_et": "2026-12-31 16:30 EST",
+        "quote_time_bjt": "2027-01-01 05:30 BJT",
+        "age_minutes": 75,
+        "freshness_tag": "最新收盘/延时 (2026-12-31 16:30 ET, T+0)"
+      },
+      "nasdaq100": {
+        "last": 27264.36,
+        "prev": 27555.18,
+        "chg_pct": -1.06,
+        "source": "Yahoo实时(^NDX)",
+        "is_realtime": true,
+        "date": "2026-12-31",
+        "quote_time_et": "2026-12-31 17:15 EST",
+        "quote_time_bjt": "2027-01-01 06:15 BJT",
+        "age_minutes": 29,
+        "freshness_tag": "实时 T+0 (01-01 06:15 BJT)"
+      },
+      "es_futures": {
+        "last": 7306.0,
+        "prev": 7391.5,
+        "chg_pct": -1.16,
+        "source": "Yahoo实时(ES=F)",
+        "is_realtime": true,
+        "date": "2026-12-31",
+        "quote_time_et": "2026-12-31 16:59 EST",
+        "quote_time_bjt": "2027-01-01 05:59 BJT",
+        "age_minutes": 45,
+        "freshness_tag": "近实时 T+0 (01-01 05:59 BJT)"
+      },
+      "nq_futures": {
+        "last": 27471.0,
+        "prev": 27819.25,
+        "chg_pct": -1.25,
+        "source": "Yahoo实时(NQ=F)",
+        "is_realtime": true,
+        "date": "2026-12-31",
+        "quote_time_et": "2026-12-31 16:59 EST",
+        "quote_time_bjt": "2027-01-01 05:59 BJT",
+        "age_minutes": 45,
+        "freshness_tag": "近实时 T+0 (01-01 05:59 BJT)"
+      },
+      "dxy": {
+        "last": 107.45,
+        "prev": 107.0,
+        "chg_pct": 0.42,
+        "source": "Yahoo实时(DX-Y.NYB)",
+        "is_realtime": true,
+        "date": "2026-12-31",
+        "quote_time_et": "2026-12-31 17:27 EST",
+        "quote_time_bjt": "2027-01-01 06:27 BJT",
+        "age_minutes": 18,
+        "freshness_tag": "实时 T+0 (01-01 06:27 BJT)"
+      },
+      "vix": {
+        "last": 17.69,
+        "prev": 16.82,
+        "chg_pct": 5.17,
+        "source": "Yahoo实时(^VIX)",
+        "is_realtime": false,
+        "date": "2026-12-31",
+        "quote_time_et": "2026-12-31 16:15 EST",
+        "quote_time_bjt": "2027-01-01 05:15 BJT",
+        "age_minutes": 90,
+        "freshness_tag": "最新收盘/延时 (2026-12-31 16:15 ET, T+0)"
+      }
+    }
+  },
+  "charts": {
+    "tga_series": [
+      {
+        "date": "2026-12-14",
+        "tga_billions": 847.77
+      },
+      {
+        "date": "2026-12-15",
+        "tga_billions": 935.71
+      },
+      {
+        "date": "2026-12-16",
+        "tga_billions": 924.4
+      },
+      {
+        "date": "2026-12-17",
+        "tga_billions": 902.93
+      },
+      {
+        "date": "2026-12-18",
+        "tga_billions": 901.73
+      },
+      {
+        "date": "2026-12-21",
+        "tga_billions": 916.21
+      },
+      {
+        "date": "2026-12-22",
+        "tga_billions": 905.77
+      },
+      {
+        "date": "2026-12-23",
+        "tga_billions": 872.52
+      },
+      {
+        "date": "2026-12-24",
+        "tga_billions": 877.33
+      },
+      {
+        "date": "2026-12-28",
+        "tga_billions": 947.56
+      },
+      {
+        "date": "2026-12-29",
+        "tga_billions": 913.95
+      },
+      {
+        "date": "2026-12-30",
+        "tga_billions": 925.19
+      }
+    ],
+    "reserves_series": [
+      {
+        "date": "2026-11-11",
+        "value_t": 2.961
+      },
+      {
+        "date": "2026-11-18",
+        "value_t": 2.98
+      },
+      {
+        "date": "2026-11-25",
+        "value_t": 2.964
+      },
+      {
+        "date": "2026-12-02",
+        "value_t": 2.905
+      },
+      {
+        "date": "2026-12-09",
+        "value_t": 2.992
+      },
+      {
+        "date": "2026-12-16",
+        "value_t": 2.996
+      },
+      {
+        "date": "2026-12-23",
+        "value_t": 2.95
+      },
+      {
+        "date": "2026-12-30",
+        "value_t": 2.962
+      }
+    ],
+    "us10y_series": [
+      {
+        "date": "2026-12-17",
+        "value": 4.99
+      },
+      {
+        "date": "2026-12-18",
+        "value": 4.98
+      },
+      {
+        "date": "2026-12-21",
+        "value": 5.02
+      },
+      {
+        "date": "2026-12-22",
+        "value": 5.02
+      },
+      {
+        "date": "2026-12-23",
+        "value": 5.03
+      },
+      {
+        "date": "2026-12-24",
+        "value": 5.04
+      },
+      {
+        "date": "2026-12-28",
+        "value": 5.04
+      },
+      {
+        "date": "2026-12-29",
+        "value": 5.07
+      },
+      {
+        "date": "2026-12-30",
+        "value": 5.06
+      },
+      {
+        "date": "2026-12-31",
+        "value": 5.2
+      }
+    ],
+    "ig_oas_series": [
+      {
+        "date": "2026-12-16",
+        "value": 1.03
+      },
+      {
+        "date": "2026-12-17",
+        "value": 0.99
+      },
+      {
+        "date": "2026-12-18",
+        "value": 0.97
+      },
+      {
+        "date": "2026-12-21",
+        "value": 0.96
+      },
+      {
+        "date": "2026-12-22",
+        "value": 0.97
+      },
+      {
+        "date": "2026-12-23",
+        "value": 0.96
+      },
+      {
+        "date": "2026-12-24",
+        "value": 0.96
+      },
+      {
+        "date": "2026-12-28",
+        "value": 0.96
+      },
+      {
+        "date": "2026-12-29",
+        "value": 0.96
+      },
+      {
+        "date": "2026-12-30",
+        "value": 0.96
+      }
+    ],
+    "sofr_series": [
+      {
+        "date": "2026-12-16",
+        "rate": 4.18
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 4.17
+      },
+      {
+        "date": "2026-12-18",
+        "rate": 4.18
+      },
+      {
+        "date": "2026-12-21",
+        "rate": 4.17
+      },
+      {
+        "date": "2026-12-22",
+        "rate": 4.17
+      },
+      {
+        "date": "2026-12-23",
+        "rate": 4.19
+      },
+      {
+        "date": "2026-12-24",
+        "rate": 4.22
+      },
+      {
+        "date": "2026-12-28",
+        "rate": 4.22
+      },
+      {
+        "date": "2026-12-29",
+        "rate": 4.21
+      },
+      {
+        "date": "2026-12-30",
+        "rate": 4.2
+      }
+    ],
+    "srf_series": [
+      {
+        "date": "2026-12-28",
+        "type": "Repo",
+        "term": "Overnight",
+        "submitted_b": 0.0,
+        "accepted_b": 0.0
+      },
+      {
+        "date": "2026-12-28",
+        "type": "Repo",
+        "term": "Overnight",
+        "submitted_b": 0.0,
+        "accepted_b": 0.0
+      },
+      {
+        "date": "2026-12-29",
+        "type": "Repo",
+        "term": "Overnight",
+        "submitted_b": 0.0,
+        "accepted_b": 0.0
+      },
+      {
+        "date": "2026-12-29",
+        "type": "Repo",
+        "term": "Overnight",
+        "submitted_b": 0.0,
+        "accepted_b": 0.0
+      },
+      {
+        "date": "2026-12-30",
+        "type": "Repo",
+        "term": "Overnight",
+        "submitted_b": 0.0,
+        "accepted_b": 0.0
+      },
+      {
+        "date": "2026-12-30",
+        "type": "Repo",
+        "term": "Overnight",
+        "submitted_b": 0.0,
+        "accepted_b": 0.0
+      },
+      {
+        "date": "2026-12-31",
+        "type": "Repo",
+        "term": "Overnight",
+        "submitted_b": 0.0,
+        "accepted_b": 0.0
+      },
+      {
+        "date": "2026-12-31",
+        "type": "Repo",
+        "term": "Overnight",
+        "submitted_b": 20.5,
+        "accepted_b": 20.5
+      }
+    ]
+  },
+  "news": [
+    {
+      "source": "Fed_Official",
+      "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+      "pubDate": "Wed, 30 Dec 2026 19:00:00 GMT"
+    },
+    {
+      "source": "Fed_Official",
+      "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+      "pubDate": "Tue, 29 Dec 2026 19:00:00 GMT"
+    },
+    {
+      "source": "Fed_Official",
+      "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+      "pubDate": "Mon, 21 Dec 2026 21:00:00 GMT"
+    },
+    {
+      "source": "Fed_Official",
+      "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
+      "pubDate": "Thu, 17 Dec 2026 20:30:00 GMT"
+    },
+    {
+      "source": "Fed_Official",
+      "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
+      "pubDate": "Thu, 17 Dec 2026 16:00:00 GMT"
+    },
+    {
+      "source": "CNBC_Economy",
+      "title": "China's factory activity contracts for a third straight month",
+      "link": "https://www.cnbc.com/2026/12/31/chinas-factory-activity-contracts-for-a-third-straight-month.html",
+      "pubDate": "Thu, 31 Dec 2026 02:42:53 GMT"
+    },
+    {
+      "source": "CNBC_Economy",
+      "title": "From a Kospi boom to K-pop AI: How the technology reshaped South Korea in 2026",
+      "link": "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html",
+      "pubDate": "Mon, 28 Dec 2026 03:51:54 GMT"
+    },
+    {
+      "source": "CNBC_Economy",
+      "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+      "link": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+      "pubDate": "Wed, 23 Dec 2026 15:16:06 GMT"
+    },
+    {
+      "source": "CNBC_Economy",
+      "title": "Japan’s megabanks are betting billions on India’s credit boom",
+      "link": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html",
+      "pubDate": "Mon, 28 Dec 2026 02:01:54 GMT"
+    },
+    {
+      "source": "CNBC_Economy",
+      "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
+      "link": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
+      "pubDate": "Tue, 22 Dec 2026 02:48:32 GMT"
+    },
+    {
+      "source": "CNBC_Economy",
+      "title": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
+      "link": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
+      "pubDate": "Fri, 18 Dec 2026 03:58:03 GMT"
+    },
+    {
+      "source": "CNBC_Finance",
+      "title": "This tiny Asian country is set to be the first to fly tourists in air taxis",
+      "link": "https://www.cnbc.com/2026/12/31/sri-lanka-tourism-air-taxis-ehang-china.html",
+      "pubDate": "Wed, 30 Dec 2026 23:13:14 GMT"
+    },
+    {
+      "source": "CNBC_Finance",
+      "title": "Prediction market traders are split on rate outlook for 2027",
+      "link": "https://www.cnbc.com/2026/12/30/prediction-market-traders-are-split-on-rate-outlook-for-2027.html",
+      "pubDate": "Wed, 30 Dec 2026 19:47:49 GMT"
+    },
+    {
+      "source": "CNBC_Finance",
+      "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+      "link": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
+      "pubDate": "Wed, 30 Dec 2026 19:43:41 GMT"
+    },
+    {
+      "source": "CNBC_Finance",
+      "title": "2026 was a pivotal year for prediction markets. What awaits them in 2027",
+      "link": "https://www.cnbc.com/2026/12/29/what-2027-has-in-store-for-prediction-markets.html",
+      "pubDate": "Tue, 29 Dec 2026 14:51:07 GMT"
+    },
+    {
+      "source": "CNBC_Finance",
+      "title": "From AI bets to oil shocks: Turbulent 2026 in six charts",
+      "link": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
+      "pubDate": "Mon, 28 Dec 2026 17:31:11 GMT"
+    },
+    {
+      "source": "CNBC_Finance",
+      "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+      "link": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+      "pubDate": "Mon, 28 Dec 2026 14:33:25 GMT"
+    },
+    {
+      "source": "Macro_Plumbing",
+      "title": "Current ARM mortgage rates report for Dec. 31, 2026 - Fortune",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1xTlZOb2RfNFNLTUVLdzdGN1NBTjRhVzZId3NCcElWaTU2NDhJbk1LMUx5dGtuTHctQXFPajdzN3pHYzRGWVdlT1Y3RTA0cHViV2FqalhIdWoxQzctdUgtb3YwcjdTSzFRYkI4M29DUEtmdzNC?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 08:01:00 GMT"
+    },
+    {
+      "source": "Macro_Plumbing",
+      "title": "30-Year Eris SOFR Swap Futures, (YIEZ26.CBT) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA5MjhKM3p0NGNLWTI0TWdnenRzczRYQXkxRmNQQm1YbHNUQ2U3SXdGZ0FzSUlOTTlONHM3ckRSOF9GdHl2ZlJOQldJNjQ2c20ydGRCc2hLNXVOdw?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 06:48:39 GMT"
+    },
+    {
+      "source": "Macro_Plumbing",
+      "title": "180-Day Average SOFR: 0% () — Historical Chart & Data - GuruFocus",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1nV0ZNWUxOeE50anBVUGtJeUlWTmFwZDdwNGYzaU8taHJYTEtQcFoxZ0UxLUEtZWd6QTdQRHpaY25Fd01lZURqNElhUUFQTnJ0UnJUUGkyRkxLbHM3TkxZUXMtcFV6eXR2YW5RaHFlOHpSWUlMVFk3dlR3?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 13:31:24 GMT"
+    },
+    {
+      "source": "Macro_Plumbing",
+      "title": "One-Month SOFR Oct 2027 Overview (SR1CV27) - Barron's",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPRjFTd1l3Ri1DaWtqaktCSW1ZcDFtN05Lc25wRlB6WXdMaVNvMlltSUd3NjBGNUN1OHFDb2VuZkUzbUs2WktDU3pNRHEzQnpYdENkQVV6ak1HT29hNTBYd25pWk5ENG1TN3lJUG5xSjZqUVdjQ1ZaNl9Wb0FremY5NXliQi0zOTRS?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 02:47:54 GMT"
+    },
+    {
+      "source": "Macro_Plumbing",
+      "title": "Riot extends its $573 million Rockdale loan, and two extra months cost 125 basis points - Quantisnow",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPcXktSW5VeDZvMFJpbE9iSTdHWlhOS09Wb3ZtV1hsLU1fYUJWOWdqUUtKUTVtX3plZmFrMEVjdGh1Y3U5WFpsOFdVX3RXS3RGd2Voc3JaTEVpckNJU3pkSDBJakMxb1JKN1hPS0tCS1hWZ2lZeTROa0x4Rl9fdmhfeVd6ZjI5YVNUaEJCSUppMlNST3ZkYWJ5YXhmN1F6UQ?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 19:45:48 GMT"
+    },
+    {
+      "source": "Macro_Plumbing",
+      "title": "BRC Group secures $20M term loan, launches debt exchange offer - StreetInsider",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQd0dTY3F2R1Z6RDdiSGpYYVhyeWEzdWdIdHZhdXZnMlhsR0VMUm9HbEptT1JYbTlBMEhXbTljLWlVU2VyS0l2UWc3TU1PYkRJaVgxc2JwSnhOMGlRbkN1SERId1prQnBYNU5yVnRyRkxOMlFUaV9HS21zcDJlMFg0dUVVd0dDQXEwZXllRVl6RVhDMndRNERjME5MSVFyQVB0WGNlblBpYjh2a1l3QUJkUDN2dDJZV3dDalhoS0FIazVQM00?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 21:34:22 GMT"
+    },
+    {
+      "source": "AI_Credit_Banks",
+      "title": "Data center buildout fuels Fed’s inflation worries, minutes show - WCYB",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPd0dXeWRWSkZSSUhMZ3Y1VzhtbnVhMG1ieVJZSTNJSVJNelowVWFxMVlOaTVPZXRucGdJNjBoUEtlY1FGQkFEVm5uX21GdGp1NVV2MWI1RGZlOUpKeXJpdmU3clZ3eUlSN0E5QVVWbTVNczhpc3FpeF8tUWY3dGEtRlBpcHJpdnhNVU1MdXNCZm1VMWdEbzFhZGRtWjNaYUxkMkpiNWE4RHBpOWFiZy0tcDc2OWkxTUpWeGNDc0lOcDhjWkU?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 03:10:13 GMT"
+    },
+    {
+      "source": "AI_Credit_Banks",
+      "title": "Fed Minutes Flag AI Job Losses, Hackers, and Data-Center Costs as New Inflation Risks - BigGo Finance",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8zckVoRXB1dExUazVQNnc5eU5VbW1adXRVdmt1Z3R6RUlWVTIzbzNrS25nOUZxejZ6U2MxS3NrOWVzWGtjeHpyOGZiSm1PU196VW12c1EtaE9SQV9jTTFuUUMtX3BnbFF6dFNjaV9WR2wyMndFcGc?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 17:25:00 GMT"
+    },
+    {
+      "source": "AI_Credit_Banks",
+      "title": "JPMorgan CEO Jamie Dimon warns ‘someone’s gonna get hurt’ as one debt triggers big risk for retirees - Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQTzNmN1NGeWxvbkVOYjNiakNQQmU2TGt4RXVSWjBYSGRkbG9PbFdkN2tIcE84S245d0t5MWF6XzdaRE1IeTBrMHgycXdpTnV1aDB2eUtoVmV3Rm0wVUtnUW5DTU9SOGZvd1NuZ25mMWE2UXl2SDJDQlZFWF92bWtjeXRhSUt2UTBmLWpmM3F3ZGRKVUkwNEZGTC1fVQ?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 03:07:53 GMT"
+    },
+    {
+      "source": "AI_Credit_Banks",
+      "title": "Santa Wasn't Kind To Bond Investors - RIA - Real Investment Advice",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZEc3YmdlNW9MZWs2WVVsSlFpTE1fcHJGWElEYk5vR0pSb01WY3J1VUc3cEw3Q3kzWjNpc0JUMjQ5UE1Obm10dUk2ZmZhTWZ2ZXFwUjQyZzRfbVdLLTlfVTVqOVJJTHpUU3BleHQtUUtzaURxLVl0b1VKUWlxc0lzeThadUg4TnNTMUhZ?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 09:29:58 GMT"
+    },
+    {
+      "source": "AI_Credit_Banks",
+      "title": "New Mexico Court Freezes $135B Google Data Center Bond Deal - Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPa3cwS3NYblN3VmtXM0hUeWR3dkV2NHAwQkZXN2Q1eDFmOGRVR0YtZzcwZ0JpSkwwekpfU09PRmZodVlzaWlDdUQxeVdTQ2VvNTNkaTVCMWc1MVpjbmRWQ2tHUjFTZFZZWWtSdWFCdUhmNnZhZHVhUi13WjhqWnlTWjZPcThmN29YTmgwZXF2S0dXU053RXBUQQ?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 18:34:11 GMT"
+    },
+    {
+      "source": "AI_Credit_Banks",
+      "title": "Analyst Warns Fed Tightening Could Tip Economy Into Recession as AI Trade Faces 2027 Reckoning - BigGo Finance",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9tdlRwMGFCeVMzNkZPLXN5S3FqdmxYT0FrbklBdFBkcFE5cUJxdlN4dG5oRV9yNURPbW5NbWhUMHZ0dmctQlo2MHJrUDBJWFA2cDBtWjE2TXZTMllEdlVEOEswV2VZQkVzMEpnNnpwVkZ2cTdPUUE?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 12:35:00 GMT"
+    },
+    {
+      "source": "Gold_BTC_Liquidity",
+      "title": "Gold could return to record highs in 2027 once the Fed blinks – AuAg Funds’ Eric Strand - Kitco",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNQjlEV3hSNGYzQW5uSzlJMnpzaEw1Njd6YzA5c1hKZ0FGcEtjaFZteGh6S1MzaFJGa0ZrNWwxblJNU1cxbkxGS1R5MGJSSFp0VDNIdXNhejByRVR2WnhGb0R4NXRjSkxrbVFobE1PNFFUZWRlRzZMcUIxcE4yeDNMb2Nfbll5RG5lYWROWlVFWTZwQTRvSnU3blRPS0VOLURSTXNxQnc3dkczck1LTnRuN3lTZnljQWhwaHZpVA?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 20:02:44 GMT"
+    },
+    {
+      "source": "Gold_BTC_Liquidity",
+      "title": "CryptoQuant says bitcoin price could hit $99,000 in 2027 depending on Fed and quantum developments - The Block",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQMzNiUUlQLXg2YkhFTEJ5U2FQV3VHOE1HWTBSNi14Mkc3NWxzbmJUQno5b2R5dWtXTjF0anc1cGNmUGZGeDZjTUtDX0wyZ1p3VmZ4RzNuZmVKWFBxblVPMzhoaXhveUFWeEs2SWozNFFVaU4yeGRXaGl6UnVUdFRkX0NlU3pJQnM1X0phSmxoSVR3Nm1URk54bW8yX1RGLWFZdVlFUlFZandPeG45cGxBRGp1YUVMVmVyeUtOejFVeWtpUDRESjBQMEduTWNNM0xPWVR6d21qYjVHbnN2amt6NTkzaFpQdw?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 19:01:38 GMT"
+    },
+    {
+      "source": "Gold_BTC_Liquidity",
+      "title": "Gold wallows at five-week low on Fed's hawkish tilt, dollar strength - Reuters",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMkRPS2diRjlvVkpKdlBydDFvbkxaSDEta00xOFJqa2tMVHM0TC1vMFJHX3FsLTJ6RlF5RzZrLVNxNFlERGlRZVY5VWtraWFwSXlzS0RiRjVyenVXU1R0UmhTY1p6WGtTczdrTS1Ga0txQUNsUzNUZXBXUTdSWFhPYnNHM3BOZWRLM216RjJnVUJDbDZfSnZtRER5bllxanhodWllcg?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 20:03:46 GMT"
+    },
+    {
+      "source": "Gold_BTC_Liquidity",
+      "title": "Fed rate hike fears drag gold price towards worst annual loss since 2013 - Mining.com",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxONl9xRHR4SkJ6VGU2T3dkaUFKdmk3SHpoZU1PVzdELUZJU3Z5WkNYSE1VUmx0M01NQlhkem5CN3RUbjNhWEJTc2NHSHN6TkJpeDAxOU51dmNRT09rQzkwTHluYnNHMUxkcXV6R25taDc3YmlLbks0cXcyU0gxUXQyQXVqVWRwaVkxRXVvS3cwRGYybmh2eG1oWkNING5ITTM3LWc?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 16:50:19 GMT"
+    },
+    {
+      "source": "Gold_BTC_Liquidity",
+      "title": "Gold's December Low: Can it Rebound from US$3,541.89? - Investing News Network",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5MMmthN3dwSjE1aWhQZ0lTSU1uVDc1TFdDLW94ZXJNbUVPWnd5anMySUZuUGJrSjdvalpJN3Jqb3daZ0FsZjIzckVQZ3F3Mkp3ZGNRQlJpdEdDdFczMHE3SmstYUo?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 19:49:02 GMT"
+    }
+  ],
+  "calendar": [
+    "当前处于月末/月初美债结算与银行监管考核窗口，回购市场易出现短期摩擦。",
+    "当前处于季末/年末银行资产负债表收缩敏感期（监管考核）。"
+  ],
+  "ai_sections": [
+    {
+      "id": 1,
+      "title": "一、【红绿灯总评级】",
+      "content": "🔴红灯（触发硬警报：SRF 用量飙升至 20.5B）。当前最核心的宏观矛盾在于：12 月美联储会议纪要强化“继续加息+AI 数据中心推升通胀”的鹰派预期，将 10 年期美债收益率暴力推升至 5.2% 关口，叠加高企的 TGA 抽水与年末银行资产负债表监管收缩，导致回购管道瞬间出现结构性摩擦并直接引爆跨年夜美股科技股与长端美债的同步杀跌。"
+    },
+    {
+      "id": 2,
+      "title": "二、【四维数据与跨资产速览】",
+      "content": "• 总量水池：TGA 升至 925.19B（2026-12-30, T+1），单日回笼 11.24B 继续抽取系统现金；商业银行准备金 2.962T（周频 2026-12-30, T+1），逼近 3.0T 警戒线下方，美联储总资产微降至 6.751T（周频 2026-12-30, T+1）；ON RRP 跳升至 22.276B（2026-12-31, T+0），较前值 0.6B（2026-12-30, T+1）暴增，反映年末货币基金被迫避险停泊。\n• 资金管道：SOFR 4.2%（2026-12-30, T+1）与 EFFR 4.14%（2026-12-30, T+1）利差维持 +6 bps，温和承压；但跨年日 SRF 紧急借贷用量从 0 骤增至 20.5B（2026-12-31, T+0），银行向美联储紧急融资；美债回购最近一次 10Y-20Y 流动性支持操作成交 6.0B、市场申报抛压高达 74.103B（操作日 2026-12-22, T+7），长端老券流动性承接意愿偏弱。\n• 信用与利率：US10Y 飙升 +14.4 bps 至 5.2%（2026-12-31 14:59 ET, T+0），US2Y 同步跳升 +14.4 bps 至 4.983%（2026-12-31 14:30 ET, T+0），曲线平行熊市上移；IG 信用利差 0.96%（2026-12-30, T+1）维持低位，HY 信用利差小幅走阔至 3.56%（2026-12-30, T+1），尚未出现信用踩踏。\n• 跨资产反馈：黄金期货 3588.9（+1.56%）逆势反弹，比特币 49588.26（-0.0%）横盘抗跌；风险资产全面承压，ES 期货 7306.0（-1.16%）、NQ 期货 27471.0（-1.25%），标普现指收于 7265.61（-0.9%，2026-12-31收盘, T+0）、纳指 100 现指 27264.36（-1.06%）；美元指数 DXY 走强至 107.45（+0.42%），VIX 跃升 +5.17% 至 17.69（2026-12-31收盘, T+0）。"
+    },
+    {
+      "id": 3,
+      "title": "三、【近 48 小时关键新闻提炼】",
+      "content": "1. 美联储 12 月 FOMC 纪要（12 月 30 日发布）：官员预计未来仍有更多加息且部分对更大幅度加息持开放态度，并将“AI 数据中心建设成本”明确列为新的通胀上行风险——直接打破市场对 2027 年宽松的幻想，成为 US10Y 冲上 5.2% 的核心导火索。\n2. AI 基建信贷受阻（12 月 30 日）：新墨西哥州法院冻结谷歌 1350 亿美元数据中心债券交易；摩根大通 CEO 戴蒙警告部分债务扩张风险——叠加美债无风险利率破 5%，AI 重资产资本开支正从“估值驱动”转向“融资成本与合规约束”的双重挤压。\n3. 中日宏观分化外溢（12 月 31 日）：中国制造业 PMI 连续第三个月收缩，而日本央行此前已将利率升至 31 年新高——全球非美需求疲软叠加日元套息成本抬升，进一步强化美元（107.45）与美债高利率的虹吸效应。"
+    },
+    {
+      "id": 4,
+      "title": "四、【信号冲突检测（防单一视角与薄盘误判）】",
+      "content": "存在显著背离：\n1. 滞后账本 vs 实时定价：T+1 维度的 IG OAS 0.96%（2026-12-30, T+1）和 HY OAS 3.56%（2026-12-30, T+1）以及 T+1 的 SOFR-EFFR +6 bps 利差表面看依然平静；但 T+0 的 SRF 20.5B（2026-12-31, T+0）与 ON RRP 22.276B（2026-12-31, T+0）同时放量，揭露一级交易商在年末监管考核下已退出回购中介，造成“借钱的找 SRF、有钱的躲进 ON RRP”的管道割裂。\n2. 黄金与美债/美元同涨背离：按传统负相关定价，US10Y 冲上 5.2%（2026-12-31 14:59 ET, T+0）且 DXY 涨至 107.45 应压制无息资产，但黄金单日大涨 1.56%（3588.9），比特币 49588.26 也拒绝跟跌 NQ 期货（-1.25%）。\n主导力量判断：短期内由 T+0 实时利率冲击（5.2% 美债收益率+鹰派纪要）和年末回购摩擦共同主导股债杀估值；黄金大涨主要受年末空头回补及市场提前对冲“紧缩过度引发 2027 年滞胀/政策急转弯”的尾部风险驱动，但跨年薄盘期间不宜把单日黄金反弹误判为流动性已经反转。"
+    },
+    {
+      "id": 5,
+      "title": "五、【未来 7 天日历雷区】",
+      "content": "1. 1 月 1 日元旦休市后首个交易日（1 月 2 日）及下周初：跨年资产负债表考核窗口结束，需严密验证 SRF 20.5B（2026-12-31, T+0）与 ON RRP 22.276B（2026-12-31, T+0）是否迅速回落至常态，以及 1 月初国债拍卖与现金结算对本就跌破 3T 的银行准备金（2.962T，周频 2026-12-30, T+1）的二次抽水。\n2. 下周 1 月上旬（1 月 2 日至 1 月 8 日）：随着华尔街机构新年建仓回归，市场将重估 12 月鹰派纪要后的联邦基金利率路径与 2027 年初美债/AI 企业债一级市场供给冲击；同时下周将迎来新年首周常规美债流动性支持回购操作窗口，检验长端买盘承接力。"
+    },
+    {
+      "id": 6,
+      "title": "六、【多空双视角推演】",
+      "content": "• 多头成立前提：节后第一个完整交易周内 SRF 迅速归零、SOFR-EFFR 利差回落至 4 bps 以内，确认 20.5B 仅是纯粹的跨年时点性考核摩擦；同时财政部加快支出压低 TGA（从 925.19B 回落），使准备金重新站稳 3.0T 以上，US10Y 在 5.2% 一线止升回落至 5.0% 下方。\n• 反方杀跌风险（证伪条件）：新年开盘后 SRF 仍居高不下（表明不是时点问题，而是准备金低于 2.96T 触发了持续性钱荒），或 SOFR 突破 4.25% 并伴随 HY 信用利差实质性跳升突破 3.8%–4.0%，叠加 US10Y 有效站稳 5.25% 以上，将引发 AI 高估值板块与企业债市场的多杀多清算。"
+    },
+    {
+      "id": 7,
+      "title": "七、【美股科技/AI、黄金与比特币交易映射】",
+      "content": "• 美股科技/AI：未来 3–5 个交易日维持“防御收缩”节奏，远离高杠杆、重资本开支且依赖发债的 AI 算力基建标的，静待新年初长端利率与回购压力出清；紧盯两大临界点——US10Y 5.25%（上破则加速杀估值）以及节后首日 SRF 是否回落至 5B 以下。\n• 黄金：在 3540 美元附近获支撑后呈高波动修复，但面对 107.45 的强美元与 5.2% 美债实际利率压制，短线不宜追高，宜采取回踩低吸的避险对冲配置；核心观察点为 3600 美元整数阻力及 DXY 107.50 关口的博弈结果。\n• 比特币：49588 附近表现抗跌但尚未脱离流动性紧缩引力，未来 3–5 日维持“区间防守、不加杠杆”节奏，警惕新年机构调仓期对高 Beta 资产的补跌冲击；重点紧盯 48500 美元下方支撑与 NQ 期货能否企稳收回 27600 上方。"
+    }
+  ],
+  "report_text": "《每日全维宏观流动性总结报告》\n\n一、【红绿灯总评级】\n🔴红灯（触发硬警报：SRF 用量飙升至 20.5B）。当前最核心的宏观矛盾在于：12 月美联储会议纪要强化“继续加息+AI 数据中心推升通胀”的鹰派预期，将 10 年期美债收益率暴力推升至 5.2% 关口，叠加高企的 TGA 抽水与年末银行资产负债表监管收缩，导致回购管道瞬间出现结构性摩擦并直接引爆跨年夜美股科技股与长端美债的同步杀跌。\n\n二、【四维数据与跨资产速览】\n• 总量水池：TGA 升至 925.19B（2026-12-30, T+1），单日回笼 11.24B 继续抽取系统现金；商业银行准备金 2.962T（周频 2026-12-30, T+1），逼近 3.0T 警戒线下方，美联储总资产微降至 6.751T（周频 2026-12-30, T+1）；ON RRP 跳升至 22.276B（2026-12-31, T+0），较前值 0.6B（2026-12-30, T+1）暴增，反映年末货币基金被迫避险停泊。\n• 资金管道：SOFR 4.2%（2026-12-30, T+1）与 EFFR 4.14%（2026-12-30, T+1）利差维持 +6 bps，温和承压；但跨年日 SRF 紧急借贷用量从 0 骤增至 20.5B（2026-12-31, T+0），银行向美联储紧急融资；美债回购最近一次 10Y-20Y 流动性支持操作成交 6.0B、市场申报抛压高达 74.103B（操作日 2026-12-22, T+7），长端老券流动性承接意愿偏弱。\n• 信用与利率：US10Y 飙升 +14.4 bps 至 5.2%（2026-12-31 14:59 ET, T+0），US2Y 同步跳升 +14.4 bps 至 4.983%（2026-12-31 14:30 ET, T+0），曲线平行熊市上移；IG 信用利差 0.96%（2026-12-30, T+1）维持低位，HY 信用利差小幅走阔至 3.56%（2026-12-30, T+1），尚未出现信用踩踏。\n• 跨资产反馈：黄金期货 3588.9（+1.56%）逆势反弹，比特币 49588.26（-0.0%）横盘抗跌；风险资产全面承压，ES 期货 7306.0（-1.16%）、NQ 期货 27471.0（-1.25%），标普现指收于 7265.61（-0.9%，2026-12-31收盘, T+0）、纳指 100 现指 27264.36（-1.06%）；美元指数 DXY 走强至 107.45（+0.42%），VIX 跃升 +5.17% 至 17.69（2026-12-31收盘, T+0）。\n\n三、【近 48 小时关键新闻提炼】\n1. 美联储 12 月 FOMC 纪要（12 月 30 日发布）：官员预计未来仍有更多加息且部分对更大幅度加息持开放态度，并将“AI 数据中心建设成本”明确列为新的通胀上行风险——直接打破市场对 2027 年宽松的幻想，成为 US10Y 冲上 5.2% 的核心导火索。\n2. AI 基建信贷受阻（12 月 30 日）：新墨西哥州法院冻结谷歌 1350 亿美元数据中心债券交易；摩根大通 CEO 戴蒙警告部分债务扩张风险——叠加美债无风险利率破 5%，AI 重资产资本开支正从“估值驱动”转向“融资成本与合规约束”的双重挤压。\n3. 中日宏观分化外溢（12 月 31 日）：中国制造业 PMI 连续第三个月收缩，而日本央行此前已将利率升至 31 年新高——全球非美需求疲软叠加日元套息成本抬升，进一步强化美元（107.45）与美债高利率的虹吸效应。\n\n四、【信号冲突检测（防单一视角与薄盘误判）】\n存在显著背离：\n1. 滞后账本 vs 实时定价：T+1 维度的 IG OAS 0.96%（2026-12-30, T+1）和 HY OAS 3.56%（2026-12-30, T+1）以及 T+1 的 SOFR-EFFR +6 bps 利差表面看依然平静；但 T+0 的 SRF 20.5B（2026-12-31, T+0）与 ON RRP 22.276B（2026-12-31, T+0）同时放量，揭露一级交易商在年末监管考核下已退出回购中介，造成“借钱的找 SRF、有钱的躲进 ON RRP”的管道割裂。\n2. 黄金与美债/美元同涨背离：按传统负相关定价，US10Y 冲上 5.2%（2026-12-31 14:59 ET, T+0）且 DXY 涨至 107.45 应压制无息资产，但黄金单日大涨 1.56%（3588.9），比特币 49588.26 也拒绝跟跌 NQ 期货（-1.25%）。\n主导力量判断：短期内由 T+0 实时利率冲击（5.2% 美债收益率+鹰派纪要）和年末回购摩擦共同主导股债杀估值；黄金大涨主要受年末空头回补及市场提前对冲“紧缩过度引发 2027 年滞胀/政策急转弯”的尾部风险驱动，但跨年薄盘期间不宜把单日黄金反弹误判为流动性已经反转。\n\n五、【未来 7 天日历雷区】\n1. 1 月 1 日元旦休市后首个交易日（1 月 2 日）及下周初：跨年资产负债表考核窗口结束，需严密验证 SRF 20.5B（2026-12-31, T+0）与 ON RRP 22.276B（2026-12-31, T+0）是否迅速回落至常态，以及 1 月初国债拍卖与现金结算对本就跌破 3T 的银行准备金（2.962T，周频 2026-12-30, T+1）的二次抽水。\n2. 下周 1 月上旬（1 月 2 日至 1 月 8 日）：随着华尔街机构新年建仓回归，市场将重估 12 月鹰派纪要后的联邦基金利率路径与 2027 年初美债/AI 企业债一级市场供给冲击；同时下周将迎来新年首周常规美债流动性支持回购操作窗口，检验长端买盘承接力。\n\n六、【多空双视角推演】\n• 多头成立前提：节后第一个完整交易周内 SRF 迅速归零、SOFR-EFFR 利差回落至 4 bps 以内，确认 20.5B 仅是纯粹的跨年时点性考核摩擦；同时财政部加快支出压低 TGA（从 925.19B 回落），使准备金重新站稳 3.0T 以上，US10Y 在 5.2% 一线止升回落至 5.0% 下方。\n• 反方杀跌风险（证伪条件）：新年开盘后 SRF 仍居高不下（表明不是时点问题，而是准备金低于 2.96T 触发了持续性钱荒），或 SOFR 突破 4.25% 并伴随 HY 信用利差实质性跳升突破 3.8%–4.0%，叠加 US10Y 有效站稳 5.25% 以上，将引发 AI 高估值板块与企业债市场的多杀多清算。\n\n七、【美股科技/AI、黄金与比特币交易映射】\n• 美股科技/AI：未来 3–5 个交易日维持“防御收缩”节奏，远离高杠杆、重资本开支且依赖发债的 AI 算力基建标的，静待新年初长端利率与回购压力出清；紧盯两大临界点——US10Y 5.25%（上破则加速杀估值）以及节后首日 SRF 是否回落至 5B 以下。\n• 黄金：在 3540 美元附近获支撑后呈高波动修复，但面对 107.45 的强美元与 5.2% 美债实际利率压制，短线不宜追高，宜采取回踩低吸的避险对冲配置；核心观察点为 3600 美元整数阻力及 DXY 107.50 关口的博弈结果。\n• 比特币：49588 附近表现抗跌但尚未脱离流动性紧缩引力，未来 3–5 日维持“区间防守、不加杠杆”节奏，警惕新年机构调仓期对高 Beta 资产的补跌冲击；重点紧盯 48500 美元下方支撑与 NQ 期货能否企稳收回 27600 上方。",
+  "raw_snapshot": {
+    "generated_at_utc": "2026-12-31 22:45 UTC",
+    "generated_at_bjt": "2027-01-01 06:45 北京时间",
+    "us_eastern_time": "2026-12-31 17:45 EST",
+    "run_mode": "daily_brief",
+    "is_weekend": false,
+    "1_liquidity_pool": {
+      "tga_daily": [
+        {
+          "date": "2026-12-30",
+          "tga_billions": 925.19
+        },
+        {
+          "date": "2026-12-29",
+          "tga_billions": 913.95
+        },
+        {
+          "date": "2026-12-28",
+          "tga_billions": 947.56
+        },
+        {
+          "date": "2026-12-24",
+          "tga_billions": 877.33
+        },
+        {
+          "date": "2026-12-23",
+          "tga_billions": 872.52
+        },
+        {
+          "date": "2026-12-22",
+          "tga_billions": 905.77
+        },
+        {
+          "date": "2026-12-21",
+          "tga_billions": 916.21
+        },
+        {
+          "date": "2026-12-18",
+          "tga_billions": 901.73
+        },
+        {
+          "date": "2026-12-17",
+          "tga_billions": 902.93
+        },
+        {
+          "date": "2026-12-16",
+          "tga_billions": 924.4
+        },
+        {
+          "date": "2026-12-15",
+          "tga_billions": 935.71
+        },
+        {
+          "date": "2026-12-14",
+          "tga_billions": 847.77
+        }
+      ],
+      "bank_reserves_millions": [
+        {
+          "date": "2026-11-11",
+          "value": 2960603.0
+        },
+        {
+          "date": "2026-11-18",
+          "value": 2979656.0
+        },
+        {
+          "date": "2026-11-25",
+          "value": 2963667.0
+        },
+        {
+          "date": "2026-12-02",
+          "value": 2905422.0
+        },
+        {
+          "date": "2026-12-09",
+          "value": 2992295.0
+        },
+        {
+          "date": "2026-12-16",
+          "value": 2995713.0
+        },
+        {
+          "date": "2026-12-23",
+          "value": 2950373.0
+        },
+        {
+          "date": "2026-12-30",
+          "value": 2962022.0
+        }
+      ],
+      "fed_total_assets_millions": [
+        {
+          "date": "2026-11-25",
+          "value": 6732044.0
+        },
+        {
+          "date": "2026-12-02",
+          "value": 6737773.0
+        },
+        {
+          "date": "2026-12-09",
+          "value": 6743107.0
+        },
+        {
+          "date": "2026-12-16",
+          "value": 6749679.0
+        },
+        {
+          "date": "2026-12-23",
+          "value": 6758063.0
+        },
+        {
+          "date": "2026-12-30",
+          "value": 6750637.0
+        }
+      ]
+    },
+    "2_funding_plumbing": {
+      "nyfed": {
+        "sofr": [
+          {
+            "date": "2026-12-30",
+            "rate": 4.2
+          },
+          {
+            "date": "2026-12-29",
+            "rate": 4.21
+          },
+          {
+            "date": "2026-12-28",
+            "rate": 4.22
+          },
+          {
+            "date": "2026-12-24",
+            "rate": 4.22
+          },
+          {
+            "date": "2026-12-23",
+            "rate": 4.19
+          },
+          {
+            "date": "2026-12-22",
+            "rate": 4.17
+          },
+          {
+            "date": "2026-12-21",
+            "rate": 4.17
+          },
+          {
+            "date": "2026-12-18",
+            "rate": 4.18
+          },
+          {
+            "date": "2026-12-17",
+            "rate": 4.17
+          },
+          {
+            "date": "2026-12-16",
+            "rate": 4.18
+          }
+        ],
+        "effr": [
+          {
+            "date": "2026-12-30",
+            "rate": 4.14
+          },
+          {
+            "date": "2026-12-29",
+            "rate": 4.14
+          },
+          {
+            "date": "2026-12-28",
+            "rate": 4.14
+          },
+          {
+            "date": "2026-12-24",
+            "rate": 4.14
+          },
+          {
+            "date": "2026-12-23",
+            "rate": 4.14
+          },
+          {
+            "date": "2026-12-22",
+            "rate": 4.14
+          },
+          {
+            "date": "2026-12-21",
+            "rate": 4.14
+          },
+          {
+            "date": "2026-12-18",
+            "rate": 4.14
+          },
+          {
+            "date": "2026-12-17",
+            "rate": 4.14
+          },
+          {
+            "date": "2026-12-16",
+            "rate": 4.14
+          }
+        ],
+        "srf_recent": [
+          {
+            "date": "2026-12-31",
+            "type": "Repo",
+            "term": "Overnight",
+            "submitted_b": 20.5,
+            "accepted_b": 20.5
+          },
+          {
+            "date": "2026-12-31",
+            "type": "Repo",
+            "term": "Overnight",
+            "submitted_b": 0.0,
+            "accepted_b": 0.0
+          },
+          {
+            "date": "2026-12-30",
+            "type": "Repo",
+            "term": "Overnight",
+            "submitted_b": 0.0,
+            "accepted_b": 0.0
+          },
+          {
+            "date": "2026-12-30",
+            "type": "Repo",
+            "term": "Overnight",
+            "submitted_b": 0.0,
+            "accepted_b": 0.0
+          },
+          {
+            "date": "2026-12-29",
+            "type": "Repo",
+            "term": "Overnight",
+            "submitted_b": 0.0,
+            "accepted_b": 0.0
+          },
+          {
+            "date": "2026-12-29",
+            "type": "Repo",
+            "term": "Overnight",
+            "submitted_b": 0.0,
+            "accepted_b": 0.0
+          },
+          {
+            "date": "2026-12-28",
+            "type": "Repo",
+            "term": "Overnight",
+            "submitted_b": 0.0,
+            "accepted_b": 0.0
+          },
+          {
+            "date": "2026-12-28",
+            "type": "Repo",
+            "term": "Overnight",
+            "submitted_b": 0.0,
+            "accepted_b": 0.0
+          }
+        ],
+        "on_rrp_recent": [
+          {
+            "date": "2026-12-31",
+            "type": "Reverse Repo",
+            "term": "Overnight",
+            "submitted_b": 22.276,
+            "accepted_b": 22.276
+          },
+          {
+            "date": "2026-12-30",
+            "type": "Reverse Repo",
+            "term": "Overnight",
+            "submitted_b": 0.6,
+            "accepted_b": 0.6
+          },
+          {
+            "date": "2026-12-29",
+            "type": "Reverse Repo",
+            "term": "Overnight",
+            "submitted_b": 0.725,
+            "accepted_b": 0.725
+          },
+          {
+            "date": "2026-12-28",
+            "type": "Reverse Repo",
+            "term": "Overnight",
+            "submitted_b": 0.85,
+            "accepted_b": 0.85
+          },
+          {
+            "date": "2026-12-24",
+            "type": "Reverse Repo",
+            "term": "Overnight",
+            "submitted_b": 0.85,
+            "accepted_b": 0.85
+          },
+          {
+            "date": "2026-12-23",
+            "type": "Reverse Repo",
+            "term": "Overnight",
+            "submitted_b": 1.415,
+            "accepted_b": 1.415
+          },
+          {
+            "date": "2026-12-22",
+            "type": "Reverse Repo",
+            "term": "Overnight",
+            "submitted_b": 0.262,
+            "accepted_b": 0.262
+          },
+          {
+            "date": "2026-12-21",
+            "type": "Reverse Repo",
+            "term": "Overnight",
+            "submitted_b": 0.296,
+            "accepted_b": 0.296
+          }
+        ]
+      },
+      "treasury_buybacks": [
+        {
+          "operation_date": "2026-12-22",
+          "operation_type": "Liquidity Support",
+          "maturity_bucket": "10Y to 20Y",
+          "nbr_issues_accepted": "7",
+          "total_par_amt_offered": "74103000000.00",
+          "par_amt_per_offer": "1000000.00",
+          "max_par_amt_redeemed": "6000000000",
+          "max_nbr_offers": "9",
+          "total_par_amt_accepted": "6000000000.00"
+        },
+        {
+          "operation_date": "2026-12-17",
+          "operation_type": "Liquidity Support",
+          "maturity_bucket": "5Y to 7Y",
+          "nbr_issues_accepted": "11",
+          "total_par_amt_offered": "4893000000.00",
+          "par_amt_per_offer": "1000000.00",
+          "max_par_amt_redeemed": "4000000000",
+          "max_nbr_offers": "9",
+          "total_par_amt_accepted": "897000000.00"
+        },
+        {
+          "operation_date": "2026-12-16",
+          "operation_type": "Cash Management",
+          "maturity_bucket": "1Mo to 2Y",
+          "nbr_issues_accepted": "12",
+          "total_par_amt_offered": "28855000000.00",
+          "par_amt_per_offer": "1000000.00",
+          "max_par_amt_redeemed": "12500000000",
+          "max_nbr_offers": "9",
+          "total_par_amt_accepted": "12500000000.00"
+        },
+        {
+          "operation_date": "2026-12-08",
+          "operation_type": "Liquidity Support",
+          "maturity_bucket": "20Y to 30Y",
+          "nbr_issues_accepted": "6",
+          "total_par_amt_offered": "15971000000.00",
+          "par_amt_per_offer": "1000000.00",
+          "max_par_amt_redeemed": "6000000000",
+          "max_nbr_offers": "9",
+          "total_par_amt_accepted": "910000000.00"
+        },
+        {
+          "operation_date": "2026-12-03",
+          "operation_type": "Cash Management",
+          "maturity_bucket": "1Mo to 2Y",
+          "nbr_issues_accepted": "22",
+          "total_par_amt_offered": "25653000000.00",
+          "par_amt_per_offer": "1000000.00",
+          "max_par_amt_redeemed": "12500000000",
+          "max_nbr_offers": "9",
+          "total_par_amt_accepted": "12500000000.00"
+        },
+        {
+          "operation_date": "2026-12-02",
+          "operation_type": "Liquidity Support",
+          "maturity_bucket": "10Y to 20Y",
+          "nbr_issues_accepted": "2",
+          "total_par_amt_offered": "75775000000.00",
+          "par_amt_per_offer": "1000000.00",
+          "max_par_amt_redeemed": "6000000000",
+          "max_nbr_offers": "9",
+          "total_par_amt_accepted": "6000000000.00"
+        }
+      ]
+    },
+    "3_credit_and_rates": {
+      "us10y_live": {
+        "last": 5.2,
+        "prev": 5.056,
+        "chg_bps": 14.4,
+        "source": "Yahoo实时(10Y收益率指数/^TNX)",
+        "is_realtime": false,
+        "date": "2026-12-31",
+        "quote_time_et": "2026-12-31 14:59 EST",
+        "quote_time_bjt": "2027-01-01 03:59 BJT",
+        "age_minutes": 165,
+        "freshness_tag": "最新收盘/延时 (2026-12-31 14:59 ET, T+0)"
+      },
+      "us2y_live": {
+        "last": 4.983,
+        "prev": 4.839,
+        "chg_bps": 14.4,
+        "source": "CNBC 24h实时现金债(US2Y)",
+        "is_realtime": false,
+        "date": "2026-12-31",
+        "quote_time_et": "2026-12-31 14:30 EST",
+        "quote_time_bjt": "2027-01-01 03:30 BJT",
+        "age_minutes": 195,
+        "freshness_tag": "最新收盘/延时 (2026-12-31 14:30 ET, T+0)"
+      },
+      "us10y": [
+        {
+          "date": "2026-12-17",
+          "value": 4.99
+        },
+        {
+          "date": "2026-12-18",
+          "value": 4.98
+        },
+        {
+          "date": "2026-12-21",
+          "value": 5.02
+        },
+        {
+          "date": "2026-12-22",
+          "value": 5.02
+        },
+        {
+          "date": "2026-12-23",
+          "value": 5.03
+        },
+        {
+          "date": "2026-12-24",
+          "value": 5.04
+        },
+        {
+          "date": "2026-12-28",
+          "value": 5.04
+        },
+        {
+          "date": "2026-12-29",
+          "value": 5.07
+        },
+        {
+          "date": "2026-12-30",
+          "value": 5.06
+        },
+        {
+          "date": "2026-12-31",
+          "value": 5.2
+        }
+      ],
+      "us2y": [
+        {
+          "date": "2026-12-17",
+          "value": 4.81
+        },
+        {
+          "date": "2026-12-18",
+          "value": 4.81
+        },
+        {
+          "date": "2026-12-21",
+          "value": 4.86
+        },
+        {
+          "date": "2026-12-22",
+          "value": 4.85
+        },
+        {
+          "date": "2026-12-23",
+          "value": 4.86
+        },
+        {
+          "date": "2026-12-24",
+          "value": 4.85
+        },
+        {
+          "date": "2026-12-28",
+          "value": 4.85
+        },
+        {
+          "date": "2026-12-29",
+          "value": 4.85
+        },
+        {
+          "date": "2026-12-30",
+          "value": 4.83
+        },
+        {
+          "date": "2026-12-31",
+          "value": 4.983
+        }
+      ],
+      "ig_oas_pct": [
+        {
+          "date": "2026-12-16",
+          "value": 1.03
+        },
+        {
+          "date": "2026-12-17",
+          "value": 0.99
+        },
+        {
+          "date": "2026-12-18",
+          "value": 0.97
+        },
+        {
+          "date": "2026-12-21",
+          "value": 0.96
+        },
+        {
+          "date": "2026-12-22",
+          "value": 0.97
+        },
+        {
+          "date": "2026-12-23",
+          "value": 0.96
+        },
+        {
+          "date": "2026-12-24",
+          "value": 0.96
+        },
+        {
+          "date": "2026-12-28",
+          "value": 0.96
+        },
+        {
+          "date": "2026-12-29",
+          "value": 0.96
+        },
+        {
+          "date": "2026-12-30",
+          "value": 0.96
+        }
+      ],
+      "hy_oas_pct": [
+        {
+          "date": "2026-12-16",
+          "value": 3.89
+        },
+        {
+          "date": "2026-12-17",
+          "value": 3.71
+        },
+        {
+          "date": "2026-12-18",
+          "value": 3.65
+        },
+        {
+          "date": "2026-12-21",
+          "value": 3.57
+        },
+        {
+          "date": "2026-12-22",
+          "value": 3.58
+        },
+        {
+          "date": "2026-12-23",
+          "value": 3.55
+        },
+        {
+          "date": "2026-12-24",
+          "value": 3.53
+        },
+        {
+          "date": "2026-12-28",
+          "value": 3.52
+        },
+        {
+          "date": "2026-12-29",
+          "value": 3.51
+        },
+        {
+          "date": "2026-12-30",
+          "value": 3.56
+        }
+      ]
+    },
+    "4_market_check": {
+      "yahoo_quotes": {
+        "gold_futures": {
+          "last": 3588.9,
+          "prev": 3533.6,
+          "chg_pct": 1.56,
+          "source": "Yahoo实时(GC=F)",
+          "is_realtime": true,
+          "date": "2026-12-31",
+          "quote_time_et": "2026-12-31 16:59 EST",
+          "quote_time_bjt": "2027-01-01 05:59 BJT",
+          "age_minutes": 45,
+          "freshness_tag": "近实时 T+0 (01-01 05:59 BJT)"
+        },
+        "btc_usd": {
+          "last": 49588.26,
+          "prev": 49588.26,
+          "chg_pct": -0.0,
+          "source": "Yahoo实时(BTC-USD)",
+          "is_realtime": true,
+          "date": "2026-12-31",
+          "quote_time_et": "2026-12-31 17:45 EST",
+          "quote_time_bjt": "2027-01-01 06:45 BJT",
+          "age_minutes": 0,
+          "freshness_tag": "实时 T+0 (01-01 06:45 BJT)"
+        },
+        "sp500": {
+          "last": 7265.61,
+          "prev": 7331.44,
+          "chg_pct": -0.9,
+          "source": "Yahoo实时(^GSPC)",
+          "is_realtime": false,
+          "date": "2026-12-31",
+          "quote_time_et": "2026-12-31 16:30 EST",
+          "quote_time_bjt": "2027-01-01 05:30 BJT",
+          "age_minutes": 75,
+          "freshness_tag": "最新收盘/延时 (2026-12-31 16:30 ET, T+0)"
+        },
+        "nasdaq100": {
+          "last": 27264.36,
+          "prev": 27555.18,
+          "chg_pct": -1.06,
+          "source": "Yahoo实时(^NDX)",
+          "is_realtime": true,
+          "date": "2026-12-31",
+          "quote_time_et": "2026-12-31 17:15 EST",
+          "quote_time_bjt": "2027-01-01 06:15 BJT",
+          "age_minutes": 29,
+          "freshness_tag": "实时 T+0 (01-01 06:15 BJT)"
+        },
+        "es_futures": {
+          "last": 7306.0,
+          "prev": 7391.5,
+          "chg_pct": -1.16,
+          "source": "Yahoo实时(ES=F)",
+          "is_realtime": true,
+          "date": "2026-12-31",
+          "quote_time_et": "2026-12-31 16:59 EST",
+          "quote_time_bjt": "2027-01-01 05:59 BJT",
+          "age_minutes": 45,
+          "freshness_tag": "近实时 T+0 (01-01 05:59 BJT)"
+        },
+        "nq_futures": {
+          "last": 27471.0,
+          "prev": 27819.25,
+          "chg_pct": -1.25,
+          "source": "Yahoo实时(NQ=F)",
+          "is_realtime": true,
+          "date": "2026-12-31",
+          "quote_time_et": "2026-12-31 16:59 EST",
+          "quote_time_bjt": "2027-01-01 05:59 BJT",
+          "age_minutes": 45,
+          "freshness_tag": "近实时 T+0 (01-01 05:59 BJT)"
+        },
+        "dxy": {
+          "last": 107.45,
+          "prev": 107.0,
+          "chg_pct": 0.42,
+          "source": "Yahoo实时(DX-Y.NYB)",
+          "is_realtime": true,
+          "date": "2026-12-31",
+          "quote_time_et": "2026-12-31 17:27 EST",
+          "quote_time_bjt": "2027-01-01 06:27 BJT",
+          "age_minutes": 18,
+          "freshness_tag": "实时 T+0 (01-01 06:27 BJT)"
+        },
+        "vix": {
+          "last": 17.69,
+          "prev": 16.82,
+          "chg_pct": 5.17,
+          "source": "Yahoo实时(^VIX)",
+          "is_realtime": false,
+          "date": "2026-12-31",
+          "quote_time_et": "2026-12-31 16:15 EST",
+          "quote_time_bjt": "2027-01-01 05:15 BJT",
+          "age_minutes": 90,
+          "freshness_tag": "最新收盘/延时 (2026-12-31 16:15 ET, T+0)"
+        }
+      }
+    },
+    "5_news_and_calendar": {
+      "macro_news_headlines": [
+        {
+          "source": "Fed_Official",
+          "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+          "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+          "pubDate": "Wed, 30 Dec 2026 19:00:00 GMT"
+        },
+        {
+          "source": "Fed_Official",
+          "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+          "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+          "pubDate": "Tue, 29 Dec 2026 19:00:00 GMT"
+        },
+        {
+          "source": "Fed_Official",
+          "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+          "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+          "pubDate": "Mon, 21 Dec 2026 21:00:00 GMT"
+        },
+        {
+          "source": "Fed_Official",
+          "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+          "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
+          "pubDate": "Thu, 17 Dec 2026 20:30:00 GMT"
+        },
+        {
+          "source": "Fed_Official",
+          "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+          "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
+          "pubDate": "Thu, 17 Dec 2026 16:00:00 GMT"
+        },
+        {
+          "source": "CNBC_Economy",
+          "title": "China's factory activity contracts for a third straight month",
+          "link": "https://www.cnbc.com/2026/12/31/chinas-factory-activity-contracts-for-a-third-straight-month.html",
+          "pubDate": "Thu, 31 Dec 2026 02:42:53 GMT"
+        },
+        {
+          "source": "CNBC_Economy",
+          "title": "From a Kospi boom to K-pop AI: How the technology reshaped South Korea in 2026",
+          "link": "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html",
+          "pubDate": "Mon, 28 Dec 2026 03:51:54 GMT"
+        },
+        {
+          "source": "CNBC_Economy",
+          "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+          "link": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+          "pubDate": "Wed, 23 Dec 2026 15:16:06 GMT"
+        },
+        {
+          "source": "CNBC_Economy",
+          "title": "Japan’s megabanks are betting billions on India’s credit boom",
+          "link": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html",
+          "pubDate": "Mon, 28 Dec 2026 02:01:54 GMT"
+        },
+        {
+          "source": "CNBC_Economy",
+          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
+          "link": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
+          "pubDate": "Tue, 22 Dec 2026 02:48:32 GMT"
+        },
+        {
+          "source": "CNBC_Economy",
+          "title": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
+          "link": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
+          "pubDate": "Fri, 18 Dec 2026 03:58:03 GMT"
+        },
+        {
+          "source": "CNBC_Finance",
+          "title": "This tiny Asian country is set to be the first to fly tourists in air taxis",
+          "link": "https://www.cnbc.com/2026/12/31/sri-lanka-tourism-air-taxis-ehang-china.html",
+          "pubDate": "Wed, 30 Dec 2026 23:13:14 GMT"
+        },
+        {
+          "source": "CNBC_Finance",
+          "title": "Prediction market traders are split on rate outlook for 2027",
+          "link": "https://www.cnbc.com/2026/12/30/prediction-market-traders-are-split-on-rate-outlook-for-2027.html",
+          "pubDate": "Wed, 30 Dec 2026 19:47:49 GMT"
+        },
+        {
+          "source": "CNBC_Finance",
+          "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+          "link": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
+          "pubDate": "Wed, 30 Dec 2026 19:43:41 GMT"
+        },
+        {
+          "source": "CNBC_Finance",
+          "title": "2026 was a pivotal year for prediction markets. What awaits them in 2027",
+          "link": "https://www.cnbc.com/2026/12/29/what-2027-has-in-store-for-prediction-markets.html",
+          "pubDate": "Tue, 29 Dec 2026 14:51:07 GMT"
+        },
+        {
+          "source": "CNBC_Finance",
+          "title": "From AI bets to oil shocks: Turbulent 2026 in six charts",
+          "link": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
+          "pubDate": "Mon, 28 Dec 2026 17:31:11 GMT"
+        },
+        {
+          "source": "CNBC_Finance",
+          "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+          "link": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+          "pubDate": "Mon, 28 Dec 2026 14:33:25 GMT"
+        },
+        {
+          "source": "Macro_Plumbing",
+          "title": "Current ARM mortgage rates report for Dec. 31, 2026 - Fortune",
+          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1xTlZOb2RfNFNLTUVLdzdGN1NBTjRhVzZId3NCcElWaTU2NDhJbk1LMUx5dGtuTHctQXFPajdzN3pHYzRGWVdlT1Y3RTA0cHViV2FqalhIdWoxQzctdUgtb3YwcjdTSzFRYkI4M29DUEtmdzNC?oc=5",
+          "pubDate": "Thu, 31 Dec 2026 08:01:00 GMT"
+        },
+        {
+          "source": "Macro_Plumbing",
+          "title": "30-Year Eris SOFR Swap Futures, (YIEZ26.CBT) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA5MjhKM3p0NGNLWTI0TWdnenRzczRYQXkxRmNQQm1YbHNUQ2U3SXdGZ0FzSUlOTTlONHM3ckRSOF9GdHl2ZlJOQldJNjQ2c20ydGRCc2hLNXVOdw?oc=5",
+          "pubDate": "Thu, 31 Dec 2026 06:48:39 GMT"
+        },
+        {
+          "source": "Macro_Plumbing",
+          "title": "180-Day Average SOFR: 0% () — Historical Chart & Data - GuruFocus",
+          "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1nV0ZNWUxOeE50anBVUGtJeUlWTmFwZDdwNGYzaU8taHJYTEtQcFoxZ0UxLUEtZWd6QTdQRHpaY25Fd01lZURqNElhUUFQTnJ0UnJUUGkyRkxLbHM3TkxZUXMtcFV6eXR2YW5RaHFlOHpSWUlMVFk3dlR3?oc=5",
+          "pubDate": "Thu, 31 Dec 2026 13:31:24 GMT"
+        },
+        {
+          "source": "Macro_Plumbing",
+          "title": "One-Month SOFR Oct 2027 Overview (SR1CV27) - Barron's",
+          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPRjFTd1l3Ri1DaWtqaktCSW1ZcDFtN05Lc25wRlB6WXdMaVNvMlltSUd3NjBGNUN1OHFDb2VuZkUzbUs2WktDU3pNRHEzQnpYdENkQVV6ak1HT29hNTBYd25pWk5ENG1TN3lJUG5xSjZqUVdjQ1ZaNl9Wb0FremY5NXliQi0zOTRS?oc=5",
+          "pubDate": "Thu, 31 Dec 2026 02:47:54 GMT"
+        },
+        {
+          "source": "Macro_Plumbing",
+          "title": "Riot extends its $573 million Rockdale loan, and two extra months cost 125 basis points - Quantisnow",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPcXktSW5VeDZvMFJpbE9iSTdHWlhOS09Wb3ZtV1hsLU1fYUJWOWdqUUtKUTVtX3plZmFrMEVjdGh1Y3U5WFpsOFdVX3RXS3RGd2Voc3JaTEVpckNJU3pkSDBJakMxb1JKN1hPS0tCS1hWZ2lZeTROa0x4Rl9fdmhfeVd6ZjI5YVNUaEJCSUppMlNST3ZkYWJ5YXhmN1F6UQ?oc=5",
+          "pubDate": "Thu, 31 Dec 2026 19:45:48 GMT"
+        },
+        {
+          "source": "Macro_Plumbing",
+          "title": "BRC Group secures $20M term loan, launches debt exchange offer - StreetInsider",
+          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQd0dTY3F2R1Z6RDdiSGpYYVhyeWEzdWdIdHZhdXZnMlhsR0VMUm9HbEptT1JYbTlBMEhXbTljLWlVU2VyS0l2UWc3TU1PYkRJaVgxc2JwSnhOMGlRbkN1SERId1prQnBYNU5yVnRyRkxOMlFUaV9HS21zcDJlMFg0dUVVd0dDQXEwZXllRVl6RVhDMndRNERjME5MSVFyQVB0WGNlblBpYjh2a1l3QUJkUDN2dDJZV3dDalhoS0FIazVQM00?oc=5",
+          "pubDate": "Thu, 31 Dec 2026 21:34:22 GMT"
+        },
+        {
+          "source": "AI_Credit_Banks",
+          "title": "Data center buildout fuels Fed’s inflation worries, minutes show - WCYB",
+          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPd0dXeWRWSkZSSUhMZ3Y1VzhtbnVhMG1ieVJZSTNJSVJNelowVWFxMVlOaTVPZXRucGdJNjBoUEtlY1FGQkFEVm5uX21GdGp1NVV2MWI1RGZlOUpKeXJpdmU3clZ3eUlSN0E5QVVWbTVNczhpc3FpeF8tUWY3dGEtRlBpcHJpdnhNVU1MdXNCZm1VMWdEbzFhZGRtWjNaYUxkMkpiNWE4RHBpOWFiZy0tcDc2OWkxTUpWeGNDc0lOcDhjWkU?oc=5",
+          "pubDate": "Thu, 31 Dec 2026 03:10:13 GMT"
+        },
+        {
+          "source": "AI_Credit_Banks",
+          "title": "Fed Minutes Flag AI Job Losses, Hackers, and Data-Center Costs as New Inflation Risks - BigGo Finance",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8zckVoRXB1dExUazVQNnc5eU5VbW1adXRVdmt1Z3R6RUlWVTIzbzNrS25nOUZxejZ6U2MxS3NrOWVzWGtjeHpyOGZiSm1PU196VW12c1EtaE9SQV9jTTFuUUMtX3BnbFF6dFNjaV9WR2wyMndFcGc?oc=5",
+          "pubDate": "Thu, 31 Dec 2026 17:25:00 GMT"
+        },
+        {
+          "source": "AI_Credit_Banks",
+          "title": "JPMorgan CEO Jamie Dimon warns ‘someone’s gonna get hurt’ as one debt triggers big risk for retirees - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQTzNmN1NGeWxvbkVOYjNiakNQQmU2TGt4RXVSWjBYSGRkbG9PbFdkN2tIcE84S245d0t5MWF6XzdaRE1IeTBrMHgycXdpTnV1aDB2eUtoVmV3Rm0wVUtnUW5DTU9SOGZvd1NuZ25mMWE2UXl2SDJDQlZFWF92bWtjeXRhSUt2UTBmLWpmM3F3ZGRKVUkwNEZGTC1fVQ?oc=5",
+          "pubDate": "Thu, 31 Dec 2026 03:07:53 GMT"
+        },
+        {
+          "source": "AI_Credit_Banks",
+          "title": "Santa Wasn't Kind To Bond Investors - RIA - Real Investment Advice",
+          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZEc3YmdlNW9MZWs2WVVsSlFpTE1fcHJGWElEYk5vR0pSb01WY3J1VUc3cEw3Q3kzWjNpc0JUMjQ5UE1Obm10dUk2ZmZhTWZ2ZXFwUjQyZzRfbVdLLTlfVTVqOVJJTHpUU3BleHQtUUtzaURxLVl0b1VKUWlxc0lzeThadUg4TnNTMUhZ?oc=5",
+          "pubDate": "Wed, 30 Dec 2026 09:29:58 GMT"
+        },
+        {
+          "source": "AI_Credit_Banks",
+          "title": "New Mexico Court Freezes $135B Google Data Center Bond Deal - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPa3cwS3NYblN3VmtXM0hUeWR3dkV2NHAwQkZXN2Q1eDFmOGRVR0YtZzcwZ0JpSkwwekpfU09PRmZodVlzaWlDdUQxeVdTQ2VvNTNkaTVCMWc1MVpjbmRWQ2tHUjFTZFZZWWtSdWFCdUhmNnZhZHVhUi13WjhqWnlTWjZPcThmN29YTmgwZXF2S0dXU053RXBUQQ?oc=5",
+          "pubDate": "Wed, 30 Dec 2026 18:34:11 GMT"
+        },
+        {
+          "source": "AI_Credit_Banks",
+          "title": "Analyst Warns Fed Tightening Could Tip Economy Into Recession as AI Trade Faces 2027 Reckoning - BigGo Finance",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9tdlRwMGFCeVMzNkZPLXN5S3FqdmxYT0FrbklBdFBkcFE5cUJxdlN4dG5oRV9yNURPbW5NbWhUMHZ0dmctQlo2MHJrUDBJWFA2cDBtWjE2TXZTMllEdlVEOEswV2VZQkVzMEpnNnpwVkZ2cTdPUUE?oc=5",
+          "pubDate": "Wed, 30 Dec 2026 12:35:00 GMT"
+        },
+        {
+          "source": "Gold_BTC_Liquidity",
+          "title": "Gold could return to record highs in 2027 once the Fed blinks – AuAg Funds’ Eric Strand - Kitco",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNQjlEV3hSNGYzQW5uSzlJMnpzaEw1Njd6YzA5c1hKZ0FGcEtjaFZteGh6S1MzaFJGa0ZrNWwxblJNU1cxbkxGS1R5MGJSSFp0VDNIdXNhejByRVR2WnhGb0R4NXRjSkxrbVFobE1PNFFUZWRlRzZMcUIxcE4yeDNMb2Nfbll5RG5lYWROWlVFWTZwQTRvSnU3blRPS0VOLURSTXNxQnc3dkczck1LTnRuN3lTZnljQWhwaHZpVA?oc=5",
+          "pubDate": "Thu, 31 Dec 2026 20:02:44 GMT"
+        },
+        {
+          "source": "Gold_BTC_Liquidity",
+          "title": "CryptoQuant says bitcoin price could hit $99,000 in 2027 depending on Fed and quantum developments - The Block",
+          "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQMzNiUUlQLXg2YkhFTEJ5U2FQV3VHOE1HWTBSNi14Mkc3NWxzbmJUQno5b2R5dWtXTjF0anc1cGNmUGZGeDZjTUtDX0wyZ1p3VmZ4RzNuZmVKWFBxblVPMzhoaXhveUFWeEs2SWozNFFVaU4yeGRXaGl6UnVUdFRkX0NlU3pJQnM1X0phSmxoSVR3Nm1URk54bW8yX1RGLWFZdVlFUlFZandPeG45cGxBRGp1YUVMVmVyeUtOejFVeWtpUDRESjBQMEduTWNNM0xPWVR6d21qYjVHbnN2amt6NTkzaFpQdw?oc=5",
+          "pubDate": "Thu, 31 Dec 2026 19:01:38 GMT"
+        },
+        {
+          "source": "Gold_BTC_Liquidity",
+          "title": "Gold wallows at five-week low on Fed's hawkish tilt, dollar strength - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMkRPS2diRjlvVkpKdlBydDFvbkxaSDEta00xOFJqa2tMVHM0TC1vMFJHX3FsLTJ6RlF5RzZrLVNxNFlERGlRZVY5VWtraWFwSXlzS0RiRjVyenVXU1R0UmhTY1p6WGtTczdrTS1Ga0txQUNsUzNUZXBXUTdSWFhPYnNHM3BOZWRLM216RjJnVUJDbDZfSnZtRER5bllxanhodWllcg?oc=5",
+          "pubDate": "Wed, 30 Dec 2026 20:03:46 GMT"
+        },
+        {
+          "source": "Gold_BTC_Liquidity",
+          "title": "Fed rate hike fears drag gold price towards worst annual loss since 2013 - Mining.com",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxONl9xRHR4SkJ6VGU2T3dkaUFKdmk3SHpoZU1PVzdELUZJU3Z5WkNYSE1VUmx0M01NQlhkem5CN3RUbjNhWEJTc2NHSHN6TkJpeDAxOU51dmNRT09rQzkwTHluYnNHMUxkcXV6R25taDc3YmlLbks0cXcyU0gxUXQyQXVqVWRwaVkxRXVvS3cwRGYybmh2eG1oWkNING5ITTM3LWc?oc=5",
+          "pubDate": "Thu, 31 Dec 2026 16:50:19 GMT"
+        },
+        {
+          "source": "Gold_BTC_Liquidity",
+          "title": "Gold's December Low: Can it Rebound from US$3,541.89? - Investing News Network",
+          "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5MMmthN3dwSjE1aWhQZ0lTSU1uVDc1TFdDLW94ZXJNbUVPWnd5anMySUZuUGJrSjdvalpJN3Jqb3daZ0FsZjIzckVQZ3F3Mkp3ZGNRQlJpdEdDdFczMHE3SmstYUo?oc=5",
+          "pubDate": "Thu, 31 Dec 2026 19:49:02 GMT"
+        }
+      ],
+      "calendar_reminders": [
+        "当前处于月末/月初美债结算与银行监管考核窗口，回购市场易出现短期摩擦。",
+        "当前处于季末/年末银行资产负债表收缩敏感期（监管考核）。"
+      ]
+    },
+    "0_data_freshness_manifest": {
+      "TGA": {
+        "value": "925.19B",
+        "source": "美国财政部DTS官方",
+        "freshness": "2026-12-30, T+1"
+      },
+      "商业银行准备金": {
+        "value": "2.962T",
+        "source": "美联储H.4.1/FRED",
+        "freshness": "周频 2026-12-30, T+1"
+      },
+      "美联储总资产": {
+        "value": "6.751T",
+        "source": "美联储H.4.1/FRED",
+        "freshness": "周频 2026-12-30, T+1"
+      },
+      "SOFR": {
+        "value": "4.2%",
+        "source": "纽约联储官方",
+        "freshness": "2026-12-30, T+1"
+      },
+      "EFFR": {
+        "value": "4.14%",
+        "source": "纽约联储官方",
+        "freshness": "2026-12-30, T+1"
+      },
+      "SRF": {
+        "value": "20.5B",
+        "source": "纽约联储官方",
+        "freshness": "2026-12-31, T+0"
+      },
+      "ON_RRP": {
+        "value": "22.276B",
+        "source": "纽约联储官方",
+        "freshness": "2026-12-31, T+0"
+      },
+      "美债回购": {
+        "value": "Liquidity Support",
+        "source": "美国财政部官方",
+        "freshness": "操作日 2026-12-22, T+7"
+      },
+      "US10Y": {
+        "value": "5.2% (+14.4 bps)",
+        "source": "Yahoo实时(10Y收益率指数/^TNX)",
+        "freshness": "最新收盘/延时 (2026-12-31 14:59 ET, T+0)"
+      },
+      "US2Y": {
+        "value": "4.983% (+14.4 bps)",
+        "source": "CNBC 24h实时现金债(US2Y)",
+        "freshness": "最新收盘/延时 (2026-12-31 14:30 ET, T+0)"
+      },
+      "IG信用利差": {
+        "value": "0.96%",
+        "source": "ICE BofA/FRED",
+        "freshness": "2026-12-30, T+1"
+      },
+      "HY信用利差": {
+        "value": "3.56%",
+        "source": "ICE BofA/FRED",
+        "freshness": "2026-12-30, T+1"
+      },
+      "黄金期货": {
+        "value": "3588.9 (+1.56%)",
+        "source": "Yahoo实时(GC=F)",
+        "freshness": "近实时 T+0 (01-01 05:59 BJT)"
+      },
+      "比特币": {
+        "value": "49588.26 (-0.0%)",
+        "source": "Yahoo实时(BTC-USD)",
+        "freshness": "实时 T+0 (01-01 06:45 BJT)"
+      },
+      "NQ期货": {
+        "value": "27471.0 (-1.25%)",
+        "source": "Yahoo实时(NQ=F)",
+        "freshness": "近实时 T+0 (01-01 05:59 BJT)"
+      },
+      "ES期货": {
+        "value": "7306.0 (-1.16%)",
+        "source": "Yahoo实时(ES=F)",
+        "freshness": "近实时 T+0 (01-01 05:59 BJT)"
+      },
+      "标普现指": {
+        "value": "7265.61 (-0.9%)",
+        "source": "Yahoo实时(^GSPC)",
+        "freshness": "最新收盘/延时 (2026-12-31 16:30 ET, T+0)"
+      },
+      "纳指100现指": {
+        "value": "27264.36 (-1.06%)",
+        "source": "Yahoo实时(^NDX)",
+        "freshness": "实时 T+0 (01-01 06:15 BJT)"
+      },
+      "美元指数DXY": {
+        "value": "107.45 (+0.42%)",
+        "source": "Yahoo实时(DX-Y.NYB)",
+        "freshness": "实时 T+0 (01-01 06:27 BJT)"
+      },
+      "VIX恐慌指数": {
+        "value": "17.69 (+5.17%)",
+        "source": "Yahoo实时(^VIX)",
+        "freshness": "最新收盘/延时 (2026-12-31 16:15 ET, T+0)"
+      }
+    },
+    "0_hard_rule_alerts": {
+      "system_alert_level": "RED",
+      "red_alerts": [
+        "银行紧急向美联储借钱：最新 SRF 用量达 20.5B（2026-12-31, T+0）"
+      ],
+      "yellow_alerts": [
+        "商业银行准备金逼近警戒区（2.962T，周频 2026-12-30, T+1）",
+        "黄金剧烈波动：单日变化 +1.56%（现价 3588.9）"
+      ],
+      "radar_triggers": []
+    }
+  }
+}

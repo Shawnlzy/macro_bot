@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-31 20:17 UTC",
-  "updated_at_bjt": "2027-01-01 04:17 北京时间",
+  "updated_at_utc": "2026-12-31 23:02 UTC",
+  "updated_at_bjt": "2027-01-01 07:02 北京时间",
   "retention_days": 30,
-  "count": 76,
+  "count": 77,
   "items": [
+    {
+      "id": "2027-01-01_0702_daily_brief",
+      "date": "2027-01-01",
+      "generated_at_bjt": "2027-01-01 07:02 北京时间",
+      "generated_at_utc": "2026-12-31 23:02 UTC",
+      "mode": "daily_brief",
+      "level": "RED",
+      "headline": "🔴红灯（触发硬警报：SRF 用量飙升至 20.5B）。当前最核心的宏观矛盾在于：12 月美联储会议纪要强化“继续加息+AI 数据中心推升通胀”的鹰派预期，将 10 年期美债收益率暴",
+      "file": "history/2027-01-01_0702_daily_brief.json"
+    },
     {
       "id": "2027-01-01_0417_radar_scan",
       "date": "2027-01-01",
