@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-31 14:10 UTC",
-  "updated_at_bjt": "2026-12-31 22:10 北京时间",
+  "updated_at_utc": "2026-12-31 14:22 UTC",
+  "updated_at_bjt": "2026-12-31 22:22 北京时间",
   "retention_days": 30,
-  "count": 73,
+  "count": 74,
   "items": [
+    {
+      "id": "2026-12-31_2222_radar_scan",
+      "date": "2026-12-31",
+      "generated_at_bjt": "2026-12-31 22:22 北京时间",
+      "generated_at_utc": "2026-12-31 14:22 UTC",
+      "mode": "radar_scan",
+      "level": "RED",
+      "headline": "【24h雷达急报】触发红警：美联储常备回购便利（SRF）应急借贷骤升至 20.5B（2026-12-31, T+0），此前连续多个交易日用量为 0.0B。",
+      "file": "history/2026-12-31_2222_radar_scan.json"
+    },
     {
       "id": "2026-12-31_2210_premarket_brief",
       "date": "2026-12-31",
