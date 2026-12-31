@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2026-12-31 18:29 UTC",
-  "updated_at_bjt": "2027-01-01 02:29 北京时间",
+  "updated_at_utc": "2026-12-31 20:17 UTC",
+  "updated_at_bjt": "2027-01-01 04:17 北京时间",
   "retention_days": 30,
-  "count": 75,
+  "count": 76,
   "items": [
+    {
+      "id": "2027-01-01_0417_radar_scan",
+      "date": "2027-01-01",
+      "generated_at_bjt": "2027-01-01 04:17 北京时间",
+      "generated_at_utc": "2026-12-31 20:17 UTC",
+      "mode": "radar_scan",
+      "level": "RED",
+      "headline": "【24h雷达急报】静默雷达触发红警：美联储 SRF 应急借钱飙升，最新用量达 20.5B（2026-12-31, T+0），同时伴随 23/5 期货与美股尾盘跨资产共振杀跌（NQ ",
+      "file": "history/2027-01-01_0417_radar_scan.json"
+    },
     {
       "id": "2027-01-01_0229_radar_scan",
       "date": "2027-01-01",
