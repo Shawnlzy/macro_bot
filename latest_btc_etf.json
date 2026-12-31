@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-30 05:15 UTC",
-  "generated_at_bjt": "2026-12-30 13:15 北京时间",
-  "us_eastern_time": "2026-12-30 00:15 EST",
+  "generated_at_utc": "2026-12-31 07:15 UTC",
+  "generated_at_bjt": "2026-12-31 15:15 北京时间",
+  "us_eastern_time": "2026-12-31 02:15 EST",
   "etf": {
     "source": "SoSoValue 口径",
-    "latest_date": "2026-12-29",
+    "latest_date": "2026-12-30",
     "is_complete": true,
     "reported_count": 11,
     "total_tracked": 12,
@@ -13,154 +13,162 @@
     ],
     "pending_issuers": [],
     "latest_summary": {
-      "date": "2026-12-29",
-      "total_net_flow_m": -12.6166,
-      "total_value_traded_b": 1.3365,
-      "total_net_assets_b": 55.2614,
-      "cum_net_inflow_b": 49.2124,
+      "date": "2026-12-30",
+      "total_net_flow_m": 53.1451,
+      "total_value_traded_b": 1.6993,
+      "total_net_assets_b": 55.7897,
+      "cum_net_inflow_b": 49.2818,
       "aum_btc_mcap_pct": null
     },
     "issuers": {
       "IBIT": {
         "ticker": "IBIT",
         "issuer_cn": "贝莱德",
-        "date": "2026-12-29",
-        "net_flow_m": -14.0852,
-        "cum_inflow_b": 59.7214,
-        "net_assets_b": 33.7038,
-        "value_traded_m": 932.94,
-        "prem_dsc_pct": 0.085,
-        "prev_day_flow_m": 78.1085,
-        "sum_2d_m": 64.0233
+        "date": "2026-12-30",
+        "net_flow_m": -8.7453,
+        "cum_inflow_b": 59.7126,
+        "net_assets_b": 33.9962,
+        "value_traded_m": 1244.79,
+        "prem_dsc_pct": -0.106,
+        "prev_day_flow_m": -14.0852,
+        "sum_2d_m": -22.8305
       },
       "FBTC": {
         "ticker": "FBTC",
         "issuer_cn": "富达",
-        "date": "2026-12-29",
-        "net_flow_m": 13.5283,
-        "cum_inflow_b": 10.0316,
-        "net_assets_b": 8.1973,
-        "value_traded_m": 171.39,
-        "prem_dsc_pct": 0.035,
-        "prev_day_flow_m": 67.6126,
-        "sum_2d_m": 81.1409
+        "date": "2026-12-30",
+        "net_flow_m": 56.6921,
+        "cum_inflow_b": 10.0883,
+        "net_assets_b": 8.3265,
+        "value_traded_m": 190.33,
+        "prem_dsc_pct": -0.105,
+        "prev_day_flow_m": 13.5283,
+        "sum_2d_m": 70.2204
       },
       "GBTC": {
         "ticker": "GBTC",
         "issuer_cn": "灰度",
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "net_flow_m": 0.0,
         "cum_inflow_b": -28.5484,
-        "net_assets_b": 5.5134,
-        "value_traded_m": 65.51,
-        "prem_dsc_pct": 0.003,
+        "net_assets_b": 5.5513,
+        "value_traded_m": 91.43,
+        "prem_dsc_pct": -0.033,
         "prev_day_flow_m": 0.0,
         "sum_2d_m": 0.0
       },
       "BTC": {
         "ticker": "BTC",
         "issuer_cn": "灰度迷你信托",
-        "date": "2026-12-29",
-        "net_flow_m": 0.0,
-        "cum_inflow_b": 2.8664,
-        "net_assets_b": 2.9782,
-        "value_traded_m": 59.4,
-        "prem_dsc_pct": -0.04,
-        "prev_day_flow_m": 2.1485,
-        "sum_2d_m": 2.1485
+        "date": "2026-12-30",
+        "net_flow_m": 2.9841,
+        "cum_inflow_b": 2.8694,
+        "net_assets_b": 3.0017,
+        "value_traded_m": 65.64,
+        "prem_dsc_pct": -0.069,
+        "prev_day_flow_m": 0.0,
+        "sum_2d_m": 2.9841
       },
       "BITB": {
         "ticker": "BITB",
         "issuer_cn": "Bitwise",
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "net_flow_m": 0.0,
         "cum_inflow_b": 1.791,
-        "net_assets_b": 1.5692,
-        "value_traded_m": 56.66,
-        "prem_dsc_pct": 0.012,
+        "net_assets_b": 1.5832,
+        "value_traded_m": 54.59,
+        "prem_dsc_pct": -0.186,
         "prev_day_flow_m": 0.0,
         "sum_2d_m": 0.0
       },
       "MSBT": {
         "ticker": "MSBT",
         "issuer_cn": "摩根士丹利",
-        "date": "2026-12-29",
-        "net_flow_m": 0.0,
-        "cum_inflow_b": 0.8632,
-        "net_assets_b": 0.5681,
-        "value_traded_m": 14.58,
-        "prem_dsc_pct": 0.114,
+        "date": "2026-12-30",
+        "net_flow_m": 2.2141,
+        "cum_inflow_b": 0.8654,
+        "net_assets_b": 0.5754,
+        "value_traded_m": 15.96,
+        "prem_dsc_pct": -0.205,
         "prev_day_flow_m": 0.0,
-        "sum_2d_m": 0.0
+        "sum_2d_m": 2.2141
       },
       "BTCO": {
         "ticker": "BTCO",
         "issuer_cn": "景顺",
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "net_flow_m": 0.0,
         "cum_inflow_b": 0.128,
-        "net_assets_b": 0.2323,
-        "value_traded_m": 2.53,
-        "prem_dsc_pct": -0.027,
+        "net_assets_b": 0.2338,
+        "value_traded_m": 3.61,
+        "prem_dsc_pct": -0.012,
         "prev_day_flow_m": 0.0,
         "sum_2d_m": 0.0
       },
       "EZBC": {
         "ticker": "EZBC",
         "issuer_cn": "富兰克林",
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "net_flow_m": 0.0,
         "cum_inflow_b": 0.2948,
-        "net_assets_b": 0.2446,
-        "value_traded_m": 6.7,
-        "prem_dsc_pct": -0.006,
+        "net_assets_b": 0.2468,
+        "value_traded_m": 4.62,
+        "prem_dsc_pct": -0.139,
         "prev_day_flow_m": 0.0,
         "sum_2d_m": 0.0
       },
       "BRRR": {
         "ticker": "BRRR",
         "issuer_cn": "Valkyrie",
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "net_flow_m": 0.0,
         "cum_inflow_b": 0.3042,
-        "net_assets_b": 0.2782,
-        "value_traded_m": 0.73,
-        "prem_dsc_pct": 0.118,
+        "net_assets_b": 0.2807,
+        "value_traded_m": 1.02,
+        "prem_dsc_pct": -0.181,
         "prev_day_flow_m": 0.0,
         "sum_2d_m": 0.0
       },
       "HODL": {
         "ticker": "HODL",
         "issuer_cn": "VanEck",
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "net_flow_m": 0.0,
         "cum_inflow_b": 0.9668,
-        "net_assets_b": 0.6734,
-        "value_traded_m": 13.72,
-        "prem_dsc_pct": 0.003,
+        "net_assets_b": 0.6795,
+        "value_traded_m": 14.13,
+        "prem_dsc_pct": -0.23,
         "prev_day_flow_m": 0.0,
         "sum_2d_m": 0.0
       },
       "BTCW": {
         "ticker": "BTCW",
         "issuer_cn": "智慧树",
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "net_flow_m": 0.0,
         "cum_inflow_b": 0.0627,
-        "net_assets_b": 0.0831,
-        "value_traded_m": 0.59,
-        "prem_dsc_pct": -0.005,
+        "net_assets_b": 0.0839,
+        "value_traded_m": 0.36,
+        "prem_dsc_pct": -0.126,
         "prev_day_flow_m": 0.0,
         "sum_2d_m": 0.0
       }
     },
     "recent_history": [
       {
+        "date": "2026-12-30",
+        "total_net_flow_m": 53.1451,
+        "total_value_traded_b": 1.6993,
+        "total_net_assets_b": 55.7897,
+        "cum_net_inflow_b": 49.2818,
+        "aum_btc_mcap_pct": null
+      },
+      {
         "date": "2026-12-29",
         "total_net_flow_m": -12.6166,
         "total_value_traded_b": 1.3365,
         "total_net_assets_b": 55.2614,
-        "cum_net_inflow_b": 49.2124,
+        "cum_net_inflow_b": 49.2287,
         "aum_btc_mcap_pct": null
       },
       {
@@ -168,7 +176,7 @@
         "total_net_flow_m": 147.8696,
         "total_value_traded_b": 1.4082,
         "total_net_assets_b": 56.1179,
-        "cum_net_inflow_b": 49.225,
+        "cum_net_inflow_b": 49.2413,
         "aum_btc_mcap_pct": null
       },
       {
@@ -176,7 +184,7 @@
         "total_net_flow_m": 281.7104,
         "total_value_traded_b": 2.512,
         "total_net_assets_b": 55.7032,
-        "cum_net_inflow_b": 49.0771,
+        "cum_net_inflow_b": 49.0934,
         "aum_btc_mcap_pct": null
       },
       {
@@ -184,7 +192,7 @@
         "total_net_flow_m": 19.8242,
         "total_value_traded_b": 2.1126,
         "total_net_assets_b": 53.9841,
-        "cum_net_inflow_b": 48.7954,
+        "cum_net_inflow_b": 48.8117,
         "aum_btc_mcap_pct": null
       },
       {
@@ -192,7 +200,7 @@
         "total_net_flow_m": -77.3839,
         "total_value_traded_b": 2.906,
         "total_net_assets_b": 53.0092,
-        "cum_net_inflow_b": 48.7756,
+        "cum_net_inflow_b": 48.7919,
         "aum_btc_mcap_pct": null
       },
       {
@@ -200,7 +208,7 @@
         "total_net_flow_m": -216.7141,
         "total_value_traded_b": 2.2118,
         "total_net_assets_b": 51.1911,
-        "cum_net_inflow_b": 48.8529,
+        "cum_net_inflow_b": 48.8693,
         "aum_btc_mcap_pct": null
       },
       {
@@ -208,7 +216,7 @@
         "total_net_flow_m": 12.5518,
         "total_value_traded_b": 1.9002,
         "total_net_assets_b": 52.5094,
-        "cum_net_inflow_b": 49.0697,
+        "cum_net_inflow_b": 49.086,
         "aum_btc_mcap_pct": null
       },
       {
@@ -216,7 +224,7 @@
         "total_net_flow_m": -89.352,
         "total_value_traded_b": 2.2128,
         "total_net_assets_b": 52.9685,
-        "cum_net_inflow_b": 49.0571,
+        "cum_net_inflow_b": 49.0735,
         "aum_btc_mcap_pct": null
       },
       {
@@ -224,7 +232,7 @@
         "total_net_flow_m": -281.6306,
         "total_value_traded_b": 2.306,
         "total_net_assets_b": 50.469,
-        "cum_net_inflow_b": 49.1465,
+        "cum_net_inflow_b": 49.1628,
         "aum_btc_mcap_pct": null
       },
       {
@@ -232,7 +240,7 @@
         "total_net_flow_m": -250.8042,
         "total_value_traded_b": 2.2308,
         "total_net_assets_b": 52.62,
-        "cum_net_inflow_b": 49.4281,
+        "cum_net_inflow_b": 49.4444,
         "aum_btc_mcap_pct": null
       },
       {
@@ -240,7 +248,7 @@
         "total_net_flow_m": -293.0981,
         "total_value_traded_b": 1.7239,
         "total_net_assets_b": 54.255,
-        "cum_net_inflow_b": 49.6789,
+        "cum_net_inflow_b": 49.6952,
         "aum_btc_mcap_pct": null
       },
       {
@@ -248,7 +256,7 @@
         "total_net_flow_m": -197.1855,
         "total_value_traded_b": 1.8989,
         "total_net_assets_b": 54.512,
-        "cum_net_inflow_b": 49.972,
+        "cum_net_inflow_b": 49.9883,
         "aum_btc_mcap_pct": null
       },
       {
@@ -256,7 +264,7 @@
         "total_net_flow_m": -41.0516,
         "total_value_traded_b": 2.4059,
         "total_net_assets_b": 55.7585,
-        "cum_net_inflow_b": 50.1692,
+        "cum_net_inflow_b": 50.1855,
         "aum_btc_mcap_pct": null
       },
       {
@@ -264,7 +272,7 @@
         "total_net_flow_m": 177.1143,
         "total_value_traded_b": 4.7831,
         "total_net_assets_b": 58.7193,
-        "cum_net_inflow_b": 50.2102,
+        "cum_net_inflow_b": 50.2266,
         "aum_btc_mcap_pct": null
       },
       {
@@ -272,7 +280,7 @@
         "total_net_flow_m": 418.1315,
         "total_value_traded_b": 3.7873,
         "total_net_assets_b": 55.8633,
-        "cum_net_inflow_b": 50.0331,
+        "cum_net_inflow_b": 50.0495,
         "aum_btc_mcap_pct": null
       },
       {
@@ -280,7 +288,7 @@
         "total_net_flow_m": 213.8788,
         "total_value_traded_b": 5.3793,
         "total_net_assets_b": 55.4524,
-        "cum_net_inflow_b": 49.615,
+        "cum_net_inflow_b": 49.6313,
         "aum_btc_mcap_pct": null
       },
       {
@@ -288,7 +296,7 @@
         "total_net_flow_m": -535.5996,
         "total_value_traded_b": 6.172,
         "total_net_assets_b": 56.0379,
-        "cum_net_inflow_b": 49.4011,
+        "cum_net_inflow_b": 49.4175,
         "aum_btc_mcap_pct": null
       },
       {
@@ -296,7 +304,7 @@
         "total_net_flow_m": -715.6076,
         "total_value_traded_b": 10.8547,
         "total_net_assets_b": 61.1837,
-        "cum_net_inflow_b": 49.9367,
+        "cum_net_inflow_b": 49.9531,
         "aum_btc_mcap_pct": null
       },
       {
@@ -304,7 +312,7 @@
         "total_net_flow_m": 190.2416,
         "total_value_traded_b": 1.3049,
         "total_net_assets_b": 70.681,
-        "cum_net_inflow_b": 50.6523,
+        "cum_net_inflow_b": 50.6687,
         "aum_btc_mcap_pct": null
       },
       {
@@ -312,82 +320,106 @@
         "total_net_flow_m": -314.4011,
         "total_value_traded_b": 2.2929,
         "total_net_assets_b": 71.464,
-        "cum_net_inflow_b": 50.4621,
-        "aum_btc_mcap_pct": null
-      },
-      {
-        "date": "2026-11-30",
-        "total_net_flow_m": -423.452,
-        "total_value_traded_b": 2.9875,
-        "total_net_assets_b": 68.9452,
-        "cum_net_inflow_b": 50.7765,
+        "cum_net_inflow_b": 50.4784,
         "aum_btc_mcap_pct": null
       }
     ],
     "freshness_tag": "T+1",
-    "et_date_cn": "12月29日（周二）",
+    "et_date_cn": "12月30日（周三）",
     "trend": {
-      "latest_net_flow_m": -12.6166,
-      "latest_net_flow_cn": "-$1,262 万",
-      "latest_btc_equiv": -260,
-      "streak_direction": "净流出",
+      "latest_net_flow_m": 53.1451,
+      "latest_net_flow_cn": "+$5,315 万",
+      "latest_btc_equiv": 1045,
+      "streak_direction": "净流入",
       "streak_days": 1,
       "record_note": null,
-      "sum_2d_m": 135.253,
-      "sum_2d_cn": "+$1.3525 亿",
-      "sum_5d_m": 359.4037,
-      "sum_5d_cn": "+$3.594 亿",
-      "sum_10d_m": -466.5454,
-      "sum_10d_cn": "-$4.6655 亿",
+      "sum_2d_m": 40.5285,
+      "sum_2d_cn": "+$4,053 万",
+      "sum_5d_m": 489.9327,
+      "sum_5d_cn": "+$4.8993 亿",
+      "sum_10d_m": -162.5961,
+      "sum_10d_cn": "-$1.626 亿",
       "month_label": "12月初至今",
-      "mtd_sum_m": -1564.1227,
-      "mtd_sum_cn": "-$15.6412 亿",
-      "cum_net_inflow_cn": "$492.12 亿",
-      "total_net_assets_cn": "$552.61 亿",
+      "mtd_sum_m": -1510.9776,
+      "mtd_sum_cn": "-$15.1098 亿",
+      "cum_net_inflow_cn": "$492.82 亿",
+      "total_net_assets_cn": "$557.90 亿",
       "aum_btc_mcap_pct": null,
-      "total_value_traded_cn": "$13.37 亿"
+      "total_value_traded_cn": "$16.99 亿"
     },
     "ordered_active_issuers": [
       {
         "ticker": "FBTC",
         "issuer_cn": "富达",
-        "date": "2026-12-29",
-        "net_flow_m": 13.5283,
-        "cum_inflow_b": 10.0316,
-        "net_assets_b": 8.1973,
-        "value_traded_m": 171.39,
-        "prem_dsc_pct": 0.035,
-        "prev_day_flow_m": 67.6126,
-        "sum_2d_m": 81.1409,
-        "net_flow_cn": "+$1,353 万",
-        "btc_equiv": 279,
-        "btc_equiv_cn": "约 +279 枚 BTC",
-        "cum_inflow_cn": "$100.32 亿",
-        "sum_2d_cn": "+$8,114 万"
+        "date": "2026-12-30",
+        "net_flow_m": 56.6921,
+        "cum_inflow_b": 10.0883,
+        "net_assets_b": 8.3265,
+        "value_traded_m": 190.33,
+        "prem_dsc_pct": -0.105,
+        "prev_day_flow_m": 13.5283,
+        "sum_2d_m": 70.2204,
+        "net_flow_cn": "+$5,669 万",
+        "btc_equiv": 1115,
+        "btc_equiv_cn": "约 +1,115 枚 BTC",
+        "cum_inflow_cn": "$100.88 亿",
+        "sum_2d_cn": "+$7,022 万"
+      },
+      {
+        "ticker": "BTC",
+        "issuer_cn": "灰度迷你信托",
+        "date": "2026-12-30",
+        "net_flow_m": 2.9841,
+        "cum_inflow_b": 2.8694,
+        "net_assets_b": 3.0017,
+        "value_traded_m": 65.64,
+        "prem_dsc_pct": -0.069,
+        "prev_day_flow_m": 0.0,
+        "sum_2d_m": 2.9841,
+        "net_flow_cn": "+$298 万",
+        "btc_equiv": 59,
+        "btc_equiv_cn": "约 +59 枚 BTC",
+        "cum_inflow_cn": "$28.69 亿",
+        "sum_2d_cn": "+$298 万"
+      },
+      {
+        "ticker": "MSBT",
+        "issuer_cn": "摩根士丹利",
+        "date": "2026-12-30",
+        "net_flow_m": 2.2141,
+        "cum_inflow_b": 0.8654,
+        "net_assets_b": 0.5754,
+        "value_traded_m": 15.96,
+        "prem_dsc_pct": -0.205,
+        "prev_day_flow_m": 0.0,
+        "sum_2d_m": 2.2141,
+        "net_flow_cn": "+$221 万",
+        "btc_equiv": 44,
+        "btc_equiv_cn": "约 +44 枚 BTC",
+        "cum_inflow_cn": "$8.65 亿",
+        "sum_2d_cn": "+$221 万"
       },
       {
         "ticker": "IBIT",
         "issuer_cn": "贝莱德",
-        "date": "2026-12-29",
-        "net_flow_m": -14.0852,
-        "cum_inflow_b": 59.7214,
-        "net_assets_b": 33.7038,
-        "value_traded_m": 932.94,
-        "prem_dsc_pct": 0.085,
-        "prev_day_flow_m": 78.1085,
-        "sum_2d_m": 64.0233,
-        "net_flow_cn": "-$1,409 万",
-        "btc_equiv": -290,
-        "btc_equiv_cn": "约 -290 枚 BTC",
-        "cum_inflow_cn": "$597.21 亿",
-        "sum_2d_cn": "+$6,402 万"
+        "date": "2026-12-30",
+        "net_flow_m": -8.7453,
+        "cum_inflow_b": 59.7126,
+        "net_assets_b": 33.9962,
+        "value_traded_m": 1244.79,
+        "prem_dsc_pct": -0.106,
+        "prev_day_flow_m": -14.0852,
+        "sum_2d_m": -22.8305,
+        "net_flow_cn": "-$875 万",
+        "btc_equiv": -172,
+        "btc_equiv_cn": "约 -172 枚 BTC",
+        "cum_inflow_cn": "$597.13 亿",
+        "sum_2d_cn": "-$2,283 万"
       }
     ],
     "zero_flow_tickers": [
       "GBTC",
-      "BTC",
       "BITB",
-      "MSBT",
       "BTCO",
       "EZBC",
       "BRRR",
@@ -397,74 +429,74 @@
   },
   "cross_crypto_etfs": {
     "ETH": {
-      "date": "2026-12-29",
-      "net_flow_m": -20.03,
-      "net_flow_cn": "-$2,003 万"
+      "date": "2026-12-30",
+      "net_flow_m": 21.99,
+      "net_flow_cn": "+$2,199 万"
     },
     "SOL": {
-      "date": "2026-12-29",
-      "net_flow_m": 0.0,
-      "net_flow_cn": "$0"
+      "date": "2026-12-30",
+      "net_flow_m": 5.41,
+      "net_flow_cn": "+$541 万"
     },
     "XRP": {
-      "date": "2026-12-29",
-      "net_flow_m": 0.0,
-      "net_flow_cn": "$0"
+      "date": "2026-12-30",
+      "net_flow_m": 3.52,
+      "net_flow_cn": "+$352 万"
     }
   },
   "coinbase_premium": {
-    "freshness_tag": "实时 T+0, 12-30 13:15 BJT",
-    "coinbase_btc_usd": 48502.78,
+    "freshness_tag": "实时 T+0, 12-31 15:15 BJT",
+    "coinbase_btc_usd": 50846.01,
     "offshore_venue": "Binance",
-    "offshore_btc_usdt": 48567.6,
-    "usdt_usd_rate": 0.999,
-    "raw_premium_usd": -64.82,
-    "raw_premium_pct": -0.1335,
-    "usd_adjusted_premium_usd": -16.25,
-    "usd_adjusted_premium_pct": -0.0335,
+    "offshore_btc_usdt": 50909.41,
+    "usdt_usd_rate": 0.9988,
+    "raw_premium_usd": -63.4,
+    "raw_premium_pct": -0.1245,
+    "usd_adjusted_premium_usd": -2.31,
+    "usd_adjusted_premium_pct": -0.0045,
     "stats_24h": {
       "hours_count": 24,
-      "avg_24h_pct": -0.1273,
-      "max_24h_pct": -0.0948,
-      "min_24h_pct": -0.4952,
+      "avg_24h_pct": -0.1132,
+      "max_24h_pct": -0.0884,
+      "min_24h_pct": -0.1429,
       "positive_hours": 0,
-      "recent_6h_avg_pct": -0.1721,
-      "earlier_avg_pct": -0.1124,
+      "recent_6h_avg_pct": -0.1248,
+      "earlier_avg_pct": -0.1093,
       "momentum_6h": "显著走弱"
     },
     "series_24h_recent6": [
       {
-        "time_bjt": "12-30 08:00",
-        "premium_pct": -0.1108,
-        "gap_usd": -53.39
+        "time_bjt": "12-31 10:00",
+        "premium_pct": -0.1083,
+        "gap_usd": -55.26
       },
       {
-        "time_bjt": "12-30 09:00",
-        "premium_pct": -0.101,
-        "gap_usd": -48.68
+        "time_bjt": "12-31 11:00",
+        "premium_pct": -0.1089,
+        "gap_usd": -55.68
       },
       {
-        "time_bjt": "12-30 10:00",
-        "premium_pct": -0.1151,
-        "gap_usd": -55.49
+        "time_bjt": "12-31 12:00",
+        "premium_pct": -0.1205,
+        "gap_usd": -61.89
       },
       {
-        "time_bjt": "12-30 11:00",
-        "premium_pct": -0.1021,
-        "gap_usd": -48.89
+        "time_bjt": "12-31 13:00",
+        "premium_pct": -0.1318,
+        "gap_usd": -67.76
       },
       {
-        "time_bjt": "12-30 12:00",
-        "premium_pct": -0.1087,
-        "gap_usd": -52.1
+        "time_bjt": "12-31 14:00",
+        "premium_pct": -0.1429,
+        "gap_usd": -72.87
       },
       {
-        "time_bjt": "12-30 13:00",
-        "premium_pct": -0.4952,
-        "gap_usd": -240.46
+        "time_bjt": "12-31 15:00",
+        "premium_pct": -0.1363,
+        "gap_usd": -69.41
       }
     ]
   },
   "model": "gemini-4-hydrogen(fallback)",
-  "report_text": "**美东时间 12月29日（周二）（T+1）美国比特币现货 ETF 完整结算数据已出炉**：单日净流出 **-$1,262 万**，录得连续第 1 个交易日净流出。\n（注：已锁定 gemini-4-hydrogen 不降级，连续等待重试 5 次仍拥堵，当前为同口径数据直出版：HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read ti）\n\n**一、美东 12月29日（周二） 明细（SoSoValue 口径）**\n• **FBTC（富达）：+$1,353 万**（约 +279 枚 BTC；两日合计 +$8,114 万；历史累计 $100.32 亿）\n• **IBIT（贝莱德）：-$1,409 万**（约 -290 枚 BTC；两日合计 +$6,402 万；历史累计 $597.21 亿）\n• **GBTC / BTC 等其余 9 只：$0**（无显著净申赎）\n• **12 只总计：-$1,262 万**（两日合计 +$1.3525 亿，折合约 -260 枚 BTC）\n\n**二、关键水位变化与交叉核实提醒**\n• **历史水位与月度累计：** 历史累计净流入 **$492.12 亿**；总资产净值 AUM **$552.61 亿**；12月初至今累计 **-$15.6412 亿**；近 5 日累计 **+$3.594 亿**。\n• **Coinbase 溢价实时交叉核实（实时 T+0, 12-30 13:15 BJT）：** Coinbase **$48502.78** vs Binance **$48567.6**；原始溢价 **-64.82 美元（-0.1335%）**，经 USDT/USD（0.999）校正后真实美元净溢价 **-16.25 美元（-0.0335%）**；近 24h 均值 -0.1273%（正溢价 0/24 小时），近 6h 动量：**显著走弱**。\n• **跨品种 ETF 同日流向：** ETH -$2,003 万 ｜ SOL $0 ｜ XRP $0"
+  "report_text": "**美东时间 12月30日（周三）（T+1）美国比特币现货 ETF 完整结算数据已出炉**：单日净流入 **+$5,315 万**，录得连续第 1 个交易日净流入。\n（注：已锁定 gemini-4-hydrogen 不降级，连续等待重试 5 次仍拥堵，当前为同口径数据直出版：HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read ti）\n\n**一、美东 12月30日（周三） 明细（SoSoValue 口径）**\n• **FBTC（富达）：+$5,669 万**（约 +1,115 枚 BTC；两日合计 +$7,022 万；历史累计 $100.88 亿）\n• **BTC（灰度迷你信托）：+$298 万**（约 +59 枚 BTC；历史累计 $28.69 亿）\n• **MSBT（摩根士丹利）：+$221 万**（约 +44 枚 BTC；历史累计 $8.65 亿）\n• **IBIT（贝莱德）：-$875 万**（约 -172 枚 BTC；历史累计 $597.13 亿）\n• **GBTC / BITB 等其余 7 只：$0**（无显著净申赎）\n• **12 只总计：+$5,315 万**（两日合计 +$4,053 万，折合约 +1,045 枚 BTC）\n\n**二、关键水位变化与交叉核实提醒**\n• **历史水位与月度累计：** 历史累计净流入 **$492.82 亿**；总资产净值 AUM **$557.90 亿**；12月初至今累计 **-$15.1098 亿**；近 5 日累计 **+$4.8993 亿**。\n• **Coinbase 溢价实时交叉核实（实时 T+0, 12-31 15:15 BJT）：** Coinbase **$50846.01** vs Binance **$50909.41**；原始溢价 **-63.40 美元（-0.1245%）**，经 USDT/USD（0.9988）校正后真实美元净溢价 **-2.31 美元（-0.0045%）**；近 24h 均值 -0.1132%（正溢价 0/24 小时），近 6h 动量：**显著走弱**。\n• **跨品种 ETF 同日流向：** ETH +$2,199 万 ｜ SOL +$541 万 ｜ XRP +$352 万"
 }
