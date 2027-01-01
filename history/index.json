@@ -1,9 +1,19 @@
 {
-  "updated_at_utc": "2027-01-01 14:43 UTC",
-  "updated_at_bjt": "2027-01-01 22:43 北京时间",
+  "updated_at_utc": "2027-01-01 20:23 UTC",
+  "updated_at_bjt": "2027-01-02 04:23 北京时间",
   "retention_days": 30,
-  "count": 79,
+  "count": 80,
   "items": [
+    {
+      "id": "2027-01-02_0423_radar_scan",
+      "date": "2027-01-02",
+      "generated_at_bjt": "2027-01-02 04:23 北京时间",
+      "generated_at_utc": "2027-01-01 20:23 UTC",
+      "mode": "radar_scan",
+      "level": "RED",
+      "headline": "【24h雷达急报】静默雷达触发红警：美联储常备回购便利（SRF）应急借钱飙升至 20.5B（操作日 2026-12-31, T+1）。",
+      "file": "history/2027-01-02_0423_radar_scan.json"
+    },
     {
       "id": "2027-01-01_2243_radar_scan",
       "date": "2027-01-01",
